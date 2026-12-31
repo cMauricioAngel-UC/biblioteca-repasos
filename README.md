@@ -8,22 +8,6 @@
 
 [Leer en español](docs/README.es.md) · [Engineering Process](docs/PROCESS.md) · [Architecture](docs/ARCHITECTURE.md) · [Authoring Guide](docs/AUTHORING.md)
 
-![Biblioteca de repasos home view showing the demo courses and WebGL2 course polyhedron](docs/screenshots/home-desktop.png)
-
-## Why it exists
-
-Studying technical courses often splits notes, exercises, scratchpads, and spaced repetition across disconnected cloud apps. **Biblioteca de repasos** keeps everything in one calm, warm-paper (`#FAF9F6`) interface backed by a single SQLite file on `127.0.0.1` — no accounts, no CDNs, no telemetry, and full keyboard/mobile parity.
-
-## Screenshots
-
-| Interactive theory & graphs | Split-pane practice & Parsons |
-| --- | --- |
-| ![Theory view with KaTeX and interactive rational asymptotes graph](docs/screenshots/theory-graph.png) | ![Split-pane practice with progressive aids and Parsons step ordering](docs/screenshots/practice-split.png) |
-
-| Printable A4 cheatsheet | Mobile view (`375×812`) |
-| --- | --- |
-| ![Printable A4 cheatsheet rendered offline with KaTeX](docs/screenshots/printable-sheet.png) | ![Mobile course view with zero horizontal overflow](docs/screenshots/mobile-course.png) |
-
 ## Quick Start
 
 Requires only **Python 3.11+** (no `pip install` needed).
@@ -44,6 +28,16 @@ The app opens at `http://127.0.0.1:8765` (or the printed random port in temporar
 - **Cálculo y Funciones (`CALC`):** 3 Markdown topics, 187 validated KaTeX expressions, `plano-sonda`, `transformaciones`, `racional-asintotas`, Parsons step ordering, 3 variants, and an A4 printable cheatsheet.
 - **Vectores en ℝ² (`VEC`):** 2 JSON topics, `vectores-2d` interactive graph, and a semantic Excalidraw map compiled from a coordinate-free JSON recipe.
 
+## Screenshots
+
+| Interactive theory & graphs | Split-pane practice & Parsons |
+| --- | --- |
+| ![Theory view with KaTeX and interactive rational asymptotes graph](docs/screenshots/theory-graph.png) | ![Split-pane practice with progressive aids and Parsons step ordering](docs/screenshots/practice-split.png) |
+
+| Printable A4 cheatsheet | Mobile view (`375×812`) |
+| --- | --- |
+| ![Printable A4 cheatsheet rendered offline with KaTeX](docs/screenshots/printable-sheet.png) | ![Mobile course view with zero horizontal overflow](docs/screenshots/mobile-course.png) |
+
 ## Key Features
 
 - **Zero-dependency backend (`servidor.py`):** Python standard library + SQLite (`WAL` mode) bound strictly to `127.0.0.1`, with online SQLite backup (`GET /api/respaldo`) and Markdown review export (`python3 servidor.py --review`).
@@ -56,28 +50,23 @@ The app opens at `http://127.0.0.1:8765` (or the printed random port in temporar
 
 ## Authoring, Testing & CI
 
-For compiling Excalidraw maps and running automated tests, install **Node.js 20+**:
+For compiling Excalidraw maps and running automated tests, install **Node.js 24**:
 
 ```bash
-npm install
+npm ci
 npx playwright install chromium
 
 npm run compile:demo   # Recompile demo courses + Excalidraw map
 npm run check:demo     # Verify zero drift & validate all KaTeX expressions
-npm run test:unit      # 12 stdlib Python API & compiler tests
-npm run test:e2e       # 12 Playwright E2E + WCAG 2.1 AA (@axe-core) tests
+npm run test:unit
+npm run test:e2e
+npm run check:privacy
+npm run test:print  # Chromium + poppler-utils
 ```
 
-## Process, Decisions & AI-Assisted Maintenance
+## Development
 
-The complete engineering history — from the initial single-course dark pilot (Nov 2026), through **31 Codex design/audit sessions**, deliberate reversions for study ergonomics, and the **Overview → Detail → Return** reading architecture — is documented honestly in [docs/PROCESS.md](docs/PROCESS.md).
-
-## Roadmap
-
-- Expand English localization across the remaining UI strings.
-- Add more open-licensed STEM demo courses and worked Excalidraw templates.
-- Document optional container/headless deployment recipes for self-hosters.
-- Improve automated visual-regression and print A4 layout checks in CI.
+[Origin](docs/STORY.md) · [Engineering decisions](docs/PROCESS.md) · [Roadmap](docs/ROADMAP_OSS.md)
 
 ## License
 

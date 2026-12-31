@@ -28,17 +28,21 @@ python3 pruebas/servidor_temporal.py
 - **Cálculo y Funciones (`CALC`):** 3 temas en Markdown, 187 expresiones KaTeX validadas, gráficas declarativas (`plano-sonda`, `transformaciones`, `racional-asintotas`), ejercicio de ordenamiento de pasos (**Parsons**), 3 variantes (`Guiado`, `Práctica`, `Examen`) y hoja de consulta A4 imprimible.
 - **Vectores en ℝ² (`VEC`):** 2 temas en JSON, gráfica interactiva `vectores-2d` y mapa conceptual compilado para Excalidraw desde una receta sin coordenadas (`*.mapa.json`).
 
+[Origen](STORY.md) · [Decisiones](PROCESS.md) · [Hoja de ruta](ROADMAP_OSS.md)
+
 ## Pruebas y verificación
 
-Con **Node.js 20+** instalado:
+Con **Node.js 24** instalado:
 
 ```bash
-npm install
+npm ci
 npx playwright install chromium
 
 npm run check:demo   # Verifica cero deriva y valida KaTeX + mapa Excalidraw
-npm run test:unit      # 12 pruebas unitarias y de API en Python stdlib
-npm run test:e2e       # 12 pruebas Playwright E2E + WCAG 2.1 AA (escritorio y móvil)
+npm run test:unit
+npm run test:e2e
+npm run check:privacy
+npm run test:print  # Chromium + poppler-utils
 ```
 
 ## Biblioteca PDF opcional y zona horaria
