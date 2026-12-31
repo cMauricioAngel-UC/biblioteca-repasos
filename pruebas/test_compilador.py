@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 from pathlib import Path
 
@@ -55,3 +56,22 @@ class CompilerIntegrityTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Mapas(unittest.TestCase):
+    def test_comprobar_no_escribe(self):
+        with TemporaryDirectory() as d:
+            destino = Path(d) / "demo.excalidraw"
+            cmd = ["node", "herramientas/excalidraw/compilar-mapa.mjs",
+                   "contenido/pizarras/demo/mapa-vectores.mapa.json", destino]
+            comprobar = [*cmd, "--check"]
+            self.assertNotEqual(subprocess.run(comprobar, capture_output=True).returncode, 0)
+            self.assertFalse(destino.exists())
+            subprocess.run(cmd, check=True, capture_output=True)
+            original = destino.read_bytes()
+            destino.write_bytes(b"cambio")
+            self.assertNotEqual(subprocess.run(comprobar, capture_output=True).returncode, 0)
+            self.assertEqual(destino.read_bytes(), b"cambio")
+            subprocess.run(cmd, check=True, capture_output=True)
+            self.assertEqual(destino.read_bytes(), original)
+            subprocess.run(comprobar, check=True, capture_output=True)

@@ -11,7 +11,7 @@
     "start": "python3 servidor.py",
     "demo": "python3 pruebas/servidor_temporal.py",
     "compile:demo": "python3 herramientas/compilar-curso.py contenido/cursos/demo-calculo --emit-manifest && python3 herramientas/compilar-curso.py contenido/cursos/demo-vectores --emit-manifest && node herramientas/excalidraw/compilar-mapa.mjs --all",
-    "check:demo": "python3 herramientas/compilar-curso.py contenido/cursos/demo-calculo --check --emit-manifest && python3 herramientas/compilar-curso.py contenido/cursos/demo-vectores --check --emit-manifest && node herramientas/excalidraw/compilar-mapa.mjs --all",
+    "check:demo": "python3 herramientas/compilar-curso.py contenido/cursos/demo-calculo --check --emit-manifest && python3 herramientas/compilar-curso.py contenido/cursos/demo-vectores --check --emit-manifest && node herramientas/excalidraw/compilar-mapa.mjs --all --check",
     "test:unit": "python3 -m unittest discover -s pruebas -p \"test_*.py\" -v",
     "test:e2e": "playwright test --project=desktop --project=mobile",
     "test": "npm run check:demo && npm run test:unit && npm run test:e2e",

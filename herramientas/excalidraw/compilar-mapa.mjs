@@ -182,9 +182,12 @@ function recetas(dir) {
     .sort();
 }
 
-const [entrada, salida, extra] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const comprobar = args.at(-1) === "--check";
+if (comprobar) args.pop();
+const [entrada, salida, extra] = args;
 const uso =
-  "Uso: node herramientas/excalidraw/compilar-mapa.mjs <entrada.mapa.json> [salida.excalidraw] | --all";
+  "Uso: node herramientas/excalidraw/compilar-mapa.mjs <entrada.mapa.json> [salida.excalidraw] | --all [--check]";
 try {
   if (entrada === "--help") console.log(uso);
   else {
@@ -208,6 +211,7 @@ try {
         console.log(path + " · sin cambios");
         continue;
       }
+      if (comprobar) throw Error("Escena ausente o desactualizada: " + path);
       const tmp = path + "." + process.pid + ".tmp";
       writeFileSync(tmp, data, { flag: "wx" });
       try {
