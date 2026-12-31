@@ -48,7 +48,10 @@ def construir(destino, base="/biblioteca-repasos/", raiz=RAIZ):
             salida.write_text(prefijar(json.dumps(catalogo, ensure_ascii=False), base))
             continue
         if origen.suffix in {".js", ".css", ".html", ".json", ".excalidraw"} and "/vendor/" not in nombre:
-            salida.write_text(prefijar(origen.read_text(), base))
+            texto = prefijar(origen.read_text(), base)
+            if origen.suffix == ".html":
+                texto = texto.replace("<html ", f'<html data-demo="{base}" ', 1)
+            salida.write_text(texto)
         else:
             shutil.copyfile(origen, salida)
     shutil.copyfile(destino / "web/opcion-c/index.html", destino / "index.html")

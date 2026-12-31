@@ -9,7 +9,7 @@ async function openLibrary(render, params) {
     }) : "/api/contenido";
     const [catalog, progress] = await Promise.all(
       [contenido, "/api/progreso"].map(async (url) => {
-        const response = await (window.lecturaInicial?.get(url) ?? fetch(url, { cache: "no-store" }));
+        const response = await (window.lecturaInicial?.get(url) ?? solicitarDatos(url, { cache: "no-store" }));
         if (!response?.ok) throw new Error();
         return response.json();
       }),
@@ -19,7 +19,7 @@ async function openLibrary(render, params) {
     if (estudio && catalog.collections.length === 1 && !("labs" in catalog.collections[0])) {
       const ficha = catalog.collections[0];
       try {
-        const response = await fetch("/api/contenido?vista=practica", { cache: "no-store" });
+        const response = await solicitarDatos("/api/contenido?vista=practica", { cache: "no-store" });
         if (response.ok) {
           const data = await response.json();
           ficha.labs = data.collections.find(c => c.id === ficha.id)?.labs || [];

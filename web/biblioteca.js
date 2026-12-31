@@ -106,7 +106,7 @@ async function saveWidget(widget) {
   widget.dirty = false;
   widget.queue = (async () => {
     try {
-      const r = await fetch("/api/taller", {
+      const r = await solicitarDatos("/api/taller", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body,
@@ -424,7 +424,7 @@ async function downloadBackup() {
     const saved = await Promise.all([...drafts.keys()].map(flushDraft));
     if (saved.includes(false)) throw Error();
     await writeQueue;
-    const r = await fetch("/api/respaldo", { cache: "no-store" });
+    const r = await solicitarDatos("/api/respaldo", { cache: "no-store" });
     if (!r.ok) throw Error();
     downloadLocal(
       await r.blob(),

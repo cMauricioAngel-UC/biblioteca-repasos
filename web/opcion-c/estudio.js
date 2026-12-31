@@ -129,7 +129,7 @@ async function studyUnitIndex(course, topic) {
   }
   try {
     const query = new URLSearchParams({ vista: "estudio", curso: course.id, tema: topic.id });
-    const response = await fetch("/api/contenido?" + query, { cache: "no-store" });
+    const response = await solicitarDatos("/api/contenido?" + query, { cache: "no-store" });
     if (!response.ok) return null;
     const data = await response.json();
     const index = data.collections.find(c => c.id === course.id);
@@ -143,7 +143,7 @@ async function studyUnitIndex(course, topic) {
 
 async function openStudy(course, topic, progress, catalog) {
   // Registrar la apertura en paralelo con la preparación del pliego.
-  void fetch("/api/progreso", {
+  void solicitarDatos("/api/progreso", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ event: "open", topicId: topic.id }),

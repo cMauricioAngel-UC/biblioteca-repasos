@@ -66,7 +66,7 @@ function renderCheckpointActions(box, topic, checkpointId, checkpointStates, pra
       buttons.forEach((item) => item.setAttribute("aria-disabled", "true"));
       feedback.textContent = "Guardando…";
       try {
-        const response = await fetch("/api/progreso", {
+        const response = await solicitarDatos("/api/progreso", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -367,7 +367,7 @@ function renderSessionBoard(box, board, topic) {
   };
   const write = (action, data) => {
     const body = JSON.stringify({ action, topicId: topic.id, boardId: board.id, ...data });
-    return fetch("/api/pizarra", {
+    return solicitarDatos("/api/pizarra", {
       method: "POST", headers: { "Content-Type": "application/json" }, body,
       keepalive: body.length < 16_000,
     }).then(json);
@@ -430,7 +430,7 @@ function renderSessionBoard(box, board, topic) {
       [engine, base, personal] = await Promise.all([
         import("/web/compartido/pizarra.js"),
         fetch(sessionResource(board.src, "board")).then(json),
-        fetch("/api/pizarra?" + params).then(json),
+        solicitarDatos("/api/pizarra?" + params).then(json),
       ]);
       await showScene(board.mode === "editable" && personal.revision > 0);
       engine.conectarExpansion(frame, { refrescar: () => controller?.refrescar() }, expand, board.title, open => {
@@ -456,7 +456,7 @@ function renderSessionBoard(box, board, topic) {
       } else if (!personal.revision) {
         personal = await write("duplicate", {});
       } else {
-        personal = await fetch("/api/pizarra?" + params).then(json);
+        personal = await solicitarDatos("/api/pizarra?" + params).then(json);
       }
       await showScene(!viewingCopy);
       if (viewingCopy) interact(true);

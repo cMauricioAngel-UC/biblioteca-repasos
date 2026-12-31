@@ -63,7 +63,7 @@ function saveDraftBackup() {
 }
 
 async function request(url, options) {
-  const response = await fetch(url, { cache: "no-store", ...options });
+  const response = await solicitarDatos(url, { cache: "no-store", ...options });
   if (!response.ok) throw new Error("No se pudo completar la operación.");
   return response.json();
 }

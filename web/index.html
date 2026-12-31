@@ -2,6 +2,7 @@
 <html lang="es" class="editorial">
 <head>
   <meta charset="utf-8">
+    <script src="/web/compartido/transporte.js"></script>
   <script>
     if (!location.hash || location.hash === "#cursos") {
       location.replace("/web/opcion-c/index.html" + location.search);
@@ -17,7 +18,7 @@
     const datosIniciales = Promise.all([
       practicaInicial ? "/api/contenido?vista=practica" : "/api/contenido", "/api/progreso",
     ].map(async url => {
-      const res = await fetch(url, { cache: "no-store" });
+      const res = await solicitarDatos(url, { cache: "no-store" });
       if (!res.ok) throw new Error("No se pudo cargar el repaso.");
       return res.json();
     })).catch(error => ({ error }));

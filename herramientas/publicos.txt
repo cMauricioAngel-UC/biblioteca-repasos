@@ -532,3 +532,4 @@ contenido/pizarras/demo/mapa-vectores.excalidraw
 contenido/recursos/demo/componentes.svg
 contenido/recursos/demo/ortogonal.svg
 contenido/recursos/demo/recta-vertical.svg
+web/compartido/transporte.js

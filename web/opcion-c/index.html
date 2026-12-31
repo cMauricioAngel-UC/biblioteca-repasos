@@ -2,6 +2,7 @@
 <html lang="es" class="editorial">
   <head>
     <meta charset="utf-8" />
+    <script src="/web/compartido/transporte.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#142C3C" />
     <meta
@@ -24,7 +25,7 @@
             vista: "estudio", curso: params.get("curso"), tema: params.get("tema"), indice: "breve",
           });
           window.lecturaInicial = new Map([url, "/api/progreso"].map(ruta =>
-            [ruta, fetch(ruta, {cache: "no-store"}).catch(() => null)]));
+            [ruta, solicitarDatos(ruta, {cache: "no-store"}).catch(() => null)]));
         }
         // En escritorio el primer pliego ya incluye ecuaciones. Evitar el cambio
         // de métricas al sustituir la fuente de reserva por la de KaTeX.

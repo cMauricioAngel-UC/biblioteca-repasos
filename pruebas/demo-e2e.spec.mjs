@@ -188,3 +188,14 @@ test("el marco SVG conserva tinta, trama y leyenda al imprimir", async ({page}) 
   await page.emulateMedia({media:"screen"});
   expect((await figura.boundingBox()).width).toBe(antes.width);
 });
+
+test("un error local conserva el almacén y permite reintentar", async ({page}) => {
+  await page.route("**/api/contenido*", route => route.fulfill({status:503}));
+  await page.goto("/");
+  const boton = page.getByRole("button", {name:"Reintentar"});
+  await expect(boton).toBeVisible();
+  await expect(page.locator("html")).not.toHaveAttribute("data-demo", /.+/);
+  await page.unroute("**/api/contenido*");
+  await boton.click();
+  await expect(page.locator("#contenido")).toContainText("Cálculo y Funciones");
+});
