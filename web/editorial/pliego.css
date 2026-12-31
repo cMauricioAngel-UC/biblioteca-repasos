@@ -868,6 +868,9 @@
   }
 
   /* Tarjeta de matrices / cadena (MS) */
+  .editorial .ficha[data-pliego-perfil] .pliego-matriz-panel p {
+    color: var(--pliego-tinta);
+  }
   .pliego-matriz-panel {
     padding: 14px;
     border: 1px solid var(--pliego-borde);

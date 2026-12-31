@@ -137,17 +137,34 @@ test("componentes conserva notación, término y entrada a práctica", async ({p
 
 test("práctica y progreso solo piden diagramas declarados", async ({page}) => {
   const fallos = [];
-  page.on("requestfailed", r => fallos.push(r.url()));
-  page.on("response", r => { if (r.status() >= 400) fallos.push(r.url()); });
-  for (const ruta of ["demo-calculo#bloque/demo-calculo/demo-calc-transformaciones",
-                      "demo-calculo#progreso", "demo-vectores#bloque/demo-vectores/demo-vec-componentes"]) {
-    const archivo = ruta.endsWith("#progreso") ? page.waitForResponse("**/api/archivo") : null;
-    await page.goto("/web/index.html?curso=" + ruta, {waitUntil:"networkidle"});
+  const context = page.context();
+  context.on("requestfailed", r => fallos.push([r.url(), r.failure().errorText]));
+  context.on("response", r => { if (r.status() >= 400) fallos.push(r.url()); });
+  // Aislar cada navegación evita que la siguiente cancele recursos aún en vuelo.
+  await Promise.all(["demo-calculo#bloque/demo-calculo/demo-calc-transformaciones",
+    "demo-calculo#progreso", "demo-vectores#bloque/demo-vectores/demo-vec-componentes"].map(async ruta => {
+    const vista = ruta.startsWith("demo-vectores") ? page : await context.newPage();
+    const archivo = ruta.endsWith("#progreso") ? vista.waitForResponse("**/api/archivo") : null;
+    await vista.goto("/web/index.html?curso=" + ruta, {waitUntil:"networkidle"});
     if (archivo) await (await archivo).finished();
-  }
+  }));
   expect(fallos).toEqual([]);
   const imagen = page.locator("#topic-diagram");
   await expect(imagen).toHaveAttribute("alt", /Vector v/);
   await expect(imagen).toHaveJSProperty("complete", true);
   expect(await imagen.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+});
+
+test("la lectura mantiene contraste AA y foco visible", async ({page}) => {
+  await page.goto("/?curso=demo-calculo&tema=demo-calc-unicidad&estudio=1");
+  const panel = page.locator(".pliego-matriz-panel");
+  await expect(panel.locator("p")).toHaveCount(2);
+  const boton = page.getByRole("button", {name:"Acercar detalle"}).first();
+  await page.keyboard.press("Tab");
+  await boton.focus();
+  expect(await boton.evaluate(el => el.matches(":focus-visible") &&
+    getComputedStyle(el).outlineStyle !== "none")).toBe(true);
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze();
+  expect(results.violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([]);
 });
