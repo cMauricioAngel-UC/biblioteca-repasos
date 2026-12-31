@@ -1310,6 +1310,10 @@ def _validate_graphs(collection: dict[str, Any], allow_legacy: bool) -> None:
                     hint = " (usa --allow-legacy-graph durante Hito 1)"
                 raise CompileError(f"{ctx}: graph.type '{gtype}' no permitido{hint}.")
             _validate_graph_values(graph, ctx)
+            if gtype == "transformaciones" and "keyPointsBase" in graph:
+                puntos = graph["keyPointsBase"]
+                if not isinstance(puntos, list) or not puntos:
+                    raise CompileError(f"{ctx}: keyPointsBase debe ser una lista no vacía de números.")
             if gtype in FAMILIAS_MS:
                 probe = graph.get("probe")
                 if not isinstance(probe, dict) or not all(_is_finite_number(probe.get(k)) for k in ("min", "max", "value", "step")):

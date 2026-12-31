@@ -99,3 +99,22 @@ test("un tema nuevo usa el perfil automático sin escena privada", async ({page}
   });
   expect(perfil).toEqual([[], null, "plano"]);
 });
+
+test("transformaciones comparte puntos entre gráfica y tabla", async ({page}) => {
+  const errores = [];
+  page.on("console", msg => { if (msg.type() === "error") errores.push(msg.text()); });
+  page.on("pageerror", error => errores.push(error.message));
+  await page.goto("/?curso=demo-calculo&tema=demo-calc-transformaciones&estudio=1");
+  await expect(page.locator("svg .transformada").first()).toBeVisible();
+  await page.locator(".etapas button").filter({hasText: "Vertical"}).first().click();
+  const k = page.getByRole("slider", {name: "Traslado vertical k"}).first();
+  await expect(k).toHaveValue("1");
+  await k.press("End");
+  await expect(k).toHaveValue("4");
+  await page.getByRole("tab", {name: "Tabla", exact:true}).first().click();
+  const tabla = page.locator('[role="tabpanel"]:visible table').first();
+  await expect(tabla.locator("tbody tr")).toHaveCount(3);
+  await expect(tabla.locator("annotation").last()).toContainText("0;\\,6");
+  await expect(page.getByText("Reintentar")).toHaveCount(0);
+  expect(errores).toEqual([]);
+});

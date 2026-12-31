@@ -1139,6 +1139,10 @@ function barra(s, interior, pantalla, tabla, actualizarTabla) {
 }
 
 export function explorar(spec, alt, ctx = {}) {
+  if (spec?.type === "transformaciones") {
+    const puntos = [0, 1, 4].filter(x => Number.isFinite(valor(spec.base, x)));
+    spec = { views: ["grafica", "tabla"], keyPointsBase: puntos, ...spec };
+  }
   const esVector2d = spec?.type === "vectores-2d" && MODOS_VECTORES.includes(spec?.mode);
   const plano = spec?.type === "plano-sonda";
   const dibujar = esVector2d ? dibujarVectores : plano ? modos.get(spec.mode) : familias.get(spec?.type);

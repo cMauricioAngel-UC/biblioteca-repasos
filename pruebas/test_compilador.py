@@ -54,8 +54,6 @@ class CompilerIntegrityTests(unittest.TestCase):
         self.assertGreater(len(data.get("elements", [])), 5)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class Mapas(unittest.TestCase):
@@ -75,3 +73,18 @@ class Mapas(unittest.TestCase):
             subprocess.run(cmd, check=True, capture_output=True)
             self.assertEqual(destino.read_bytes(), original)
             subprocess.run(comprobar, check=True, capture_output=True)
+
+
+class Transformaciones(unittest.TestCase):
+    def test_puntos_explicitos_invalidos(self):
+        import runpy
+        modulo = runpy.run_path("herramientas/compilar-curso.py")
+        for valor in [False, None, [], [1, "2"]]:
+            graph = {"type": "transformaciones", "keyPointsBase": valor}
+            coleccion = {"topics": [{"id": "ejemplo", "theory": {"graph": graph}}]}
+            with self.assertRaises(modulo["CompileError"]):
+                modulo["_validate_graphs"](coleccion, False)
+
+
+if __name__ == "__main__":
+    unittest.main()
