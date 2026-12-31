@@ -27,11 +27,22 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "contenido" / "repasos.json"
-BOOKS_CONFIG = ROOT / "contenido" / "libros.json"
+# Un clon conserva sus rutas históricas. Un paquete instalado es de solo lectura.
+def perfil():
+    if os.getenv("BIBLIOTECA_DATOS"):
+        return Path(os.environ["BIBLIOTECA_DATOS"]).expanduser().resolve()
+    if not __package__:
+        return ROOT / "data"
+    base = os.getenv("XDG_DATA_HOME") or Path.home() / ".local" / "share"
+    return Path(base).expanduser().resolve() / "biblioteca-repasos"
+
+
+DATOS = perfil()
+BOOKS_CONFIG = (DATOS if __package__ or os.getenv("BIBLIOTECA_DATOS") else ROOT / "contenido") / "libros.json"
 RESOURCES = ROOT / "contenido" / "recursos"
 BOARDS = ROOT / "contenido" / "pizarras"
 WEB = ROOT / "web"
-BOOK_FILES = ROOT / "data" / "libros"
+BOOK_FILES = DATOS / "libros"
 
 
 def load_books_config(path: Path = BOOKS_CONFIG) -> tuple[dict, ...]:
@@ -2057,7 +2068,7 @@ def main():
     parser.add_argument("--open", action="store_true", help="Abrir el navegador al iniciar")
     parser.add_argument("--review", action="store_true", help="Imprimir revisión Markdown y salir")
     args = parser.parse_args()
-    db_path = args.database or (ROOT / "data" / "progreso.sqlite3")
+    db_path = args.database or (DATOS / "progreso.sqlite3")
     if args.database and str(db_path) != ":memory:":
         db_path = db_path.expanduser().resolve()
     try:

@@ -101,3 +101,13 @@ inventar revisiones anteriores. Medir carga de repaso y recuerdo diferido
 con participación voluntaria antes de adoptarlo. Desactivar el adaptador
 debería restituir la cola original directamente desde los intentos. No
 se añade ninguna dependencia al servidor.
+
+## Datos y recursos instalados
+
+El clon sigue usando `data/progreso.sqlite3` y `contenido/libros.json`.
+La distribución instalada lee sus recursos desde el paquete y conserva
+el estado en `$XDG_DATA_HOME/biblioteca-repasos` (por defecto bajo
+`~/.local/share`). Para aislar el perfil completo, define
+`BIBLIOTECA_DATOS` con una carpeta privada. Contendrá la base, la
+configuración opcional `libros.json` y `libros/`. La opción `--database`
+tiene prioridad para SQLite. Ninguna base se mueve al cambiar de perfil.
