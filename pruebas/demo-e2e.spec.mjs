@@ -1,3 +1,4 @@
+import { insertarFigura } from "./figura.mjs";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -171,18 +172,7 @@ test("la lectura mantiene contraste AA y foco visible", async ({page}) => {
 
 test("el marco SVG conserva tinta, trama y leyenda al imprimir", async ({page}) => {
   await page.goto("/?curso=demo-calculo&tema=demo-calc-unicidad&estudio=1");
-  const ficha = page.locator(".ficha[data-pliego-perfil]").first();
-  await ficha.evaluate(el => el.insertAdjacentHTML("beforeend", `
-    <figure id="ensayo" class="pliego-svg-marco">
-      <svg viewBox="0 0 400 110">
-        <defs><pattern id="rayado" width="8" height="8" patternUnits="userSpaceOnUse">
-          <path d="M0 0L8 8" stroke="black"/></pattern></defs>
-        <rect width="400" height="110" fill="white"/>
-        <rect width="80" height="60" fill="teal"/>
-        <rect x="90" width="80" height="60" fill="url(#rayado)"/>
-        <text x="5" y="90">Muestra</text>
-      </svg><figcaption>Leyenda de prueba</figcaption>
-    </figure>`));
+  await insertarFigura(page);
   const figura = page.locator("#ensayo");
   const antes = await figura.boundingBox();
   await page.emulateMedia({media:"print"});

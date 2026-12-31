@@ -42,3 +42,8 @@ jobs:
 
       - name: Run Playwright E2E & accessibility tests
         run: npm run test:e2e
+
+      - name: Check A4 and long-form printing in Chromium
+        run: |
+          sudo apt-get install -y poppler-utils
+          npm run test:print
