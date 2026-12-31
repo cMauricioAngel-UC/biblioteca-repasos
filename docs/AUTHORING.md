@@ -157,3 +157,12 @@ nuevo en una carpeta existente. Los perfiles CSV y TSV admiten comillas y
 saltos internos. Las posibles fórmulas de hoja de cálculo se rechazan sin
 alterar el original. Escribe valores negativos como `$-2$` si usas matemáticas.
 El contenido se trata como texto. No se importan programaciones ni historiales.
+
+También puedes elegir `anki` o `quizlet` como origen o destino.
+En [Anki](https://docs.ankiweb.net/importing/text-files.html), selecciona
+tabulador, dos campos y HTML desactivado. No incluyas cabeceras de mazo.
+En [Quizlet](https://help.quizlet.com/hc/en-us/articles/360029977151-Creating-sets-by-importing-content),
+usa tabulador entre términos y salto de línea entre tarjetas. Si alguno
+aparece dentro de un campo el conversor indica la fila para revisión.
+Se probaron los formatos con ejemplos sintéticos. Queda pendiente probar
+cada producto con su interfaz real. Nada se envía a servicios externos.

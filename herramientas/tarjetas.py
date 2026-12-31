@@ -4,7 +4,7 @@ import csv
 from pathlib import Path
 from typing import NamedTuple
 
-FORMATOS = {"csv": ",", "tsv": "\t"}
+FORMATOS = {"csv": ",", "tsv": "\t", "anki": "\t", "quizlet": "\t"}
 
 
 class Tarjeta(NamedTuple):
@@ -22,6 +22,10 @@ def comprobar(tarjetas, formato):
                 raise ValueError(f"Fila {n}: campo vacío")
             if campo.lstrip().startswith(("=", "+", "-", "@")) or campo.startswith(("\t","\r","\n")):
                 raise ValueError(f"Fila {n}: posible fórmula de hoja de cálculo. Usa delimitadores de matemáticas.")
+            if formato == "quizlet" and any(c in campo for c in "\t\r\n"):
+                raise ValueError(f"Fila {n}: tabulación o salto incompatible con Quizlet")
+        if formato == "anki" and par[0].startswith("#"):
+            raise ValueError(f"Fila {n}: posible directiva de Anki")
         if tuple(par) in vistos:
             raise ValueError(f"Fila {n}: tarjeta duplicada")
         vistos.add(tuple(par))
@@ -31,7 +35,8 @@ def comprobar(tarjetas, formato):
 
 def leer(ruta, formato):
     with ruta.open("r", encoding="utf-8-sig", newline="") as f:
-        filas = csv.reader(f, delimiter=FORMATOS[formato], strict=True)
+        filas = csv.reader(f, delimiter=FORMATOS[formato], strict=True,
+                           quoting=csv.QUOTE_NONE if formato == "quizlet" else csv.QUOTE_MINIMAL)
         try:
             datos = list(filas)
         except csv.Error as error:
@@ -43,7 +48,8 @@ def leer(ruta, formato):
 def escribir(ruta, tarjetas, formato):
     comprobar(tarjetas, formato)
     with ruta.open("x", encoding="utf-8", newline="") as f:
-        csv.writer(f, delimiter=FORMATOS[formato], quoting=csv.QUOTE_ALL).writerows(tarjetas)
+        csv.writer(f, delimiter=FORMATOS[formato], quotechar=None if formato == "quizlet" else '"',
+                   quoting=csv.QUOTE_NONE if formato == "quizlet" else csv.QUOTE_ALL).writerows(tarjetas)
 
 
 def convertir(entrada, origen, destino, salida=None):

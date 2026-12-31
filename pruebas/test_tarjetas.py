@@ -27,3 +27,23 @@ class Tarjetas(unittest.TestCase):
             with self.subTest(fila=fila), self.assertRaisesRegex(ValueError, "2:"):
                 t.convertir(self.entrada, "csv", "tsv", self.salida)
             self.assertFalse(self.salida.exists())
+
+    def test_perfiles(self):
+        for fmt in ("anki", "quizlet"):
+            pares = [("Área","base por altura"), ("¿Sí?",'"Sí"')]
+            t.escribir(self.entrada, pares, fmt)
+            if fmt == "quizlet":
+                self.assertEqual(self.entrada.read_text(), 'Área\tbase por altura\n¿Sí?\t"Sí"\n')
+            self.assertEqual(t.leer(self.entrada, fmt), pares)
+            self.entrada.unlink()
+            self.entrada.write_text("a\tb\thistorial\n")
+            with self.assertRaises(ValueError):
+                t.leer(self.entrada, fmt)
+            self.entrada.unlink()
+        for texto in ("a\tb", "a\nb"):
+            with self.assertRaisesRegex(ValueError, "Fila 1"):
+                t.escribir(self.salida, [(texto,"c")], "quizlet")
+            self.assertFalse(self.salida.exists())
+            t.escribir(self.entrada, [(texto,"c")], "anki")
+            self.assertEqual(t.leer(self.entrada, "anki"), [(texto,"c")])
+            self.entrada.unlink()
