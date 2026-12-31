@@ -119,3 +119,17 @@ header.site-header :focus-visible { outline: 2px solid currentColor; outline-off
 @media (forced-colors: active) {
   #nav a[aria-current]::after { border-bottom-color: Highlight; }
 }
+
+#aviso-demo {
+  background: #fff9e6;
+  color: #332e23;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: .35rem .8rem;
+  gap: .4rem 1rem;
+  font: 14px/1.4 system-ui, sans-serif;
+}
+#aviso-demo button { color: inherit; background: transparent; border: 1px solid; padding: .3rem .6rem; cursor: pointer; }
+@media print { #aviso-demo { display: none; } }

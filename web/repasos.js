@@ -12,7 +12,7 @@ const solutionSection = byId("solution-section");
 const resourcesSection = byId("recursos-visuales");
 const resourceModal = byId("resource-modal");
 const modalStage = byId("modal-stage");
-const backupKey = "biblioteca-repasos-borradores-v1";
+const backupKey = prefijoDemo + "biblioteca-repasos-borradores-v1";
 const zoomLevels = [100, 135, 175, 225];
 
 let catalog;
@@ -26,7 +26,7 @@ let writeQueue = Promise.resolve();
 let draftTimer;
 let recording = false;
 const pendingAttempts = new Map();
-const attemptKey = id => "biblioteca-intento-pendiente-v1:" + id;
+const attemptKey = id => prefijoDemo + "biblioteca-intento-pendiente-v1:" + id;
 let reviewAttemptId=null;
 let activeResourceIndex = 0;
 let modalZoomIndex = 0;
@@ -440,7 +440,7 @@ function setResourceView(view) {
 }
 
 function setupResourceLibrary() {
-  const key = "biblioteca-repasos-vista-recursos";
+  const key = prefijoDemo + "biblioteca-repasos-vista-recursos";
   try {
     setResourceView(localStorage.getItem(key) === "list" ? "list" : "grid");
   } catch {

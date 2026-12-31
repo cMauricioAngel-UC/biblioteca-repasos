@@ -4,7 +4,7 @@ let pendingSession = false;
 let comparisonKey = "";
 let historyComparisonKey = "";
 let activeWorkMode = "board";
-const selectionStorageKey = "biblioteca-repasos-seleccion-v1";
+const selectionStorageKey = prefijoDemo + "biblioteca-repasos-seleccion-v1";
 const rememberedSelection = loadPracticeSelection();
 let activePartKey = null;
 let activeRubric = null;
@@ -456,7 +456,7 @@ function setupPractice() {
   byId("saved-work-dialog").onclose = () => byId("saved-work").replaceChildren();
 
   const focusButton = byId("focus-toggle");
-  const preference = "biblioteca-repasos-concentracion";
+  const preference = prefijoDemo + "biblioteca-repasos-concentracion";
   try {
     document.body.dataset.concentracion = String(localStorage.getItem(preference) !== "false");
   } catch { /* La práctica también funciona con almacenamiento de navegador restringido. */ }

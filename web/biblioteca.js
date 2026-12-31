@@ -4,7 +4,7 @@ const frameData = new WeakMap();
 let visibleActivity = "";
 let visibleTopic = "",
   loadNumber = 0;
-const pendingKey = (id) => "biblioteca-taller-pendiente-v1:" + id;
+const pendingKey = (id) => prefijoDemo + "biblioteca-taller-pendiente-v1:" + id;
 function orderIcon(direction) {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
@@ -51,6 +51,7 @@ function saveLocal(widget) {
   }
 }
 async function getWidget(topicId) {
+  if (baseDemo) return {topicId, revision: 0, payload: {}, dirty: false};
   if (widgets.has(topicId)) return widgets.get(topicId);
   const result = await request(
     "/api/taller?tema=" + encodeURIComponent(topicId),

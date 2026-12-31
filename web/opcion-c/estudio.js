@@ -1,6 +1,6 @@
 "use strict";
 
-const STUDY_ANCHOR_KEY = "biblioteca-repasos-lectura-v1";
+const STUDY_ANCHOR_KEY = prefijoDemo + "biblioteca-repasos-lectura-v1";
 const STUDY_SECTIONS = new Set(["sesion", "guia", "practica", "pizarras", "laminas", "intentos"]);
 const STUDY_SECTION_LABELS = {
   sesion: "Sesión",
