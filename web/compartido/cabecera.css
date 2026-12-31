@@ -137,3 +137,4 @@ html[data-demo] :is([data-nav="libros"], [data-nav="tanda"], #new-topic, #backup
   #toggle-desk-rail, [data-work-mode="board"], #return-to-board, #writing-return, #expand-work) {
   display: none !important;
 }
+html[data-demo] a.pizarra { display: none !important; }
