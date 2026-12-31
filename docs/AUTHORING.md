@@ -96,3 +96,23 @@ La validación trabaja en una copia temporal con el compilador del clon y su
 KaTeX. Solo procesa Markdown y JSON. Rechaza enlaces simbólicos y recursos
 ajenos al inventario. Los ejecutables, complementos y recursos arbitrarios
 quedan fuera de v1. Revisa los textos y los derechos antes de usarlos.
+
+### Instalación privada desde el clon
+
+El comando anterior previsualiza las altas y los cambios sin escribir en el
+perfil. Corrige cualquier conflicto y añade `--aplicar` para confirmar.
+Instala un paquete a la vez. El directorio ignorado `data/paquetes` contiene
+generaciones completas. Cada una incluye catálogo, índice, procedencias y
+manifiestos. El archivo `actual` cambia al final. El primer paquete inicia
+un catálogo independiente, sin fusionar automáticamente las demos.
+
+```bash
+python3 herramientas/paquetes.py contenido/cursos/demo-vectores --aplicar
+rev=$(cat data/paquetes/actual)
+python3 servidor.py --catalogo "data/paquetes/$rev/repasos.json" --database data/prueba.sqlite3
+```
+
+Para volver a la versión previa usa el valor anterior de `rev` al iniciar el
+servidor. Conserva la misma base para continuar estudiando. Usa otra base
+si cambias a una colección ajena con ID coincidentes. El origen declarado
+ayuda a detectar colisiones, pero no autentica al autor. No publiques el perfil.

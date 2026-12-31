@@ -44,3 +44,39 @@ class Paquetes(unittest.TestCase):
         tema.symlink_to(self.raiz/"externo.json")
         with self.assertRaises(ValueError):
             p.validar(self.curso)
+
+    def test_instalacion(self):
+        from unittest.mock import patch
+        import servidor
+
+        destino = self.raiz/"privado"
+        plan = p.instalar(self.curso, destino)
+        self.assertFalse(destino.exists())
+        self.assertEqual(len(plan["altas"]), 2)
+        inicial = p.instalar(self.curso, destino, True)["revision"]
+        self.assertEqual(inicial, p.instalar(self.curso, destino, True)["revision"])
+        estado = destino/"actual"
+        anterior = {f.name:f.read_bytes() for f in (destino/inicial).iterdir()}
+        tema = self.curso / p.leer(self.archivo)["weeks"][0]
+        tid = p.leer(tema)["id"]
+        db = servidor.connect(self.raiz/"test.sqlite3")
+        self.addCleanup(db.close)
+        db.execute("INSERT INTO topic_progress(topic_id,draft) VALUES(?,?)", (tid,"avance"))
+        db.commit()
+        tema.write_text(json.dumps({**p.leer(tema), "title":"Tema revisado"}))
+        escribir = Path.write_bytes
+        def falla(path, datos):
+            if path.name == "indice-agente.json" and path.parent.name == "revision":
+                raise OSError("fallo simulado")
+            return escribir(path, datos)
+        with patch.object(Path, "write_bytes", falla), self.assertRaises(OSError):
+            p.instalar(self.curso, destino, True)
+        self.assertEqual(estado.read_text(), inicial)
+        self.assertEqual(anterior, {f.name:f.read_bytes() for f in (destino/inicial).iterdir()})
+        self.assertEqual(p.instalar(self.curso, destino, True)["cambios"], [tid])
+        _, ids = servidor.load_catalog(destino/estado.read_text()/"repasos.json")
+        self.assertIn(tid, ids)
+        self.assertEqual(db.execute("SELECT draft FROM topic_progress WHERE topic_id=?", (tid,)).fetchone()[0], "avance")
+        self.meta.write_text(json.dumps({**p.leer(self.meta), "origen":"otro"}))
+        with self.assertRaisesRegex(ValueError, "Conflicto"):
+            p.instalar(self.curso, destino, True)

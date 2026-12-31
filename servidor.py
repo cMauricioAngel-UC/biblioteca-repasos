@@ -2053,6 +2053,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--database", type=Path, help="Ruta opcional a la base SQLite")
+    parser.add_argument("--catalogo", type=Path, default=CONTENT, help="Catálogo local compilado")
     parser.add_argument("--open", action="store_true", help="Abrir el navegador al iniciar")
     parser.add_argument("--review", action="store_true", help="Imprimir revisión Markdown y salir")
     args = parser.parse_args()
@@ -2060,9 +2061,9 @@ def main():
     if args.database and str(db_path) != ":memory:":
         db_path = db_path.expanduser().resolve()
     try:
-        catalog, _, content_stat = read_catalog(CONTENT)
+        catalog, _, content_stat = read_catalog(args.catalogo)
     except FileNotFoundError:
-        print(f"Falta el catálogo: {CONTENT}", file=sys.stderr)
+        print(f"Falta el catálogo: {args.catalogo}", file=sys.stderr)
         return 2
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         print(f"Catálogo inválido: {exc}", file=sys.stderr)
@@ -2070,7 +2071,7 @@ def main():
     topic_courses = catalog_topic_courses(catalog)
     app_state = AppState(catalog=catalog, topic_courses=topic_courses, database=str(db_path),
                          db_lock=threading.Lock(), port=args.port,
-                         content_path=CONTENT, content_stat=content_stat)
+                         content_path=args.catalogo, content_stat=content_stat)
     if args.review:
         db = app_state["db"]
         try:

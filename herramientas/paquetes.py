@@ -90,8 +90,64 @@ def validar(origen):
         return preparar(origen, Path(tmp), {"collections": []})[0]["id"]
 
 
+def instalar(origen, destino, aplicar=False):
+    """Una sola escritura visible cambia la generación activa. Instalar en serie."""
+    import hashlib
+
+    actual = destino / "actual"
+    anterior = actual.read_text().strip() if actual.is_file() else None
+    if anterior and not re.fullmatch("[0-9a-f]{64}", anterior):
+        raise ValueError("Puntero inválido")
+    base = destino / anterior if anterior else None
+    catalogo = leer(base/"repasos.json") if base else {"collections":[]}
+    propietarios = leer(base/"paquetes.json") if base else {}
+    with TemporaryDirectory() as tmp:
+        temporal = Path(tmp)
+        curso, meta = preparar(origen, temporal, catalogo)
+        cid = curso["id"]
+        if cid in propietarios and propietarios[cid]["origen"] != meta["origen"]:
+            raise ValueError("Conflicto de procedencia")
+        antes = next((c for c in catalogo["collections"] if c["id"] == cid), {"topics":[]})
+        viejos = {t["id"]:t for t in antes["topics"]}
+        nuevos = {t["id"]:t for t in curso["topics"]}
+        if viejos.keys() - nuevos.keys():
+            raise ValueError("La actualización elimina ID existentes")
+        plan = {"altas":sorted(nuevos.keys()-viejos.keys()),
+                "cambios":sorted(k for k in viejos if viejos[k] != nuevos[k])}
+        propietarios[cid] = meta
+        archivos = {nombre:(temporal/nombre).read_bytes() for nombre in ("repasos.json","indice-agente.json")}
+        archivos["paquetes.json"] = json.dumps(propietarios, sort_keys=True).encode()
+        for nombre in propietarios:
+            ruta = temporal/"fuentes/dist/manifest.json" if nombre == cid else base/("manifest-"+nombre+".json")
+            archivos["manifest-"+nombre+".json"] = ruta.read_bytes()
+        huellas = {k:hashlib.sha256(v).hexdigest() for k,v in archivos.items()}
+        revision = hashlib.sha256(json.dumps(huellas, sort_keys=True).encode()).hexdigest()
+        plan.update(anterior=anterior, revision=revision)
+        if not aplicar or revision == anterior:
+            return plan
+        destino.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=destino) as staging:
+            salida = Path(staging)/"revision"
+            salida.mkdir()
+            for nombre, datos in archivos.items():
+                (salida/nombre).write_bytes(datos)
+            generacion = destino/revision
+            if not generacion.exists():
+                salida.rename(generacion)
+            if any((generacion/k).read_bytes() != v for k,v in archivos.items()):
+                raise ValueError("Revisión incompleta")
+            puntero = Path(staging)/"actual"
+            puntero.write_text(revision)
+            puntero.replace(actual)
+        return plan
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("origen", type=Path)
+    cli.add_argument("--aplicar", action="store_true")
     args = cli.parse_args()
-    print(validar(args.origen))
+    try:
+        print(json.dumps(instalar(args.origen, RAIZ/"data/paquetes", args.aplicar), indent=2))
+    except (KeyError, ValueError, TypeError, OSError) as error:
+        cli.error(str(error))
