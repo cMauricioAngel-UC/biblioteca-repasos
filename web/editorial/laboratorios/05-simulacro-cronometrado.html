@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es" class="editorial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulacro cronometrado · Biblioteca de repasos</title>
+  <link rel="icon" href="/web/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../papel.css?v=20261228">
+  <link rel="stylesheet" href="/web/compartido/cabecera.css?v=20261228">
+  <link rel="stylesheet" href="./base.css?v=20261228">
+  <link rel="stylesheet" href="./05-simulacro-cronometrado.css?v=20261228">
+  <script defer src="/web/compartido/cabecera.js?v=20261228"></script>
+  <script type="module" src="./05-simulacro-cronometrado.js?v=20261228"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header"></header>
+  <main id="contenido" tabindex="-1">
+    <div class="ruta"><a href="/">Mis cursos</a><span id="timer-display" role="timer">Listo · 10:00</span></div>
+    <header class="intro">
+      <h1>Simulacro cronometrado</h1>
+      <p>Responde sin pistas. Al entregar verás las soluciones para contrastar con tus respuestas y podrás descargar la revisión.</p>
+    </header>
+
+  <section class="card" id="setup-panel">
+    <div class="row">
+      <label class="field">Duración
+        <select id="sel-dur">
+          <option value="300">5 min</option>
+          <option value="600" selected>10 min</option>
+          <option value="1200">20 min</option>
+        </select>
+      </label>
+      <label class="field">Curso / mezcla
+        <select id="sel-course">
+          <option value="Mixto" selected>Intercalado</option>
+          <option value="MS">Matemática Superior</option>
+          <option value="ALGA">Álgebra y Geometría Analítica</option>
+          <option value="CPT2">Comunicación escrita</option>
+          <option value="GIA">Gestión de la Información y del Aprendizaje</option>
+          <option value="MN">Modelado de Negocios</option>
+        </select>
+      </label>
+      <button type="button" class="btn primary" id="btn-start">Iniciar simulacro</button>
+    </div>
+  </section>
+
+  <section id="exam-panel" hidden>
+    <div class="row" style="justify-content:space-between;margin-bottom:0.75rem;">
+      <span id="phase-status" aria-live="polite" style="font-family:var(--mono);font-size:0.88rem;color:var(--enlace);">Fase de examen · sin pistas ni claves</span>
+      <div style="display:flex;gap:0.5rem;">
+        <button type="button" class="btn" id="btn-pause">Pausar reloj</button>
+        <button type="button" class="btn warn" id="btn-submit">Entregar y revisar</button>
+      </div>
+    </div>
+    <div id="questions-list"></div>
+  </section>
+
+  <section id="review-panel" hidden>
+    <div class="card">
+      <p style="margin:0;font-family:var(--serif);font-size:1.15rem;" id="review-summary" aria-live="polite"></p>
+      <div class="row" style="margin-top:0.75rem;">
+        <button type="button" class="btn primary" id="btn-export">Descargar revisión</button>
+        <button type="button" class="btn" id="btn-restart">Nuevo simulacro</button>
+      </div>
+    </div>
+    <div id="review-list"></div>
+    <pre class="export-out" tabindex="0" role="region" aria-label="Texto de la descarga" id="export-out" hidden></pre>
+  </section>
+  <footer class="note">Las respuestas quedan en esta pestaña hasta que la cierres o recargues. Descarga una copia antes de salir.</footer>
+  </main>
+</body>
+</html>

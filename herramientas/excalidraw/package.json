@@ -1,0 +1,17 @@
+{
+  "name": "ex18",
+  "version": "1.0.0",
+  "description": "",
+  "main": "orig.js",
+  "scripts": {
+    "test": "node ../../pruebas/mapas.cjs && node ../../pruebas/contraste-mapas.cjs"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "@excalidraw/excalidraw": "0.18.1",
+    "esbuild": "^0.28.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

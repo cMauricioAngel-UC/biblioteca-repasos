@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es" class="editorial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142C3C">
+  <meta name="description" content="Estante de libros técnicos en PDF con lector en papel, anotaciones, sumillas y mapas vivos locales.">
+  <title>Libros · Biblioteca de repasos</title>
+  <link rel="icon" href="/web/marca.svg" type="image/svg+xml">
+  <link rel="preload" href="/web/tipografias/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/web/tipografias/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/web/tipografias/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <script defer src="/web/compartido/cabecera.js?v=20261228"></script>
+  <link rel="stylesheet" href="/web/editorial/papel.css?v=20261228">
+  <link rel="stylesheet" href="./base.css?v=20261228">
+  <link rel="stylesheet" href="./pdf.css?v=20261228">
+  <link rel="stylesheet" href="./libros.css?v=20261228">
+  <link rel="stylesheet" href="/web/compartido/cabecera.css?v=20261228">
+  <script type="module" src="./libros.js?v=20261228"></script>
+</head>
+<body class="libros">
+  <a class="saltar-lector" href="#contenido">Saltar al contenido</a>
+  <header class="site-header"></header>
+
+  <main id="contenido" tabindex="-1">
+    <section id="estante" class="estante" aria-labelledby="titulo-estante" hidden>
+      <header class="cabecera-estante">
+        <h1 id="titulo-estante">Libros</h1>
+        <p id="conteo-libros" class="conteo-libros"></p>
+      </header>
+
+      <div id="categorias-libros" class="categorias-libros" role="group" aria-label="Filtrar libros por tema"></div>
+
+      <div id="estante-grupos" class="estante-grupos">
+        <ul id="lista-libros" class="lista-libros estante-portadas" aria-label="Volúmenes en el estante"></ul>
+      </div>
+
+      <article id="portadilla-libro" class="portadilla" aria-live="polite" hidden>
+        <div class="portadilla-cubierta" id="portadilla-cubierta" aria-hidden="true">
+          <div id="cubierta-imagen-slot" class="cubierta-imagen-slot" hidden></div>
+          <div class="cubierta-libro" id="cubierta-libro">
+            <span class="cubierta-folio" id="cubierta-folio"></span>
+            <strong class="cubierta-titulo" id="cubierta-titulo"></strong>
+            <span class="cubierta-autor" id="cubierta-autor"></span>
+          </div>
+        </div>
+        <div class="portadilla-info">
+          <h2 id="portadilla-titulo"></h2>
+          <p id="portadilla-autor" class="portadilla-autor"></p>
+          <div class="portadilla-avance">
+            <p id="portadilla-pagina" class="libro-pagina"></p>
+            <div class="barra-progreso" aria-hidden="true"><span id="portadilla-barra"></span></div>
+          </div>
+          <div class="portadilla-acciones">
+            <a id="portadilla-leer" class="accion portadilla-principal" href="#">
+              <span>Leer libro</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
+            <a id="portadilla-mapa" class="accion portadilla-secundaria" href="#" hidden>
+              <span id="portadilla-mapa-texto">Abrir mapa vivo</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="lector" class="lector" aria-labelledby="titulo-libro" hidden>
+      <header class="cabecera-lector">
+        <a class="volver-libros" href="./index.html">← Volver a Libros</a>
+        <div class="cabecera-lector-titulo">
+          <h1 id="titulo-libro"></h1>
+          <p id="autor-libro"></p>
+        </div>
+      </header>
+
+      <div id="mesa" class="mesa">
+        <section class="lectura" aria-label="Páginas del libro">
+          <div class="herramientas" role="group" aria-label="Controles de lectura">
+            <form id="ir-pagina" class="grupo-herramientas" aria-label="Paginación">
+              <button id="anterior" type="button" aria-label="Página anterior" title="Página anterior">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <label class="solo-lector" for="numero-pagina">Número de página</label>
+              <input id="numero-pagina" name="pagina" type="number" inputmode="numeric" min="1" required>
+              <span id="total-paginas" class="total-paginas"></span>
+              <button id="siguiente" type="button" aria-label="Página siguiente" title="Página siguiente">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </form>
+            <div class="grupo-herramientas" role="group" aria-label="Zoom">
+              <button id="reducir" type="button" aria-label="Alejar" title="Alejar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+              </button>
+              <button id="ajustar" type="button" aria-label="100 % · Ajustar página al ancho" title="Ajustar al ancho">100 %</button>
+              <button id="ampliar" type="button" aria-label="Acercar" title="Acercar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg>
+              </button>
+            </div>
+            <div class="grupo-herramientas" role="group" aria-label="Herramientas de anotación" aria-describedby="ayuda-subrayar">
+              <button id="subrayar" type="button" aria-describedby="ayuda-subrayar" disabled>Subrayar</button>
+              <button id="marcar-punto" type="button" aria-pressed="false" title="Marca un punto de la página">Sumilla</button>
+              <button id="marcar-area" type="button" aria-pressed="false" title="Arrastra sobre una imagen o una página escaneada">Área</button>
+              <span id="ayuda-subrayar" class="solo-lector">Selecciona texto de la página para activar Subrayar.</span>
+            </div>
+            <label class="solo-lector" for="capitulos">Ir a un capítulo</label>
+            <select id="capitulos" hidden><option value="">Índice del libro</option></select>
+            <div class="grupo-herramientas paneles-lector" role="group" aria-label="Espacios de trabajo">
+              <button id="boton-margen" type="button" aria-expanded="false" aria-controls="margen">Anotaciones</button>
+              <button id="boton-pizarra" disabled type="button" aria-expanded="false" aria-controls="espacio-pizarra">Pizarra</button>
+            </div>
+          </div>
+
+          <p id="guia-lector" class="guia-lector" aria-live="polite" hidden></p>
+          <p id="estado-pagina" class="estado-libros" role="status" hidden></p>
+          <div id="bandeja-pagina" role="region" class="bandeja-pagina" tabindex="0" aria-label="Página del PDF">
+            <div id="hoja" class="hoja" data-modo="lectura"></div>
+          </div>
+          <div class="pie-paginacion">
+            <button id="siguiente-final" class="accion" type="button">Página siguiente</button>
+          </div>
+        </section>
+
+        <aside id="soporte-pizarra" class="soporte-pizarra" aria-label="Pizarra junto al libro" hidden>
+          <section id="espacio-pizarra" class="espacio-pizarra" aria-labelledby="titulo-pizarra">
+            <header class="cabecera-pizarra">
+              <div>
+                <h2 id="titulo-pizarra">Pizarra del libro</h2>
+                <p id="libro-pizarra"></p>
+              </div>
+              <div class="acciones-pizarra">
+                <p id="guardado-pizarra" role="status"></p>
+                <button id="reintentar-pizarra" class="accion" type="button" hidden>Reintentar guardado</button>
+                <button id="alternar-pizarra" class="accion" type="button">Ampliar</button>
+                <button id="cerrar-pizarra" class="accion" type="button" aria-label="Cerrar pizarra">Cerrar</button>
+              </div>
+              <div id="mapas-libro" role="group" aria-label="Pizarras del libro" hidden>
+                <select id="elegir-pizarra" aria-label="Pizarra del libro" aria-controls="pizarra">
+                  <option value="">Mi pizarra</option>
+                </select>
+                <button id="ir-personal" class="accion" type="button" hidden>Mi pizarra</button>
+                <details id="zonas-mapa" hidden>
+                  <summary class="accion">Zonas</summary>
+                  <div id="destinos-mapa"></div>
+                </details>
+                <button id="copia-mapa" class="accion" type="button" hidden>Anotar copia</button>
+              </div>
+            </header>
+            <div class="zona-pizarra">
+              <p id="estado-pizarra" role="status"></p>
+              <div id="pizarra" class="pizarra-libro"></div>
+            </div>
+          </section>
+        </aside>
+
+        <aside id="margen" class="margen" aria-labelledby="titulo-margen" hidden>
+          <header class="cabecera-margen">
+            <h2 id="titulo-margen" tabindex="-1">Anotaciones</h2>
+            <button id="cerrar-margen" class="accion" type="button">Cerrar</button>
+          </header>
+          <div class="acciones-margen">
+            <label class="solo-lector" for="filtro-notas">Mostrar anotaciones de</label>
+            <select id="filtro-notas">
+              <option value="pagina">Esta página</option>
+              <option value="libro">Todo el libro</option>
+            </select>
+            <label class="solo-lector" for="filtro-color-notas">Filtrar por color</label>
+            <select id="filtro-color-notas" aria-label="Filtrar anotaciones por color">
+              <option value="todos">Todos los colores</option>
+              <option value="amarillo">Amarillo</option>
+              <option value="verde">Verde</option>
+              <option value="azul">Azul</option>
+              <option value="rosa">Rosa</option>
+            </select>
+            <button id="nota-pagina" class="accion" type="button">Nota de página</button>
+          </div>
+          <section id="repaso-sumillas" class="repaso-sumillas" aria-labelledby="titulo-repaso" hidden>
+            <h3 id="titulo-repaso">Repasar sumillas</h3>
+            <p id="progreso-repaso" class="progreso-repaso" aria-live="polite"></p>
+            <p id="pregunta-repaso" class="pregunta-repaso"></p>
+            <p id="respuesta-repaso" class="respuesta-repaso" hidden></p>
+            <div class="acciones-repaso">
+              <button id="revelar-sumilla" class="accion" type="button">Revelar nota</button>
+              <button id="pagina-sumilla" class="accion" type="button">Abrir página</button>
+              <button id="siguiente-sumilla" class="accion" type="button">Siguiente anotación</button>
+              <button id="salir-repaso" class="accion" type="button">Volver a anotaciones</button>
+            </div>
+            <a id="exportar-sumillas" class="accion enlace-accion" href="/api/revision?sumillas=1">Exportar sumillas de todos los libros</a>
+          </section>
+          <button id="iniciar-repaso" class="accion iniciar-repaso" type="button">Repasar sumillas</button>
+          <ul id="lista-notas" class="lista-notas" aria-label="Anotaciones guardadas"></ul>
+          <p id="sin-notas" class="ayuda-notas">Sin anotaciones. Selecciona texto en la página para subrayar, o usa Sumilla y Área.</p>
+          <section id="edicion-nota" class="edicion-nota" aria-labelledby="ancla-nota" hidden>
+            <h3 id="ancla-nota" tabindex="-1"></h3>
+            <blockquote id="fragmento-nota" hidden></blockquote>
+            <div class="detalle-nota">
+              <label for="color-nota">Color</label>
+              <select id="color-nota">
+                <option value="amarillo">Amarillo</option>
+                <option value="verde">Verde</option>
+                <option value="azul">Azul</option>
+                <option value="rosa">Rosa</option>
+              </select>
+            </div>
+            <label for="texto-nota">Sumilla</label>
+            <textarea id="texto-nota" rows="3" maxlength="12000"></textarea>
+            <div class="acciones-nota">
+              <button id="eliminar-nota" class="accion eliminar" type="button">Eliminar</button>
+            </div>
+          </section>
+          <div class="estado-guardado">
+            <p id="guardado" role="status"></p>
+            <button id="reintentar" class="accion" type="button" hidden>Reintentar guardado</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <p id="estado-libros" class="estado-libros" role="status">Abriendo libros…</p>
+  </main>
+  <footer class="pie-libros">El progreso se guarda en esta laptop.</footer>
+
+  <dialog id="dialogo-pizarra" class="dialogo-pizarra" aria-labelledby="titulo-pizarra"></dialog>
+</body>
+</html>

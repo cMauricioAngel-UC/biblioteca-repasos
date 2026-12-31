@@ -1,0 +1,1189 @@
+{
+  "collections": [
+    {
+      "id": "demo-vectores",
+      "course": "VEC",
+      "archetype": "cuantitativo",
+      "overviewBoard": {
+        "id": "mapa-vectores-demo",
+        "title": "De las componentes al producto escalar",
+        "src": "/pizarras/demo/mapa-vectores.excalidraw",
+        "mode": "explore",
+        "description": "Mapa semántico compilado desde una receta sin coordenadas (JSON -> Excalidraw)."
+      },
+      "title": "Vectores en ℝ² (Demo)",
+      "date": "2026-12-31",
+      "description": "Curso de demostración con el motor interactivo de vectores 2D y un mapa conceptual compilado para Excalidraw.",
+      "duration": 30,
+      "points": 10,
+      "currentUnit": 1,
+      "currentWeek": 1,
+      "weekMeta": [
+        {
+          "unit": 1,
+          "number": 1,
+          "title": "Componentes, norma y ortogonalidad"
+        }
+      ],
+      "sources": {
+        "openstax-calc3-2-3": {
+          "tipo": "web",
+          "etiqueta": "OpenStax · Calculus Vol. 3 §2.3 (CC BY 4.0)",
+          "url": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product",
+          "referencia": "Herman, E. y Strang, G. (2016). Calculus Volume 3, §2.3. OpenStax. CC BY 4.0."
+        }
+      },
+      "ticker": [
+        "Un vector libre describe desplazamiento: extremo final menos punto inicial (AB = B − A).",
+        "Dos vectores no nulos son ortogonales si y solo si su producto escalar es cero."
+      ],
+      "resources": [],
+      "units": [
+        {
+          "number": 1,
+          "title": "Unidad 1 · Geometría vectorial en el plano"
+        }
+      ],
+      "topics": [
+        {
+          "id": "demo-vec-componentes",
+          "title": "Componentes, desplazamiento y norma",
+          "shortTitle": "Componentes",
+          "unit": 1,
+          "week": 1,
+          "points": 5,
+          "goal": "Obtener las componentes de un vector entre dos puntos y calcular su longitud euclidiana.",
+          "keyFact": "El vector de A hacia B es AB = B − A y su norma es √(x² + y²).",
+          "guide": [
+            "Un punto fija una posición en el plano; un vector describe un desplazamiento con magnitud, dirección y sentido.",
+            "Para calcular el vector de A hacia B, resta siempre punto final menos punto inicial: AB = B − A."
+          ],
+          "theory": {
+            "diagram": "/recursos/demo/componentes.svg",
+            "diagramAlt": "Vector v = (4, 3) con sus componentes horizontales y verticales formando un triángulo rectángulo.",
+            "viewBox": "0 0 400 220",
+            "steps": [
+              {
+                "marker": 1,
+                "title": "Del punto final al radiovector",
+                "body": [
+                  "Si partes de $A(1,2)$ y llegas a $B(5,5)$, el desplazamiento es $\\mathbf{v}=B-A=(4,3)$. Su [[t:norma]] mide la longitud del segmento mediante Pitágoras: $\\|\\mathbf{v}\\|=\\sqrt{4^2+3^2}=5$."
+                ],
+                "marginNote": "Invertir el orden de la resta cambia el signo de ambas componentes pero conserva la longitud.",
+                "graph": {
+                  "type": "vectores-2d",
+                  "mode": "componentes",
+                  "u": [
+                    4,
+                    3
+                  ],
+                  "views": [
+                    "grafica",
+                    "tabla"
+                  ],
+                  "tableLabel": "Tabla de componentes",
+                  "fullscreen": true
+                },
+                "caption": "Ajusta las componentes de u para observar cómo cambian sus proyecciones, norma y ángulo."
+              }
+            ]
+          },
+          "prompt": [
+            "Dados los puntos A(−2, 1) y B(1, 5), determina las componentes del vector AB y su norma (5 pts)."
+          ],
+          "hint": "Aplica extremo final menos punto inicial y luego usa el teorema de Pitágoras.",
+          "solution": [
+            "AB = B − A = (1 − (−2), 5 − 1) = (3, 4).",
+            "Norma: ‖AB‖ = √(3² + 4²) = √25 = 5."
+          ]
+        },
+        {
+          "id": "demo-vec-escalar",
+          "title": "Producto escalar y mapa conceptual",
+          "shortTitle": "Producto escalar",
+          "unit": 1,
+          "week": 1,
+          "points": 5,
+          "prerequisites": [
+            "demo-vec-componentes"
+          ],
+          "goal": "Identificar vectores ortogonales mediante el producto escalar y recorrer el mapa visual editable en Excalidraw.",
+          "keyFact": "Dos vectores no nulos u y w son perpendiculares si y solo si u · w = 0.",
+          "guide": [
+            "Calcula u · w = uₓwₓ + uᵧwᵧ. Si el resultado es 0, el ángulo entre ellos es 90°."
+          ],
+          "boards": [
+            {
+              "id": "mapa-vectores-demo",
+              "title": "Mapa · Componentes y ortogonalidad",
+              "placement": "session",
+              "src": "/pizarras/demo/mapa-vectores.excalidraw",
+              "mode": "explore",
+              "description": "Pizarra compilada desde una receta semántica sin coordenadas."
+            }
+          ],
+          "session": {
+            "blocks": [
+              {
+                "type": "text",
+                "title": "Signo del producto escalar",
+                "paragraphs": [
+                  "Para u = (uₓ, uᵧ) y w = (wₓ, wᵧ), el producto escalar u · w = uₓwₓ + uᵧwᵧ clasifica el ángulo: positivo (agudo), cero (recto) y negativo (obtuso)."
+                ]
+              },
+              {
+                "type": "board",
+                "id": "mapa",
+                "boardId": "mapa-vectores-demo"
+              },
+              {
+                "type": "checkpoint",
+                "id": "check-orto",
+                "title": "Comprobación rápida",
+                "question": "¿Cuánto vale (2, 1) · (−1, 2) y qué ángulo forman?",
+                "answer": "0; son ortogonales (90°)."
+              }
+            ]
+          },
+          "theory": {
+            "diagram": "/recursos/demo/ortogonal.svg",
+            "diagramAlt": "Dos vectores perpendiculares u = (2, 1) y w = (-1, 2) formando un ángulo recto en el origen.",
+            "viewBox": "0 0 400 220",
+            "steps": [
+              {
+                "marker": 1,
+                "title": "Comprobar perpendicularidad en un paso",
+                "body": [
+                  "El [[t:producto escalar]] resume la alineación entre dos direcciones. Para $\\mathbf{u}=(2,1)$ y $\\mathbf{w}=(-1,2)$ se cumple $\\mathbf{u}\\cdot\\mathbf{w}=2(-1)+1(2)=0$, confirmando un ángulo de $90^\\circ$."
+                ],
+                "marginNote": "El vector nulo da producto cero con cualquier vector, pero no tiene ángulo definido."
+              }
+            ]
+          },
+          "prompt": [
+            "Halla el valor de k para que los vectores u = (3, −2) y w = (4, k) sean ortogonales (5 pts)."
+          ],
+          "hint": "Iguala el producto escalar u · w a cero y despeja k.",
+          "solution": [
+            "u · w = 3(4) + (−2)k = 12 − 2k = 0 ⇒ k = 6.",
+            "Verificación: (3, −2)·(4, 6) = 12 − 12 = 0."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demo-calculo",
+      "course": "CALC",
+      "archetype": "cuantitativo",
+      "title": "Cálculo y Funciones (Demo)",
+      "date": "2026-12-31",
+      "description": "Curso de demostración abierto y original sobre unicidad de correspondencia, transformaciones del plano y asíntotas de funciones racionales.",
+      "duration": 45,
+      "points": 15,
+      "currentUnit": 1,
+      "currentWeek": 1,
+      "courseGuide": {
+        "focus": "Comprueba primero el dominio y las restricciones de cada expresión antes de graficar o resolver ecuaciones.",
+        "studyPaths": [
+          {
+            "id": "rapida",
+            "title": "Ruta rápida",
+            "minutes": 20,
+            "steps": [
+              {
+                "topicId": "demo-calc-unicidad",
+                "action": "teoria",
+                "instruction": "Revisa el criterio de la recta vertical y mueve la sonda sobre la circunferencia."
+              },
+              {
+                "topicId": "demo-calc-asintotas",
+                "action": "practica",
+                "instruction": "Factoriza numerador y denominador antes de clasificar el agujero y la asíntota."
+              }
+            ]
+          },
+          {
+            "id": "completa",
+            "title": "Ruta completa",
+            "steps": [
+              {
+                "topicId": "demo-calc-unicidad",
+                "action": "teoria",
+                "instruction": "Fija la regla de unicidad con el gráfico interactivo y la tabla de diagnóstico."
+              },
+              {
+                "topicId": "demo-calc-transformaciones",
+                "action": "practica",
+                "instruction": "Completa el orden de pasos de transformación (Parsons) sin abrir la pista."
+              },
+              {
+                "topicId": "demo-calc-asintotas",
+                "action": "practica",
+                "instruction": "Contrasta el comportamiento lateral en la asíntota vertical con la tabla de signos."
+              }
+            ]
+          }
+        ],
+        "examCriterion": "Puedo justificar cada exclusión de dominio, predecir el efecto de (a, b, h, k) sobre un punto base y diferenciar un agujero de una asíntota vertical."
+      },
+      "weekMeta": [
+        {
+          "unit": 1,
+          "number": 1,
+          "title": "Unicidad y transformaciones",
+          "resourceIds": [
+            "demo-hoja-funciones"
+          ]
+        },
+        {
+          "unit": 1,
+          "number": 2,
+          "title": "Funciones racionales",
+          "resourceIds": [
+            "demo-hoja-funciones"
+          ]
+        }
+      ],
+      "sources": {
+        "openstax-precalc-1-1": {
+          "tipo": "web",
+          "etiqueta": "OpenStax · Precalculus 2e (CC BY 4.0)",
+          "url": "https://openstax.org/books/precalculus-2e/pages/1-1-functions-and-function-notation",
+          "referencia": "Abramson, J. (2021). Precalculus 2e, §1.1. OpenStax. CC BY 4.0."
+        },
+        "openstax-precalc-1-5": {
+          "tipo": "web",
+          "etiqueta": "OpenStax · Precalculus 2e §1.5 (CC BY 4.0)",
+          "url": "https://openstax.org/books/precalculus-2e/pages/1-5-transformation-of-functions",
+          "referencia": "Abramson, J. (2021). Precalculus 2e, §1.5. OpenStax. CC BY 4.0."
+        },
+        "openstax-precalc-3-7": {
+          "tipo": "web",
+          "etiqueta": "OpenStax · Precalculus 2e §3.7 (CC BY 4.0)",
+          "url": "https://openstax.org/books/precalculus-2e/pages/3-7-rational-functions",
+          "referencia": "Abramson, J. (2021). Precalculus 2e, §3.7. OpenStax. CC BY 4.0."
+        }
+      },
+      "labs": [
+        {
+          "id": "05-simulacro-cronometrado",
+          "title": "Simulacro cronometrado",
+          "src": "/web/editorial/laboratorios/05-simulacro-cronometrado.html?curso=CALC"
+        }
+      ],
+      "ticker": [
+        "Demo abierta: todos los enunciados, gráficos y ejemplos son originales bajo licencia MIT.",
+        "Criterio de la recta vertical: una sola vertical con dos cortes basta para descartar una función.",
+        "En funciones racionales, cancela factores comunes solo conservando la restricción original del dominio."
+      ],
+      "resources": [
+        {
+          "id": "demo-hoja-funciones",
+          "thumbnail": "/recursos/demo/recta-vertical.svg",
+          "previewTitle": "Hoja A4: Funciones y asíntotas",
+          "previewScope": "Unidad 1 · Semanas 1 y 2",
+          "previewKind": "Hoja de consulta",
+          "title": "Hoja de consulta · Funciones, transformaciones y racionales",
+          "kind": "cheatsheet",
+          "kindLabel": "Hoja de consulta",
+          "topicIds": [
+            "demo-calc-unicidad",
+            "demo-calc-transformaciones",
+            "demo-calc-asintotas"
+          ],
+          "scopeLabel": "Unidad 1 · Demo MIT",
+          "src": "/web/editorial/lamina.html?id=demo-hoja-funciones",
+          "alt": "Resumen imprimible en A4 sobre criterio de la recta vertical, transformaciones afines y asíntotas de funciones racionales.",
+          "format": "HTML · A4",
+          "summary": "Tres reglas de decisión listas para imprimir en una hoja A4 sin conexión.",
+          "highlights": [
+            "Unicidad: una salida por entrada; la recta vertical resume la prueba geométrica.",
+            "Transformaciones: factoriza b(x − h) antes de leer el desplazamiento horizontal.",
+            "Racionales: diferencia agujeros removibles de polos verticales y revisa el cociente lejano."
+          ],
+          "sheet": {
+            "title": "Funciones, transformaciones y racionales",
+            "sections": [
+              {
+                "topicId": "demo-calc-unicidad",
+                "title": "Criterio de la recta vertical",
+                "lead": "Una relación en el plano define una función $y=f(x)$ cuando ninguna vertical la corta más de una vez.",
+                "blocks": [
+                  "Si $(x;y_1)\\in f$ y $(x;y_2)\\in f$, entonces necesariamente $y_1=y_2$.",
+                  {
+                    "type": "table",
+                    "columns": [
+                      "Objeto",
+                      "¿Función de x?",
+                      "Motivo"
+                    ],
+                    "rows": [
+                      [
+                        "$y = x^2$",
+                        "Sí",
+                        "Cada vertical $x=c$ produce un solo punto $(c;c^2)$."
+                      ],
+                      [
+                        "$x^2 + y^2 = 9$",
+                        "No",
+                        "En $x=0$ aparecen dos salidas: $y=3$ y $y=-3$."
+                      ]
+                    ]
+                  }
+                ],
+                "caption": "Una vertical sin cortes solo indica que esa entrada no pertenece al dominio."
+              },
+              {
+                "topicId": "demo-calc-transformaciones",
+                "title": "Orden de las transformaciones",
+                "lead": "Para graficar $g(x)=a\\cdot f(b(x-h))+k$, transforma cada punto base $(u;v)$.",
+                "blocks": [
+                  "Abscisa nueva: resuelve $b(x-h)=u$, de modo que $x = h + u/b$.",
+                  "Ordenada nueva: conserva esa abscisa y calcula $y = a\\cdot v + k$."
+                ]
+              },
+              {
+                "topicId": "demo-calc-asintotas",
+                "title": "Agujeros y asíntotas",
+                "lead": "Factoriza completamente numerador y denominador antes de simplificar.",
+                "blocks": [
+                  "Si un factor $(x-c)$ se cancela y no queda en el denominador, hay un agujero en $x=c$; su altura se obtiene evaluando la forma simplificada.",
+                  "Si el factor $(x-p)$ permanece en el denominador, $x=p$ es asíntota vertical. Si $\\deg(P)=\\deg(Q)+1$, la división euclidiana entrega la asíntota oblicua."
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "units": [
+        {
+          "number": 1,
+          "title": "Unidad 1 · Funciones y comportamiento gráfico"
+        }
+      ],
+      "topics": [
+        {
+          "id": "demo-calc-unicidad",
+          "title": "Unicidad y criterio de la recta vertical",
+          "shortTitle": "Unicidad",
+          "unit": 1,
+          "week": 1,
+          "points": 5,
+          "goal": "Distinguir funciones de relaciones usando pares ordenados y el criterio geométrico de la recta vertical.",
+          "keyFact": "Si (x; y₁) y (x; y₂) pertenecen a una función f, entonces y₁ = y₂. En el plano, toda vertical corta la gráfica a lo sumo una vez.",
+          "practice": {
+            "mode": "split",
+            "recall": [
+              {
+                "variantId": "v1-guiado",
+                "letter": "a",
+                "question": "Si dos pares comparten la primera componente, ¿qué condición debe cumplirse?",
+                "ruleId": "unicidad",
+                "rule": "Cada entrada del dominio admite exactamente una salida."
+              },
+              {
+                "variantId": "v2-practica",
+                "letter": "a",
+                "question": "¿Cuántos cortes permite una vertical en la gráfica de una función?",
+                "ruleId": "vertical",
+                "rule": "Toda vertical debe cortar la gráfica a lo sumo una vez."
+              },
+              {
+                "variantId": "v3-examen",
+                "letter": "a",
+                "question": "Al evaluar una expresión con dominio restringido, ¿qué verificas primero?",
+                "ruleId": "unicidad",
+                "rule": "Cada entrada del dominio admite exactamente una salida."
+              }
+            ]
+          },
+          "sourceRef": [
+            {
+              "sourceId": "openstax-precalc-1-1",
+              "rango": "§1.1",
+              "cita": "Definición de función y prueba de la recta vertical (adaptación original)"
+            }
+          ],
+          "prompt": [
+            "a) Si el conjunto $f = \\{(3; 8),\\, (3; 2m + 2),\\, (m; 5),\\, (m^2; 1)\\}$ define una función, determina el valor de $m$ y calcula $f(m^2) + f(3)$. (5 pts)"
+          ],
+          "hint": "Iguala las salidas de los dos pares cuya entrada es $3$.",
+          "guide": [
+            "Por unicidad, dos pares con la misma primera componente deben compartir la segunda.",
+            "Tras hallar $m$, reescribe el conjunto completo para comprobar que no aparezca una nueva colisión."
+          ],
+          "solution": [
+            "a) De $(3; 8)$ y $(3; 2m + 2)$ se obtiene $2m + 2 = 8 \\implies m = 3$.",
+            "Al sustituir: $f = \\{(3; 8),\\, (3; 8),\\, (3; 5),\\, (9; 1)\\}$.",
+            "**Verificación de consistencia:** si el enunciado pide que sea función, $(3; 8)$ y $(3; 5)$ generan conflicto. Este caso muestra por qué la comprobación global final es obligatoria: ningún valor real de $m$ hace que este conjunto sea función."
+          ],
+          "variants": [
+            {
+              "id": "v1-guiado",
+              "label": "Variante 1 · Guiado",
+              "level": "guiado",
+              "sourceRef": {
+                "sourceId": "openstax-precalc-1-1",
+                "rango": "§1.1"
+              },
+              "parts": [
+                {
+                  "letter": "a",
+                  "prompt": "Si el conjunto $f = \\{(3; 8),\\, (3; 2m + 2),\\, (m; 5),\\, (m^2; 1)\\}$ define una función, determina el valor de $m$ y calcula $f(m^2) + f(3)$.",
+                  "aids": {
+                    "hint": "Iguala las salidas de los dos pares cuya entrada es $3$.",
+                    "guide": [
+                      "Por unicidad, dos pares con la misma primera componente deben compartir la segunda.",
+                      "Tras hallar $m$, reescribe el conjunto completo para comprobar que no aparezca una nueva colisión."
+                    ],
+                    "solution": [
+                      "De $(3; 8)$ y $(3; 2m + 2)$ se obtiene $2m + 2 = 8 \\implies m = 3$.",
+                      "Al sustituir: $f = \\{(3; 8),\\, (3; 8),\\, (3; 5),\\, (9; 1)\\}$.",
+                      "**Verificación de consistencia:** si el enunciado pide que sea función, $(3; 8)$ y $(3; 5)$ generan conflicto. Este caso muestra por qué la comprobación global final es obligatoria: ningún valor real de $m$ hace que este conjunto sea función."
+                    ]
+                  },
+                  "points": 5
+                }
+              ]
+            },
+            {
+              "id": "v2-practica",
+              "label": "Variante 2 · Práctica",
+              "level": "practica",
+              "sourceRef": {
+                "sourceId": "openstax-precalc-1-1",
+                "rango": "§1.1"
+              },
+              "parts": [
+                {
+                  "letter": "a",
+                  "prompt": "Determina $k$ para que $g = \\{(1; 4),\\, (1; k - 1),\\, (2; k),\\, (k; 9)\\}$ sea función y evalúa $g(k)$.",
+                  "aids": {
+                    "hint": "Plantea la igualdad para la entrada repetida $1$ y luego inspecciona todas las primeras componentes.",
+                    "guide": [
+                      "Iguala las segundas componentes de los pares con $x = 1$.",
+                      "Sustituye el valor obtenido en todos los pares antes de leer $g(k)$."
+                    ],
+                    "solution": [
+                      "$k - 1 = 4 \\implies k = 5$.",
+                      "Conjunto reconstruido: $\\{(1; 4),\\, (2; 5),\\, (5; 9)\\}$.",
+                      "Todas las entradas (1, 2, 5) son distintas; por lo tanto, $g$ es función y $g(5) = 9$."
+                    ]
+                  },
+                  "points": 5
+                }
+              ]
+            },
+            {
+              "id": "v3-examen",
+              "label": "Variante 3 · Examen",
+              "level": "examen",
+              "sourceRef": {
+                "sourceId": "openstax-precalc-1-1",
+                "rango": "§1.1"
+              },
+              "parts": [
+                {
+                  "letter": "a",
+                  "prompt": "Explica si la relación $x = y^2$ define a $y$ como función de $x$ en el intervalo $x > 0$ y proporciona un contraejemplo numérico.",
+                  "aids": {
+                    "hint": "Elige un cuadrado perfecto positivo y despeja todas las soluciones reales para $y$.",
+                    "guide": [
+                      "La prueba de la recta vertical exige encontrar al menos un valor de $x$ con dos valores reales de $y$."
+                    ],
+                    "solution": [
+                      "No define a $y$ como función de $x$.",
+                      "Contraejemplo: para $x = 4$, existen dos salidas reales: $y = 2$ y $y = -2$, pues $2^2 = (-2)^2 = 4$."
+                    ]
+                  },
+                  "points": 5
+                }
+              ]
+            }
+          ],
+          "theory": {
+            "layout": "continuo",
+            "version": 2,
+            "sourceRef": [
+              {
+                "sourceId": "openstax-precalc-1-1",
+                "rango": "§1.1",
+                "cita": "Definición de función y prueba de la recta vertical (adaptación original)",
+                "etiqueta": "OpenStax · Precalculus 2e (CC BY 4.0)"
+              }
+            ],
+            "graph": {
+              "type": "plano-sonda",
+              "mode": "vertical-test",
+              "views": [
+                "grafica",
+                "tabla"
+              ],
+              "fullscreen": true,
+              "probe": {
+                "label": "Entrada x",
+                "min": -4,
+                "max": 4,
+                "step": 0.1,
+                "value": 0
+              },
+              "parabola": {
+                "a": 1,
+                "label": "y = x²",
+                "kind": "power",
+                "exp": 2,
+                "name": "Parábola"
+              },
+              "circle": {
+                "radius": 3,
+                "label": "x² + y² = 9",
+                "kind": "circle",
+                "cx": 0,
+                "cy": 0,
+                "name": "Circunferencia"
+              }
+            },
+            "diagram": "/recursos/demo/recta-vertical.svg",
+            "diagramAlt": "Parábola cortada en un solo punto por una recta vertical frente a una circunferencia cortada en dos puntos.",
+            "viewBox": "0 0 400 220",
+            "steps": [
+              {
+                "id": "salida-unica",
+                "title": "Por qué cada entrada exige una salida única",
+                "marginNote": "Una salida repetida no viola la definición; solo una entrada repetida con salidas distintas impide que exista función.",
+                "body": [
+                  "Imagina una tabla que vincula el número de serie de una bicicleta con el color de su cuadro. Dos bicicletas distintas pueden tener el mismo color sin ningún conflicto. Lo contradictorio sería que un mismo número de serie apareciera registrado con dos colores diferentes al mismo tiempo. Ese principio define una [[t:función]]. [[r#unicidad:Cada entrada del dominio admite exactamente una salida.]]",
+                  "En forma de pares ordenados $(x;y)$, la condición se escribe así: si $(x;y_1)\\in f$ y $(x;y_2)\\in f$, entonces necesariamente $y_1=y_2$. Repetir una salida con entradas distintas —como $\\{(1;5),(2;5)\\}$— es válido; repetir una entrada con salidas distintas —como $\\{(1;5),(1;7)\\}$— rompe la regla."
+                ]
+              },
+              {
+                "id": "recta-vertical",
+                "title": "La prueba geométrica en el plano",
+                "caption": "Desplaza la recta vertical x = c y compara el número de salidas en la parábola y en la circunferencia.",
+                "wide": true,
+                "graph": {
+                  "type": "plano-sonda",
+                  "mode": "vertical-test",
+                  "views": [
+                    "grafica",
+                    "tabla"
+                  ],
+                  "fullscreen": true,
+                  "probe": {
+                    "label": "Entrada x",
+                    "min": -4,
+                    "max": 4,
+                    "step": 0.1,
+                    "value": 0
+                  },
+                  "parabola": {
+                    "a": 1,
+                    "label": "y = x²",
+                    "kind": "power",
+                    "exp": 2,
+                    "name": "Parábola"
+                  },
+                  "circle": {
+                    "radius": 3,
+                    "label": "x² + y² = 9",
+                    "kind": "circle",
+                    "cx": 0,
+                    "cy": 0,
+                    "name": "Circunferencia"
+                  }
+                },
+                "body": [
+                  "Cuando la relación se presenta dibujada, resulta imposible revisar todos los pares uno por uno. El [[t:criterio de la recta vertical]] resume la prueba en una sola acción visual: traza rectas verticales $x=c$ y cuenta las intersecciones con la curva. [[r#vertical:Toda vertical debe cortar la gráfica a lo sumo una vez.]]",
+                  "Si una vertical no corta la curva, esa abscisa simplemente no pertenece al dominio. En cambio, basta una sola vertical con dos o más cortes para descartar la curva como función de $x$."
+                ]
+              }
+            ],
+            "errors": [
+              "**Rechazar salidas repetidas:** en $\\{(0;4),(3;4)\\}$, las entradas son distintas ($0\\ne 3$), así que sí es función.",
+              "**Evaluar solo los bordes:** aunque la circunferencia tiene un único punto tangente en $x=3$, falla en cualquier valor de $(-3;3)$."
+            ]
+          }
+        },
+        {
+          "id": "demo-calc-transformaciones",
+          "title": "Transformaciones en el plano",
+          "shortTitle": "Transformaciones",
+          "unit": 1,
+          "week": 1,
+          "points": 5,
+          "goal": "Predecir traslaciones y escalados horizontales y verticales de una curva base mediante el orden algebraico correcto.",
+          "keyFact": "Factoriza primero b(x − h). Un punto (u; v) de la curva base pasa a (h + u/b; a·v + k).",
+          "prerequisites": [
+            "demo-calc-unicidad"
+          ],
+          "practice": {
+            "mode": "split",
+            "recall": [
+              {
+                "variantId": "v1-guiado",
+                "letter": "a",
+                "question": "¿Por qué conviene factorizar b antes de leer el desplazamiento h?",
+                "ruleId": "factorizar",
+                "rule": "Escribe siempre el argumento como $b(x-h)$ antes de leer el traslado horizontal."
+              }
+            ],
+            "parsons": {
+              "id": "demo-orden-transformaciones",
+              "title": "Secuencia de transformación por puntos",
+              "instruction": "Ordena los pasos para hallar la imagen de (u; v) bajo a·f(b(x − h)) + k.",
+              "initialOrder": [
+                "s3",
+                "s1",
+                "s4",
+                "s2"
+              ],
+              "correctOrder": [
+                "s1",
+                "s2",
+                "s3",
+                "s4"
+              ],
+              "steps": [
+                {
+                  "id": "s1",
+                  "text": "Factorizar el argumento como $b(x-h)$ para leer $b$ y $h$."
+                },
+                {
+                  "id": "s2",
+                  "text": "Plantear $b(x-h)=u$ con la abscisa base $u$."
+                },
+                {
+                  "id": "s3",
+                  "text": "Despejar la nueva abscisa: $x = h + u/b$."
+                },
+                {
+                  "id": "s4",
+                  "text": "Calcular la nueva ordenada $y = a\\cdot v + k$ manteniendo $x$."
+                }
+              ],
+              "hints": [
+                "Primero asegúrate de tener la forma factorizada b(x − h).",
+                "El último paso actualiza la coordenada vertical."
+              ]
+            }
+          },
+          "sourceRef": [
+            {
+              "sourceId": "openstax-precalc-1-5",
+              "rango": "§1.5",
+              "cita": "Transformaciones rígidas y no rígidas de funciones (adaptación original)"
+            }
+          ],
+          "prompt": [
+            "a) Ordena los pasos para transformar un punto base $(u;v)$ hacia la gráfica de $g(x)=a\\cdot f(b(x-h))+k$ y luego indica la imagen del punto $(4;2)$ de $y=\\sqrt{x}$ bajo $y=\\sqrt{2x+4}+1$. (5 pts)"
+          ],
+          "hint": "Iguala el argumento interior $b(x-h)$ a $u$ y despeja $x$ antes de modificar la ordenada.",
+          "guide": [
+            "Escribe $2x+4 = 2(x+2)$, de modo que $b=2$, $h=-2$, $a=1$ y $k=1$.",
+            "Calcula primero la nueva abscisa y después la nueva altura."
+          ],
+          "solution": [
+            "a) De $2(x+2)=4$ se obtiene $x+2=2 \\implies x=0$.",
+            "Nueva altura: $y=1\\cdot 2 + 1 = 3$.",
+            "El punto $(4;2)$ pasa a $(0;3)$. Verificación: $\\sqrt{2(0)+4}+1 = \\sqrt{4}+1 = 3$."
+          ],
+          "variants": [
+            {
+              "id": "v1-guiado",
+              "label": "Variante 1 · Guiado",
+              "level": "guiado",
+              "sourceRef": {
+                "sourceId": "openstax-precalc-1-5",
+                "rango": "§1.5"
+              },
+              "parts": [
+                {
+                  "letter": "a",
+                  "prompt": "Ordena los pasos para transformar un punto base $(u;v)$ hacia la gráfica de $g(x)=a\\cdot f(b(x-h))+k$ y luego indica la imagen del punto $(4;2)$ de $y=\\sqrt{x}$ bajo $y=\\sqrt{2x+4}+1$.",
+                  "aids": {
+                    "hint": "Iguala el argumento interior $b(x-h)$ a $u$ y despeja $x$ antes de modificar la ordenada.",
+                    "guide": [
+                      "Escribe $2x+4 = 2(x+2)$, de modo que $b=2$, $h=-2$, $a=1$ y $k=1$.",
+                      "Calcula primero la nueva abscisa y después la nueva altura."
+                    ],
+                    "solution": [
+                      "De $2(x+2)=4$ se obtiene $x+2=2 \\implies x=0$.",
+                      "Nueva altura: $y=1\\cdot 2 + 1 = 3$.",
+                      "El punto $(4;2)$ pasa a $(0;3)$. Verificación: $\\sqrt{2(0)+4}+1 = \\sqrt{4}+1 = 3$."
+                    ]
+                  },
+                  "points": 5
+                }
+              ]
+            }
+          ],
+          "theory": {
+            "layout": "continuo",
+            "version": 2,
+            "sourceRef": [
+              {
+                "sourceId": "openstax-precalc-1-5",
+                "rango": "§1.5",
+                "cita": "Transformaciones rígidas y no rígidas de funciones (adaptación original)",
+                "etiqueta": "OpenStax · Precalculus 2e §1.5 (CC BY 4.0)"
+              }
+            ],
+            "graph": {
+              "type": "transformaciones",
+              "base": {
+                "kind": "sqrt",
+                "a": 1,
+                "b": 1,
+                "h": 0,
+                "k": 0,
+                "label": "√x"
+              },
+              "domain": [
+                -5,
+                10
+              ],
+              "range": [
+                -7,
+                7
+              ],
+              "equalAspect": true,
+              "formulaTemplate": "a·√(b(x − h)) + k",
+              "params": {
+                "a": {
+                  "label": "Escala vertical a",
+                  "min": -2,
+                  "max": 2,
+                  "step": 0.5,
+                  "value": 1
+                },
+                "b": {
+                  "label": "Escala horizontal b",
+                  "min": 0.5,
+                  "max": 3,
+                  "step": 0.5,
+                  "value": 2
+                },
+                "h": {
+                  "label": "Traslado horizontal h",
+                  "min": -4,
+                  "max": 4,
+                  "step": 0.5,
+                  "value": -2
+                },
+                "k": {
+                  "label": "Traslado vertical k",
+                  "min": -4,
+                  "max": 4,
+                  "step": 0.5,
+                  "value": 1
+                }
+              },
+              "stages": [
+                {
+                  "marker": 1,
+                  "label": "Base",
+                  "note": "Curva elemental y = √x con dominio [0; +∞).",
+                  "applyParams": {
+                    "a": 1,
+                    "b": 1,
+                    "h": 0,
+                    "k": 0
+                  }
+                },
+                {
+                  "marker": 2,
+                  "label": "Horizontal",
+                  "note": "Se comprime entre 2 y se traslada 2 unidades a la izquierda.",
+                  "applyParams": {
+                    "a": 1,
+                    "b": 2,
+                    "h": -2,
+                    "k": 0
+                  }
+                },
+                {
+                  "marker": 3,
+                  "label": "Vertical",
+                  "note": "Se eleva 1 unidad para obtener y = √(2x + 4) + 1.",
+                  "applyParams": {
+                    "a": 1,
+                    "b": 2,
+                    "h": -2,
+                    "k": 1
+                  }
+                }
+              ]
+            },
+            "steps": [
+              {
+                "id": "punto-base",
+                "title": "Seguir un punto paso a paso",
+                "wide": true,
+                "graph": {
+                  "type": "transformaciones",
+                  "base": {
+                    "kind": "sqrt",
+                    "a": 1,
+                    "b": 1,
+                    "h": 0,
+                    "k": 0,
+                    "label": "√x"
+                  },
+                  "domain": [
+                    -5,
+                    10
+                  ],
+                  "range": [
+                    -7,
+                    7
+                  ],
+                  "equalAspect": true,
+                  "formulaTemplate": "a·√(b(x − h)) + k",
+                  "params": {
+                    "a": {
+                      "label": "Escala vertical a",
+                      "min": -2,
+                      "max": 2,
+                      "step": 0.5,
+                      "value": 1
+                    },
+                    "b": {
+                      "label": "Escala horizontal b",
+                      "min": 0.5,
+                      "max": 3,
+                      "step": 0.5,
+                      "value": 2
+                    },
+                    "h": {
+                      "label": "Traslado horizontal h",
+                      "min": -4,
+                      "max": 4,
+                      "step": 0.5,
+                      "value": -2
+                    },
+                    "k": {
+                      "label": "Traslado vertical k",
+                      "min": -4,
+                      "max": 4,
+                      "step": 0.5,
+                      "value": 1
+                    }
+                  },
+                  "stages": [
+                    {
+                      "marker": 1,
+                      "label": "Base",
+                      "note": "Curva elemental y = √x con dominio [0; +∞).",
+                      "applyParams": {
+                        "a": 1,
+                        "b": 1,
+                        "h": 0,
+                        "k": 0
+                      }
+                    },
+                    {
+                      "marker": 2,
+                      "label": "Horizontal",
+                      "note": "Se comprime entre 2 y se traslada 2 unidades a la izquierda.",
+                      "applyParams": {
+                        "a": 1,
+                        "b": 2,
+                        "h": -2,
+                        "k": 0
+                      }
+                    },
+                    {
+                      "marker": 3,
+                      "label": "Vertical",
+                      "note": "Se eleva 1 unidad para obtener y = √(2x + 4) + 1.",
+                      "applyParams": {
+                        "a": 1,
+                        "b": 2,
+                        "h": -2,
+                        "k": 1
+                      }
+                    }
+                  ]
+                },
+                "body": [
+                  "En lugar de memorizar reglas aisladas para cada símbolo de $g(x)=a\\cdot f(b(x-h))+k$, resulta más confiable seguir a un único punto $(u;v)$ de la función base $y=f(x)$. [[r#factorizar:Escribe siempre el argumento como $b(x-h)$ antes de leer el traslado horizontal.]]",
+                  "Las operaciones horizontales actúan «al revés» sobre la entrada porque deben igualarse a $u$: de $b(x-h)=u$ se despeja $x=h+u/b$. Las operaciones verticales actúan de forma directa sobre la salida: $y=a\\cdot v+k$."
+                ]
+              }
+            ],
+            "errors": [
+              "**Leer $+4$ como un traslado de $4$ unidades:** en $\\sqrt{2x+4}$ hay que factorizar $2(x+2)$, por lo que el desplazamiento real es $h=-2$."
+            ]
+          }
+        },
+        {
+          "id": "demo-calc-asintotas",
+          "title": "Agujeros y asíntotas en funciones racionales",
+          "shortTitle": "Racionales",
+          "unit": 1,
+          "week": 2,
+          "points": 5,
+          "goal": "Distinguir discontinuidades removibles de asíntotas verticales y hallar el comportamiento lejano de un cociente de polinomios.",
+          "keyFact": "Factoriza antes de cancelar. El agujero hereda la altura de la forma reducida; el polo restante genera una asíntota vertical.",
+          "prerequisites": [
+            "demo-calc-unicidad",
+            "demo-calc-transformaciones"
+          ],
+          "practice": {
+            "mode": "split",
+            "recall": [
+              {
+                "variantId": "v1-guiado",
+                "letter": "a",
+                "question": "¿Con qué expresión calculas la coordenada vertical de un agujero?",
+                "ruleId": "agujero",
+                "rule": "Un factor común que desaparece del denominador produce un agujero; un factor que permanece produce una asíntota vertical."
+              }
+            ]
+          },
+          "sourceRef": [
+            {
+              "sourceId": "openstax-precalc-3-7",
+              "rango": "§3.7",
+              "cita": "Funciones racionales, discontinuidades removibles y asíntotas (adaptación original)"
+            }
+          ],
+          "prompt": [
+            "a) Para $r(x)=\\dfrac{(x-2)(x^2-1)}{(x-2)(x+3)}$, identifica el dominio, las coordenadas del agujero, la asíntota vertical y la asíntota oblicua. (5 pts)"
+          ],
+          "hint": "Cancela $(x-2)$ únicamente después de anotar las restricciones $x\\ne 2$ y $x\\ne -3$.",
+          "guide": [
+            "Evalúa la forma simplificada $(x^2-1)/(x+3)$ en $x=2$ para la ordenada del agujero.",
+            "Realiza la división de polinomios de $x^2-1$ entre $x+3$ para obtener el cociente lineal."
+          ],
+          "solution": [
+            "a) Dominio: $\\mathbb{R}\\setminus\\{-3,\\,2\\}$.",
+            "Agujero en $(2;\\, 3/5)$.",
+            "Asíntota vertical: $x=-3$ (tiende a $-\\infty$ por la izquierda y a $+\\infty$ por la derecha).",
+            "División: $x^2-1=(x-3)(x+3)+8$, luego la asíntota oblicua es $y=x-3$."
+          ],
+          "variants": [
+            {
+              "id": "v1-guiado",
+              "label": "Variante 1 · Guiado",
+              "level": "guiado",
+              "sourceRef": {
+                "sourceId": "openstax-precalc-3-7",
+                "rango": "§3.7"
+              },
+              "parts": [
+                {
+                  "letter": "a",
+                  "prompt": "Para $r(x)=\\dfrac{(x-2)(x^2-1)}{(x-2)(x+3)}$, identifica el dominio, las coordenadas del agujero, la asíntota vertical y la asíntota oblicua.",
+                  "aids": {
+                    "hint": "Cancela $(x-2)$ únicamente después de anotar las restricciones $x\\ne 2$ y $x\\ne -3$.",
+                    "guide": [
+                      "Evalúa la forma simplificada $(x^2-1)/(x+3)$ en $x=2$ para la ordenada del agujero.",
+                      "Realiza la división de polinomios de $x^2-1$ entre $x+3$ para obtener el cociente lineal."
+                    ],
+                    "solution": [
+                      "Dominio: $\\mathbb{R}\\setminus\\{-3,\\,2\\}$.",
+                      "Agujero en $(2;\\, 3/5)$.",
+                      "Asíntota vertical: $x=-3$ (tiende a $-\\infty$ por la izquierda y a $+\\infty$ por la derecha).",
+                      "División: $x^2-1=(x-3)(x+3)+8$, luego la asíntota oblicua es $y=x-3$."
+                    ]
+                  },
+                  "points": 5
+                }
+              ]
+            }
+          ],
+          "theory": {
+            "layout": "continuo",
+            "version": 2,
+            "sourceRef": [
+              {
+                "sourceId": "openstax-precalc-3-7",
+                "rango": "§3.7",
+                "cita": "Funciones racionales, discontinuidades removibles y asíntotas (adaptación original)",
+                "etiqueta": "OpenStax · Precalculus 2e §3.7 (CC BY 4.0)"
+              }
+            ],
+            "graph": {
+              "type": "racional-asintotas",
+              "mode": "rational",
+              "domain": [
+                -9,
+                7
+              ],
+              "range": [
+                -40,
+                35
+              ],
+              "numCoefs": [
+                1,
+                -2,
+                -1,
+                2
+              ],
+              "denCoefs": [
+                1,
+                1,
+                -6
+              ],
+              "holes": [
+                {
+                  "x": 2,
+                  "y": 0.6,
+                  "label": "Agujero (2; 0,6)"
+                }
+              ],
+              "verticalAsymptotes": [
+                {
+                  "x": -3,
+                  "label": "AV x = −3",
+                  "leftSign": "−∞",
+                  "rightSign": "+∞"
+                }
+              ],
+              "endAsymptote": {
+                "kind": "oblique",
+                "coefs": [
+                  1,
+                  -3
+                ],
+                "label": "OA y = x − 3"
+              },
+              "crossings": [],
+              "layers": [
+                "agujero",
+                "av",
+                "asintota",
+                "cruces"
+              ],
+              "defaultLayers": [
+                "agujero",
+                "av"
+              ],
+              "probe": {
+                "label": "Sonda x",
+                "min": -8,
+                "max": 6,
+                "step": 0.1,
+                "value": -2.8
+              },
+              "lateralJumps": [
+                {
+                  "label": "−3⁻",
+                  "x": -3.1
+                },
+                {
+                  "label": "−3⁺",
+                  "x": -2.9
+                }
+              ],
+              "views": [
+                "grafica",
+                "tabla"
+              ],
+              "fullscreen": true,
+              "tableLabel": "Tabla de signos"
+            },
+            "steps": [
+              {
+                "id": "agujero-vs-polo",
+                "title": "Factorización antes de simplificar",
+                "caption": "Explora el agujero en x = 2, la asíntota vertical en x = −3 y el salto de signo entre ambos lados del polo.",
+                "wide": true,
+                "graph": {
+                  "type": "racional-asintotas",
+                  "mode": "rational",
+                  "domain": [
+                    -9,
+                    7
+                  ],
+                  "range": [
+                    -40,
+                    35
+                  ],
+                  "numCoefs": [
+                    1,
+                    -2,
+                    -1,
+                    2
+                  ],
+                  "denCoefs": [
+                    1,
+                    1,
+                    -6
+                  ],
+                  "holes": [
+                    {
+                      "x": 2,
+                      "y": 0.6,
+                      "label": "Agujero (2; 0,6)"
+                    }
+                  ],
+                  "verticalAsymptotes": [
+                    {
+                      "x": -3,
+                      "label": "AV x = −3",
+                      "leftSign": "−∞",
+                      "rightSign": "+∞"
+                    }
+                  ],
+                  "endAsymptote": {
+                    "kind": "oblique",
+                    "coefs": [
+                      1,
+                      -3
+                    ],
+                    "label": "OA y = x − 3"
+                  },
+                  "crossings": [],
+                  "layers": [
+                    "agujero",
+                    "av",
+                    "asintota",
+                    "cruces"
+                  ],
+                  "defaultLayers": [
+                    "agujero",
+                    "av"
+                  ],
+                  "probe": {
+                    "label": "Sonda x",
+                    "min": -8,
+                    "max": 6,
+                    "step": 0.1,
+                    "value": -2.8
+                  },
+                  "lateralJumps": [
+                    {
+                      "label": "−3⁻",
+                      "x": -3.1
+                    },
+                    {
+                      "label": "−3⁺",
+                      "x": -2.9
+                    }
+                  ],
+                  "views": [
+                    "grafica",
+                    "tabla"
+                  ],
+                  "fullscreen": true,
+                  "tableLabel": "Tabla de signos"
+                },
+                "body": [
+                  "En una función racional $r(x)=P(x)/Q(x)$, las raíces del denominador quedan excluidas del dominio original aunque un factor común se cancele después. [[r#agujero:Un factor común que desaparece del denominador produce un agujero; un factor que permanece produce una asíntota vertical.]]",
+                  "Considera el ejemplo original $r(x)=\\frac{x^3-2x^2-x+2}{x^2+x-6}=\\frac{(x-2)(x^2-1)}{(x-2)(x+3)}$.",
+                  "El dominio excluye $x=2$ y $x=-3$. Para todo $x\\ne 2$, la expresión equivale a $\\tilde{r}(x)=(x^2-1)/(x+3)$. Al evaluar $\\tilde{r}(2)=3/5=0.6$ aparece el agujero $(2;\\,0.6)$. En cambio, $x=-3$ permanece en el denominador y genera una asíntota vertical. Al dividir $x^2-1$ entre $x+3$ se obtiene el cociente $x-3$ con residuo $8$, de modo que la asíntota oblicua es $y=x-3$."
+                ]
+              }
+            ],
+            "errors": [
+              "**Olvidar el agujero tras simplificar:** cancelar $(x-2)$ simplifica el cálculo, pero no añade $x=2$ al dominio original.",
+              "**Suponer el mismo signo en ambos lados:** en un polo de multiplicidad impar ($1$), la rama cambia de signo al cruzar la asíntota."
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

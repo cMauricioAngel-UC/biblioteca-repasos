@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Criterio de la recta vertical sobre parábola y circunferencia">
+  <rect width="400" height="220" fill="#FAF9F6"/>
+  <line x1="40" y1="115" x2="360" y2="115" stroke="#B8B4A8" stroke-width="1.2"/>
+  <line x1="120" y1="22" x2="120" y2="202" stroke="#B8B4A8" stroke-width="1.2"/>
+  <line x1="280" y1="22" x2="280" y2="202" stroke="#B8B4A8" stroke-width="1.2"/>
+  <path d="M 65 40 Q 120 190 175 40" fill="none" stroke="#142C3C" stroke-width="2.5"/>
+  <line x1="138" y1="24" x2="138" y2="200" stroke="#9B4D2B" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <circle cx="138" cy="109" r="4.5" fill="#142C3C"/>
+  <circle cx="280" cy="115" r="52" fill="none" stroke="#142C3C" stroke-width="2.5"/>
+  <line x1="296" y1="24" x2="296" y2="200" stroke="#9B4D2B" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <circle cx="296" cy="65" r="4.5" fill="#9B4D2B"/>
+  <circle cx="296" cy="165" r="4.5" fill="#9B4D2B"/>
+  <text x="64" y="210" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#142C3C">y = x² · 1 corte (función)</text>
+  <text x="220" y="210" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#9B4D2B">x² + y² = r² · 2 cortes</text>
+</svg>

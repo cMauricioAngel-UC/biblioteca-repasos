@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Vector v = (4, 3) con componentes horizontales y verticales">
+  <rect width="400" height="220" fill="#FAF9F6"/>
+  <g stroke="#E2DFD5" stroke-width="1">
+    <line x1="60" y1="30" x2="60" y2="190"/><line x1="110" y1="30" x2="110" y2="190"/>
+    <line x1="160" y1="30" x2="160" y2="190"/><line x1="210" y1="30" x2="210" y2="190"/>
+    <line x1="260" y1="30" x2="260" y2="190"/><line x1="310" y1="30" x2="310" y2="190"/>
+    <line x1="40" y1="180" x2="360" y2="180"/><line x1="40" y1="140" x2="360" y2="140"/>
+    <line x1="40" y1="100" x2="360" y2="100"/><line x1="40" y1="60" x2="360" y2="60"/>
+  </g>
+  <line x1="40" y1="180" x2="360" y2="180" stroke="#161614" stroke-width="1.5"/>
+  <line x1="60" y1="196" x2="60" y2="26" stroke="#161614" stroke-width="1.5"/>
+  <line x1="60" y1="180" x2="260" y2="180" stroke="#142C3C" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <line x1="260" y1="180" x2="260" y2="60" stroke="#9B4D2B" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <polyline points="248,180 248,168 260,168" fill="none" stroke="#161614" stroke-width="1.2"/>
+  <line x1="60" y1="180" x2="255" y2="63" stroke="#142C3C" stroke-width="3.2"/>
+  <polygon points="260,60 246,61 253,72" fill="#142C3C"/>
+  <circle cx="60" cy="180" r="3.5" fill="#161614"/>
+  <text x="148" y="198" font-family="IBM Plex Mono, monospace" font-size="13" fill="#142C3C">vₓ = 4</text>
+  <text x="270" y="126" font-family="IBM Plex Mono, monospace" font-size="13" fill="#9B4D2B">vᵧ = 3</text>
+  <text x="132" y="106" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#142C3C">‖v‖ = 5</text>
+  <text x="268" y="54" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#161614">(4, 3)</text>
+  <text x="44" y="196" font-family="IBM Plex Mono, monospace" font-size="11" fill="#555">O</text>
+</svg>

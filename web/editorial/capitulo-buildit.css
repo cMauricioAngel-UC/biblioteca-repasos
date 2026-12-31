@@ -1,0 +1,395 @@
+/* Prueba de capítulo ilustrado. Fuera de Teoría se conserva la cabecera
+   compacta para que el taller y el historial tengan todo el espacio. */
+.capitulo-ilustrado {
+  --rojo-capitulo: #bd2031;
+  --crema-capitulo: #fff9e8;
+}
+.capitulo-ilustrado :is(.entrada-capitulo, .ilustracion-caso, .unidad-capitulo) { display: none; }
+
+@media screen {
+  .capitulo-ilustrado:has(#panel-guia:not([hidden])) {
+    & .unidad-capitulo { display: inline; }
+    & .presentacion {
+      display: grid;
+      grid-template-columns: auto auto 1fr minmax(0, 51%);
+      grid-template-rows: 1fr auto;
+      gap: 18px;
+      padding: clamp(24px, 3vw, 44px);
+      background: var(--rojo-capitulo);
+      color: var(--crema-capitulo);
+    }
+    & .presentacion > div { grid-area: 1 / 1 / 2 / 4; align-self: end; }
+    & .presentacion h1 {
+      font: 600 clamp(3.25rem, 5.5vw, 4.65rem)/.99 var(--serif);
+      letter-spacing: -.038em;
+      color: inherit;
+    }
+    & .entrada-capitulo {
+      display: block;
+      font: 400 1.125rem/1.45 var(--sans);
+      color: inherit;
+      max-width: 37ch;
+      margin-top: 18px;
+    }
+    & .presentacion .accion {
+      grid-area: 2 / 1;
+      color: var(--franja);
+      background: var(--crema-capitulo);
+      border-color: var(--crema-capitulo);
+    }
+    & .presentacion .pizarra { grid-area: 2 / 2; color: inherit; white-space: nowrap; }
+    & .presentacion :focus-visible { outline-color: var(--crema-capitulo); }
+    & .ilustracion-caso {
+      grid-area: 1 / 4 / 3 / 5;
+      display: grid;
+      justify-items: center;
+      align-self: center;
+      color: inherit;
+      text-decoration: none;
+    }
+    & .ilustracion-caso picture { width: 100%; }
+    & .ilustracion-caso img { display: block; width: 100%; height: auto; }
+    & .ilustracion-caso span {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      min-height: 44px;
+      font: 600 .9375rem/1.4 var(--sans);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    & .flecha-caso { width: 20px; height: 20px; }
+    & .menu { margin: 8px 0 32px; }
+    & .menu [aria-selected=true] { border-color: var(--rojo-capitulo); }
+    & #panel-guia { padding-inline-start: 0; }
+    & .paso { justify-content: space-between; grid-template-columns: minmax(0, 66ch) minmax(0, 22rem); }
+    & .paso .pista-prosa h2 { font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.14; letter-spacing: -.025em; }
+    & .dato-tiempo { box-shadow: inset 0 -.35em #ffcf56; }
+    & .atlas-margen { border: 0; }
+    & .atlas-margen > .atlas-figura { padding: 0; }
+    & .atlas-margen details[data-tipo] {
+      padding: 0;
+      margin: 4px 0 0;
+      background: var(--papel-secundario);
+      border: 0;
+    }
+    & .atlas-margen details[open] > :not(summary) { padding: 14px 16px; }
+    & .atlas-margen details[data-tipo] summary, & .ejemplo-desarrollo summary {
+      padding: 14px 16px;
+      gap: 12px;
+      color: var(--papel);
+      background: var(--franja);
+      list-style: none;
+    }
+    & .atlas-margen details[data-tipo="evocacion"] summary, & .ejemplo-desarrollo summary {
+      color: var(--crema-capitulo);
+      background: var(--rojo-capitulo);
+    }
+    & .atlas-margen details[data-tipo="contexto"] summary {
+      background: var(--papel-secundario);
+      color: var(--franja);
+    }
+    & .atlas-margen summary::-webkit-details-marker { display: none; }
+    & .atlas-margen summary::after {
+      content: "";
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      margin: 0 4px 0 auto;
+      transform: translateY(-2px) rotate(45deg);
+    }
+    & .atlas-margen details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+    & .atlas-margen .atlas-icono { width: 20px; height: 20px; }
+    & .pista-ancha { max-width: none; }
+    & .pista-ancha thead th { background: var(--franja); color: var(--papel); }
+    & .pista-ancha tbody tr:nth-child(even) { background: var(--papel-secundario); }
+    & .pista-ancha tbody td:first-child { color: var(--rojo-capitulo); }
+    & .lista-paso > li { padding-inline-start: 6px; }
+    & .lista-paso > li::marker { color: var(--rojo-capitulo); font: 600 1rem var(--mono); }
+    & .cuadro-sintesis {
+      max-width: none;
+      padding: 24px 0;
+      background: none;
+      border: 0;
+      border-block: 1px solid var(--filete);
+    }
+    & #panel-guia .cuadro-sintesis-titulo {
+      font: 600 1.375rem/1.2 var(--serif);
+      letter-spacing: -.02em;
+      text-transform: none;
+      color: var(--rojo-capitulo);
+    }
+    & .cuadro-sintesis-lista { grid-template-columns: 1fr 1fr; gap: 40px; }
+    & .cuadro-sintesis-lista li::marker { color: var(--rojo-capitulo); }
+    & .bloque-errores { border: 0; background: none; padding: 0; }
+    & .bloque-errores h2 { color: var(--alerta); }
+  }
+}
+
+/* El recorrido se lee de izquierda a derecha. La devolución conecta
+   la tercera estación con la primera; en móvil recorre el margen. */
+.capitulo-ilustrado #caso-buildit {
+  grid-column: 1 / -1;
+  scroll-margin-block-start: 12px;
+  min-width: 0;
+  margin-top: 24px;
+  padding: 24px 0 0;
+  border: 0;
+  border-top: 4px solid var(--rojo-capitulo);
+  & h3 {
+    margin: 0;
+    color: var(--rojo-capitulo);
+    font: 600 clamp(1.75rem, 3vw, 2.5rem)/1.12 var(--serif);
+    letter-spacing: -.028em;
+    text-wrap: balance;
+  }
+  & small { display: block; margin-top: 6px; font: 400 .875rem/1.5 var(--sans); color: var(--nota); }
+  & p.ejemplo-enunciado {
+    max-width: 75ch;
+    font: 400 1.0625rem/1.6 var(--serif);
+    margin-top: 14px;
+    white-space: normal;
+  }
+  & .pregunta-caso {
+    margin-top: 16px;
+    color: var(--rojo-capitulo);
+    font: 600 clamp(1.375rem, 2vw, 1.875rem)/1.22 var(--serif);
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+  & .ejemplo-desarrollo { margin: 0; padding: 0; border: 0; }
+  & .ejemplo-cuerpo { padding: 20px clamp(16px, 3vw, 36px); }
+  & .ejemplo-cuerpo p {
+    margin: 0;
+    max-width: 75ch;
+    font: 400 1rem/1.6 var(--sans);
+    white-space: normal;
+  }
+  & .ejemplo-cuerpo p + p { margin-top: 16px; }
+  & .ejemplo-cuerpo p > strong:first-child { display: block; color: var(--enlace); }
+  & .recorrido-caso {
+    max-width: none;
+    width: 100%;
+    margin: 24px 0 0;
+    padding: 22px clamp(16px, 3vw, 36px);
+    background: var(--papel-secundario);
+    font: 400 1rem/1.4 var(--sans);
+  }
+  & fieldset { display: flex; align-items: center; gap: 6px; padding: 0; margin: 0; border: 0; min-width: 0; }
+  & legend { float: left; margin-right: auto; font: 600 1.125rem/1.35 var(--sans); }
+  & label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--franja);
+    color: var(--franja);
+    cursor: pointer;
+    font: 600 .9375rem/1.3 var(--sans);
+    text-align: center;
+  }
+  & label::before {
+    content: "";
+    width: 10px;
+    height: 6px;
+    flex: none;
+    margin-right: 7px;
+    border: solid transparent;
+    border-width: 0 0 2px 2px;
+    transform: translateY(-1px) rotate(-45deg);
+  }
+  & label:has(:checked) { color: var(--papel); background: var(--franja); }
+  & label:has(:checked)::before { border-color: currentColor; }
+  & label:has(:focus-visible) { outline: 3px solid var(--rojo-capitulo); outline-offset: 2px; }
+  & input { position: absolute; inset: 0; height: 100%; width: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  & ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  & li { display: flex; flex-direction: column; align-items: center; position: relative; text-align: center; }
+  & li span { font-size: .9375rem; }
+  & .estacion { width: 38px; height: 38px; margin-bottom: 8px; color: var(--franja); stroke-linejoin: round; }
+  & li:not(:last-child)::after, & li:not(:last-child)::before, & .retorno::before {
+    content: "";
+    position: absolute;
+    color: var(--franja);
+    top: 18px;
+    left: calc(50% + 34px);
+    width: calc(100% - 68px);
+    border-top: 2px solid;
+  }
+  & li:not(:last-child)::before, & .retorno::before {
+    left: calc(150% - 43px);
+    top: 14px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid;
+    transform: rotate(45deg);
+  }
+  & .con-devolucion li:nth-child(3)::before, & .con-devolucion li:nth-child(3)::after { display: none; }
+  & .con-devolucion li:last-child, & .con-devolucion li:last-child svg { color: var(--nota); }
+  & .retorno { height: 28px; margin: 8px 0 0 12.5%; width: 50%; position: relative; }
+  & .con-devolucion .retorno {
+    border: 2px solid var(--rojo-capitulo);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+  }
+  & .retorno::before { display: none; }
+  & .con-devolucion .retorno::before {
+    display: block;
+    color: var(--rojo-capitulo);
+    left: -6px;
+    top: 0;
+    transform: rotate(-45deg);
+  }
+  & figcaption { margin-top: 14px; color: var(--franja); font: 500 1rem/1.5 var(--sans); }
+  & .con-devolucion figcaption { color: var(--alerta); }
+}
+
+@media screen and (min-width: 981px) {
+  .capitulo-ilustrado #caso-buildit {
+    & .planteamiento-caso {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      align-items: center;
+      gap: 6%;
+    }
+    & .ejemplo-cuerpo:has(> p:nth-child(3)) {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    & .ejemplo-cuerpo p + p { margin-top: 0; }
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .capitulo-ilustrado :is(.atlas-margen summary, .recorrido-caso label, .pizarra):hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+@media screen and (max-width: 980px) {
+  .capitulo-ilustrado:has(#panel-guia:not([hidden])) {
+    & .paso { grid-template-columns: 100%; }
+    & .presentacion { grid-template-columns: auto auto 1fr minmax(0, 45%); gap: 12px; }
+    & .presentacion h1 { font-size: 3rem; }
+    & .entrada-capitulo { font-size: 1rem; }
+    & .presentacion .accion { padding-inline: 12px; }
+  }
+}
+@media screen and (max-width: 800px) {
+  .capitulo-ilustrado:has(#panel-guia:not([hidden])) {
+    & .presentacion { grid-template-columns: auto auto; justify-content: center; gap: 12px; padding: 22px 16px 14px; }
+    & .presentacion > div { grid-area: 1 / 1 / 2 / -1; }
+    & .presentacion h1 { font-size: clamp(2.625rem, 7vw, 3rem); }
+    & .entrada-capitulo { margin-top: 10px; max-width: 48ch; }
+    & .ilustracion-caso { grid-area: 2 / 1 / 3 / -1; justify-self: center; width: min(100%, 340px); }
+    & .ilustracion-caso picture { width: min(100%, 68vw, 340px); }
+    & .presentacion .accion, & .presentacion .pizarra { grid-row: 3; font-size: .9375rem; gap: 6px; }
+    & .presentacion .pizarra { padding-inline: 0; }
+    & .menu { margin: 8px 0 22px; }
+    & .cuadro-sintesis-lista { grid-template-columns: 1fr; gap: 12px; }
+  }
+  .capitulo-ilustrado #caso-buildit {
+    & fieldset { display: grid; grid-template-columns: repeat(2, 1fr); }
+    & legend { float: none; margin-bottom: 12px; }
+    & label { padding: 8px 4px; font-size: .875rem; }
+    & ol { grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 30px; margin: 20px 0 0 28px; }
+    & li {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 0 14px;
+      text-align: left;
+    }
+    & .estacion { grid-row: 1 / 3; margin: 0; }
+    & li:not(:last-child)::after {
+      left: 18px;
+      top: calc(100% + 3px);
+      height: 22px;
+      width: 0;
+      border: 0;
+      border-left: 2px solid;
+    }
+    & li:not(:last-child)::before { left: 14px; top: calc(100% + 15px); transform: rotate(135deg); }
+    & .retorno { display: none; }
+    & .con-devolucion ol { position: relative; }
+    & .con-devolucion ol::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: calc(12.5% - 11.25px);
+      height: calc(50% + 15px);
+      width: 22px;
+      border: 2px solid var(--rojo-capitulo);
+      border-right: 0;
+      border-radius: 10px 0 0 10px;
+    }
+    & .con-devolucion ol::after {
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: calc(12.5% - 15.25px);
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid var(--rojo-capitulo);
+      border-right: 2px solid var(--rojo-capitulo);
+      transform: rotate(45deg);
+    }
+  }
+}
+/* En la tabla comparativa, cada dimensión encabeza el par de respuestas. */
+@media screen and (max-width: 540px) {
+  .capitulo-ilustrado .pista-ancha {
+    & .tabla-marco { background: none; }
+    & tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    & th:first-child { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; padding: 0; }
+    & td:first-child { grid-column: 1 / -1; border: 0; padding-bottom: 0; }
+    & td, & th { overflow-wrap: anywhere; }
+  }
+}
+@media screen and (max-width: 365px) {
+  .capitulo-ilustrado:has(#panel-guia:not([hidden])) {
+    & .presentacion { grid-template-columns: 100%; }
+    & .presentacion .pizarra { grid-area: 4 / 1; }
+    & .migas { flex-wrap: wrap; gap: 0 6px; }
+    & .migas > span { line-height: 1.5; margin-bottom: 8px; }
+  }
+}
+@media print {
+  body:has(.capitulo-ilustrado #panel-guia:not([hidden])) {
+    background: white;
+    & > .site-header { display: none; }
+    & main { margin-inline: 0; }
+  }
+  .capitulo-ilustrado:has(#panel-guia:not([hidden])) {
+    --rojo-capitulo: black;
+    & .unidad-capitulo { display: inline; }
+    & .volver svg { display: none; }
+    & .menu, & .presentacion a, & .atlas-ampliar, & .laboratorios,
+    & .atlas-margen details:not([open]), & .ejemplo-desarrollo summary { display: none; }
+    & .presentacion { display: block; margin-bottom: 16px; }
+    & #panel-guia { padding: 0; }
+    & .paso { display: block; break-inside: auto; margin-bottom: 20px; }
+    & .pista-prosa, & .pista-prosa p { max-width: none; }
+    & .atlas-margen, & .cuadro-sintesis, & .lista-errores li, & table { break-inside: avoid; }
+    & .atlas-margen { max-width: none; border: 0; margin-top: 12px; }
+    & .atlas-margen > .atlas-figura { display: flex; align-items: center; gap: 20px; }
+    & .atlas-margen > .atlas-figura > :is(img,svg) { width: 48mm; }
+    & h2, & h3 { break-after: avoid; }
+  }
+  .capitulo-ilustrado #caso-buildit {
+    border-color: currentColor;
+    break-inside: auto;
+    & h3, & .pregunta-caso, & .recorrido-caso figcaption, & .estacion { color: black; }
+    & .recorrido-caso { background: transparent; padding: 0; break-inside: avoid; }
+    & fieldset { display: none; }
+    & .ejemplo-cuerpo { padding: 12px 0 0; }
+  }
+}

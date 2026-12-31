@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "collectionId": "demo-calculo",
+  "course": "CALC",
+  "title": "Cálculo y Funciones (Demo)",
+  "currentUnit": 1,
+  "currentWeek": 1,
+  "units": [
+    {
+      "number": 1,
+      "title": "Unidad 1 · Funciones y comportamiento gráfico"
+    }
+  ],
+  "topics": [
+    {
+      "id": "demo-calc-unicidad",
+      "unit": 1,
+      "week": 1,
+      "title": "Unicidad y criterio de la recta vertical",
+      "shortTitle": "Unicidad",
+      "points": 5,
+      "prerequisites": [],
+      "sourceRef": [
+        {
+          "sourceId": "openstax-precalc-1-1",
+          "rango": "§1.1",
+          "cita": "Definición de función y prueba de la recta vertical (adaptación original)"
+        }
+      ]
+    },
+    {
+      "id": "demo-calc-transformaciones",
+      "unit": 1,
+      "week": 1,
+      "title": "Transformaciones en el plano",
+      "shortTitle": "Transformaciones",
+      "points": 5,
+      "prerequisites": [
+        "demo-calc-unicidad"
+      ],
+      "sourceRef": [
+        {
+          "sourceId": "openstax-precalc-1-5",
+          "rango": "§1.5",
+          "cita": "Transformaciones rígidas y no rígidas de funciones (adaptación original)"
+        }
+      ]
+    },
+    {
+      "id": "demo-calc-asintotas",
+      "unit": 1,
+      "week": 2,
+      "title": "Agujeros y asíntotas en funciones racionales",
+      "shortTitle": "Racionales",
+      "points": 5,
+      "prerequisites": [
+        "demo-calc-unicidad",
+        "demo-calc-transformaciones"
+      ],
+      "sourceRef": [
+        {
+          "sourceId": "openstax-precalc-3-7",
+          "rango": "§3.7",
+          "cita": "Funciones racionales, discontinuidades removibles y asíntotas (adaptación original)"
+        }
+      ]
+    }
+  ]
+}

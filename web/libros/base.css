@@ -1,0 +1,56 @@
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html {
+  min-height: 100%;
+  background: var(--papel, #FAF9F6);
+  color: var(--tinta, #161614);
+  scrollbar-color: var(--nota, #57534E) var(--papel-secundario, #F2F0E8);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--papel, #FAF9F6);
+  color: var(--tinta, #161614);
+  font: 400 1rem/1.55 var(--sans, "IBM Plex Sans", sans-serif);
+  overflow-x: clip;
+}
+::selection { background: var(--enlace, #1E3A5F); color: var(--papel, #FAF9F6); }
+button, input, select, textarea, a { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+a { text-decoration: none; text-underline-offset: .22em; }
+:focus-visible { outline: 2px solid var(--enlace, #1E3A5F); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* La barra superior tiene más herramientas que espacio en el lector lateral. */
+#pizarra .excalidraw :is(button, label.ToolIcon, .ToolIcon__icon, .sidebar-trigger__label-element):not(.pagina-mapa, .adjunto-pizarra) {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+#pizarra .excalidraw .App-toolbar { max-width: 100%; min-width: 0; }
+#pizarra .excalidraw .App-toolbar > .Stack_horizontal {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  justify-content: flex-start;
+  scrollbar-width: thin;
+  min-height: 48px;
+  gap: 4px;
+}
+#pizarra .excalidraw .App-toolbar-content { min-height: 44px; }
+#pizarra .excalidraw .App-toolbar-container,
+#pizarra .excalidraw .App-toolbar--mobile,
+#pizarra .excalidraw .App-toolbar--mobile > .Stack_horizontal {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+#pizarra .excalidraw .App-toolbar--mobile > .Stack_horizontal {
+  justify-content: flex-start !important;
+  flex-wrap: nowrap;
+}

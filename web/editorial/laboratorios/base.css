@@ -1,0 +1,40 @@
+:root.editorial { --dato-texto: var(--rotulo); --cabecera: var(--franja); --ancho: 1180px; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+.editorial main { margin: 0 auto; padding: 1rem clamp(16px, 4vw, 40px) 3rem; overflow-wrap: anywhere; }
+.ruta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 16px; }
+.ruta a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+.intro { margin-block: 1rem 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--filete); }
+.editorial h1 { font: 500 clamp(2rem, 4vw, 3rem)/1.1 var(--serif); margin: 0; }
+.intro p { margin: .75rem 0 0; max-width: 66ch; color: var(--nota); }
+main :is(input, textarea, select, button) { min-width: 44px; min-height: 44px; font: inherit; }
+main :is(label, select, textarea, input, .row, .panel, .card) { min-width: min(44px,100%); max-width: 100%; }
+main input { accent-color: var(--enlace); }
+main .btn, main .tag-btn {
+  min-height: 44px;
+  padding: .5rem .875rem;
+  font: 500 .9375rem/1.3 var(--sans);
+  border: 1px solid var(--eje);
+  border-radius: 3px;
+  background: var(--papel);
+  color: var(--tinta);
+  cursor: pointer;
+}
+.btn:hover { background: var(--papel-secundario); }
+.btn[aria-pressed="true"], .btn.primary { background: var(--enlace); border-color: var(--enlace); color: var(--papel); }
+.btn.warn { background: var(--rotulo); color: var(--papel); border-color: var(--rotulo); }
+.btn:disabled { color: var(--nota); background: var(--papel-secundario); cursor: default; border-style: dashed; }
+main .btn:is(.primary,[aria-pressed="true"]):not(:disabled):hover { background: var(--franja); }
+.note { margin-top: 1rem; border-top: 1px solid var(--filete); padding-top: 1rem; font-size: .9375rem; color: var(--nota); }
+#timer-display { color: var(--rotulo); font: 500 1rem/1.4 var(--mono); }
+#export-out { white-space: pre-wrap; overflow-wrap: anywhere; }
+.table-scroll { -webkit-overflow-scrolling: touch; }
+.table-scroll:focus-visible { outline: 2px solid var(--enlace); outline-offset: 2px; }
+main table { overflow-wrap: normal; word-break: normal; }
+main :is(th, td) { overflow-wrap: break-word; }
+main th, main td.mono { white-space: nowrap; }
+main :is(.grid, .compare-grid) > * { min-width: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: background-color 140ms var(--curva); }
+}

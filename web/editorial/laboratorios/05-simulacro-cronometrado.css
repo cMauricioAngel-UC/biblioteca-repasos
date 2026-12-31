@@ -1,0 +1,19 @@
+.card { border: 1px solid var(--filete); background: var(--papel-secundario); padding: 1.15rem; margin-bottom: 1rem; }
+.row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; }
+label.field { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.82rem; font-family: var(--mono); color: var(--nota); }
+select, textarea, input[type="text"] {
+  min-height: 44px; padding: 0.4rem 0.6rem; border: 1px solid #626E79;
+  background: var(--papel); color: var(--tinta); font-size: 16px; font-family: inherit;
+}
+textarea { width: 100%; min-height: 82px; margin-top: 0.5rem; font-family: var(--serif); }
+.q-card { border-top: 1px solid var(--filete); padding: 1rem 0; }
+.q-meta { font-family: var(--mono); font-size: 0.78rem; color: var(--enlace); margin-bottom: 0.3rem; }
+.q-prompt { font-family: var(--serif); font-size: 1.08rem; margin: 0 0 0.4rem; }
+.conf-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.5rem; font-size: 0.86rem; }
+.key-box { margin-top: 0.6rem; padding: 0.75rem 0.9rem; border-left: 4px solid var(--enlace); background: var(--papel-secundario); font-size: 0.92rem; }
+pre.export-out { background: var(--papel-secundario); border: 1px solid var(--filete); padding: 0.85rem; font-family: var(--mono); font-size: 0.82rem; white-space: pre-wrap; }
+@media (max-width: 600px) { main { padding: 1rem 0.85rem 2rem; } }
+
+.editorial main { max-width: 960px; }
+#timer-display[role="timer"] { font-variant-numeric: tabular-nums; }
+#review-list .respuesta { white-space: pre-wrap; }

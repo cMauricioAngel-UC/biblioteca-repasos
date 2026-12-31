@@ -1,0 +1,121 @@
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/web/tipografias/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 700;
+  font-display: swap;
+}
+
+.site-header {
+  --nav-sep: clamp(14px, 2vw, 36px);
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 48px;
+  padding-inline: max(6vw, (100% - 1080px) / 2);
+  color: #FAF9F6;
+  background: #142C3C;
+  font: 400 15px/1.4 "IBM Plex Sans", sans-serif;
+}
+header.site-header a, .site-header #menu {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+  user-select: none;
+}
+.site-header .brand {
+  font-size: 17px;
+  font-weight: 600;
+  gap: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.brand::before {
+  content: "";
+  flex: 0 0 22px;
+  height: 22px;
+  background: currentColor;
+  mask: url("/web/marca.svg") center / contain no-repeat;
+}
+#nav {
+  display: flex;
+  gap: 0;
+  flex-shrink: 0;
+  margin-inline-end: calc(var(--nav-sep) / -2);
+}
+#nav a {
+  position: relative;
+  min-width: 44px;
+  justify-content: center;
+  padding-inline: calc(var(--nav-sep) / 2);
+  border: 0;
+  font-weight: 400;
+  white-space: nowrap;
+}
+#nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--nav-sep) / 2);
+  right: calc(var(--nav-sep) / 2);
+  bottom: 0;
+  border-bottom: 2px solid currentColor;
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-header a:not([aria-current]):hover {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+header.site-header :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.site-header #menu {
+  display: none;
+  font: inherit;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+#menu svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+@media (max-width: 1000px) {
+  .site-header { flex-wrap: wrap; }
+  .site-header #menu { display: flex; }
+  #menu[aria-expanded="false"] ~ #nav { display: none; }
+  #nav {
+    flex-basis: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: stretch;
+    gap: 0;
+    margin-inline-end: 0;
+    padding-bottom: 12px;
+  }
+  #nav a {
+    justify-content: flex-start;
+    padding-inline: 0 8px;
+  }
+  #nav a:nth-child(even) {
+    padding-inline: 8px 0;
+  }
+  #nav a[aria-current]::after { display: none; }
+  #nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+}
+@media (max-width: 740px) {
+  .site-header { padding-inline: 5vw; }
+  .site-header .brand { font-size: 16px; gap: 8px; }
+}
+@media (forced-colors: active) {
+  #nav a[aria-current]::after { border-bottom-color: Highlight; }
+}

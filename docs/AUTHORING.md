@@ -1,0 +1,82 @@
+# Authoring Courses & Concept Maps
+
+Everything in **Biblioteca de repasos** is authored as plain-text UTF-8 files (Markdown, JSON, and coordinate-free map recipes) and compiled deterministically.
+
+## 1. Course Structure
+
+Create a directory under `contenido/cursos/<course-slug>/` containing:
+
+- `curso.json`: metadata (`schemaVersion: 2`, `collectionId`, `course`, `title`, `description`, `units`, `weekMeta`, `weeks`, `sources`, optional `courseGuide`, `resources`, `labs`, and `overviewBoard`).
+- One `.md` or `.json` file per topic listed in `curso.json`'s `weeks` array.
+
+Compile and verify with:
+
+```bash
+python3 herramientas/compilar-curso.py contenido/cursos/demo-calculo --emit-manifest
+python3 herramientas/compilar-curso.py contenido/cursos/demo-calculo --check --emit-manifest
+```
+
+The compiler validates:
+- JSON structure and finite numeric constants.
+- Local resource paths under `contenido/`.
+- Every inline `$...$` KaTeX expression using the bundled local `web/vendor/katex/katex.min.js`.
+- Declarative graph specifications and Parsons permutations.
+- Synchronization between `contenido/repasos.json`, `contenido/indice-agente.json`, and `dist/manifest.json`.
+
+## 2. Active-Recall Markup (Markdown Topics)
+
+Inside `# Teoría`, you can annotate concepts and rules directly in prose:
+
+- `[[t:función]]` — marks a key term rendered in weighted serif type.
+- `[[r#unicidad:Every input maps to exactly one output.]]` — highlights a rule and anchors it so Practice recall questions (`practice.recall[].ruleId`) can reference it before showing hints.
+- `> [!nota-margen]` — margin note paired with the current section.
+- `> [!tabla]` — caption for the following Markdown table.
+
+Inside `# Práctica`, headings `## Variante 1 · Guiado {id="v1-guiado" level="guiado" sourceRef="sourceId:range"}` define practice variants, each with `### Inciso a (5 pts)` and optional `#### Pista`, `#### Guía`, and `#### Solución` sections.
+
+## 3. Declarative Interactive Graphs
+
+Embed a fenced ```` ```json graph ```` block (or `"graph"` field in JSON topics) using one of the supported engines in `web/editorial/graficas.js`:
+
+| `type` | Purpose |
+| --- | --- |
+| `plano-sonda` | Vertical-line test, curve probing, and synchronized table |
+| `transformaciones` | Live `(a, b, h, k)` parameter sliders and step-by-step stage presets |
+| `inversa-reflexion` | Reflection of points across `y = x` |
+| `racional-asintotas` | Holes, vertical/horizontal/oblique asymptotes, and lateral sign jumps |
+| `vectores-2d` | 2D components, norm, unit vector, dot product, angle, and projection |
+
+## 4. Parsons Step-Ordering Blocks
+
+Inside a practice variant, embed a ```` ```json parsons ```` block with `id`, `title`, `instruction`, `initialOrder`, `correctOrder`, `steps` (`id`, `text`), and optional `hints`. The compiler verifies that `initialOrder` and `correctOrder` are valid permutations of `steps`.
+
+## 5. Semantic Excalidraw Maps (`*.mapa.json`)
+
+Write a coordinate-free JSON recipe under `contenido/pizarras/<dir>/`:
+
+```json
+{
+  "layout": "flujo-visual",
+  "titulo": "Map Title",
+  "curso": "demo-vectores",
+  "papel": "#faf7f2",
+  "estaciones": [
+    {
+      "titulo": "First step",
+      "formula": "v = B − A",
+      "nota": { "rol": "intuicion_o_idea", "texto": "Short intuition note." },
+      "enlaces": [{ "tema": "demo-vec-componentes", "titulo": "Open topic" }],
+      "hacia": "Next"
+    }
+  ],
+  "regla": "Short takeaway rule (1–2 lines, ≤ 72 chars)."
+}
+```
+
+Compile all recipes deterministically with:
+
+```bash
+node herramientas/excalidraw/compilar-mapa.mjs --all
+```
+
+Palette and font tokens live in `herramientas/excalidraw/tokens.json`.

@@ -1,0 +1,159 @@
+* { box-sizing: border-box; }
+body, h1, h2, p, figure { margin: 0; }
+main { padding-block: 16px 64px; }
+#curso::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 0 1.5px 1.5px;
+  transform: rotate(45deg);
+  margin: 0 6px 0 3px;
+}
+.portada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+#secciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 64px;
+}
+section {
+  border-top: 1px solid var(--filete);
+  padding-top: 20px;
+  font: 400 1.0625rem/1.7 var(--serif);
+}
+section h2 a { text-decoration: none; }
+section p { max-width: 66ch; }
+section p, .tabla-marco { margin-top: 14px; }
+.tabla-marco {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+section h2 + p { margin-top: 8px; font-style: italic; font-synthesis: none; }
+figure { margin: 12px 0 20px; }
+.ilustracion { max-width: 400px; }
+figcaption { margin-top: 8px; }
+table {
+  width: 100%;
+  color: var(--tinta);
+  text-align: left;
+  border-collapse: collapse;
+  font: 400 16px/1.35 var(--sans);
+}
+th, td {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--filete);
+}
+th { background: var(--papel-secundario); font-weight: 600; }
+.editorial td .katex { font-size: 1.06em; }
+@media screen and (max-width: 980px) {
+  #secciones { grid-template-columns: 100%; gap: 28px; }
+  .portada { flex-flow: column; align-items: start; margin-bottom: 24px; }
+  :root.editorial { --ancho: 630px; }
+}
+@media screen and (max-width: 740px) {
+  main { padding-block: 6px 36px; }
+  .migas { flex-wrap: wrap; }
+  .editorial .migas span { flex-basis: 100%; margin-bottom: 8px; }
+  table { font-size: clamp(.78rem, 3.5vw, .95rem); }
+  th, td { padding: 7px 4px; }
+  .editorial td .katex { font-size: .92em; white-space: normal; }
+  .portada { gap: 16px; }
+}
+@page { size: A4; margin: 10mm; }
+@media print {
+  :root.editorial {
+    --tinta: #000;
+    --enlace: #000;
+    --dato: #000;
+    --nota: #000;
+    --eje: #000;
+    --papel: #fff;
+    --papel-secundario: #fff;
+    --filete: #000;
+    --ancho: none;
+    --margen: 0;
+  }
+  .editorial .site-header, .editorial .skip, .editorial #imprimir, #curso::before { display: none; }
+  main, .editorial main { margin: 0; padding: 0; }
+  .editorial .migas { font-size: 9pt; margin-bottom: 2mm; }
+  .editorial .migas a { min-height: 0; }
+  .editorial .migas span { font-size: 8pt; }
+  .portada { margin-bottom: 4mm; }
+  .editorial h1 { font-size: 23pt; }
+  #secciones { gap: 4mm 8mm; position: relative; }
+  #secciones::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 50%;
+    border-left: .5pt solid;
+  }
+  section { padding-top: 2.5mm; border-width: .5pt; font-size: 9.5pt; line-height: 1.29; }
+  .editorial h2 { font-size: 13pt; }
+  section p, section h2 + p, .tabla-marco { margin-top: 1.8mm; }
+  .tabla-marco { overflow: visible; }
+  figure { margin: 1.5mm 0; }
+  .editorial .ilustracion { width: 74mm; }
+  .editorial figcaption { margin-top: 1mm; font-size: 8.5pt; line-height: 1.25; }
+  table { font-size: 8.5pt; line-height: 1.2; }
+  th, td { padding: 1.1mm .6mm; border-width: .4pt; }
+  /* Hojas densas con figura + tabla en la misma sección (ej. ALGA S1): ajuste fino para caber en 1 cara A4. */
+  #secciones:has(> section figure):has(> section table) { gap: 2.5mm 7mm; }
+  #secciones:has(> section figure):has(> section table) section {
+    padding-top: 1.8mm;
+    font-size: 8.5pt;
+    line-height: 1.2;
+  }
+  #secciones:has(> section figure):has(> section table) h2 { font-size: 11.2pt; }
+  #secciones:has(> section figure):has(> section table) :is(p, h2 + p, .tabla-marco) { margin-top: 1.1mm; }
+  #secciones:has(> section figure):has(> section table) figure { margin: 1mm 0; }
+  #secciones:has(> section figure):has(> section table) .ilustracion { width: 57mm; }
+  #secciones:has(> section figure):has(> section table) figcaption { margin-top: .5mm; font-size: 7.7pt; line-height: 1.16; }
+  #secciones:has(> section figure):has(> section table) table { font-size: 7.8pt; line-height: 1.14; }
+  #secciones:has(> section figure):has(> section table) :is(th, td) { padding: .6mm .45mm; }
+  #secciones:has(> section figure):has(> section table) td .katex { font-size: .96em; }
+  section, figure, p, table, tr, .katex { break-inside: avoid; }
+}
+
+/* El filete y la numeración sobreviven a la impresión monocroma. */
+#secciones section { border-top-color: #657383; }
+#secciones h2 { color: #1E3A5F; }
+#secciones .numero { color: #A83B0B; border-color: currentColor; }
+#secciones section h2 + p { color: #34455A; }
+#secciones th { color: #1E3A5F; background-color: #F2F0E8; }
+@media screen {
+  #secciones h2 a { display: inline-flex; align-items: center; min-height: 44px; }
+  #secciones h2 a:hover { text-decoration: underline; text-underline-offset: .18em; }
+}
+@media print {
+  .portada { border-bottom: 1.3pt solid #1E3A5F; padding-bottom: 2mm; margin-bottom: 2mm; }
+  #secciones::after { border-color: #87909B; }
+  #secciones section { border-width: .65pt; }
+  #secciones tr:last-child td { border-bottom-color: #657383; }
+  #secciones th, #secciones td { border-bottom-color: #9FA6AF; }
+  #secciones th { border-bottom: .65pt solid #34455A; }
+}
+.notas-calculo { display: none; }
+@media print {
+  .notas-calculo {
+    display: block;
+    margin-top: 8mm;
+    padding-top: 3mm;
+    border-top: .65pt solid #657383;
+    color: #1E3A5F;
+    font: 600 11pt/1.3 var(--sans);
+  }
+  .notas-calculo::after {
+    content: "";
+    display: block;
+    margin-top: 12mm;
+    height: 10mm;
+    border-block: .4pt solid #87909B;
+  }
+}

@@ -1,0 +1,59 @@
+/* Ajustes de pantalla para modos embebidos: pizarra pura (canvas-only) y práctica MS. */
+body { overflow: hidden; background: var(--papel); }
+
+/* En ejercicios estándar de E6-A, el panel izquierdo ya vive en index.html (35 % / 65 %). */
+body.canvas-only .progress-area,
+body.canvas-only .stage { display: none; }
+body.canvas-only .bench { display: block; }
+body.canvas-only .graph-section { min-height: 580px; }
+body.canvas-only .graph-paper { min-height: 520px; }
+
+/* Práctica específica de Correspondencia (MS S1): split 35 % / 65 % sobre papel. */
+.ms-functions .bench {
+  grid-template-columns: minmax(300px, 35%) minmax(0, 65%);
+  grid-template-areas: "stage graph";
+}
+.ms-functions .stage { grid-area: stage; min-width: 0; gap: 16px; }
+.ms-functions .stage h2 { font: 450 1.375rem/1.25 var(--serif); }
+.ms-functions .stage-actions { display: none; }
+.ms-functions .graph-section { grid-area: graph; min-width: 0; }
+.ms-functions-practice .graph-paper { min-height: 500px; }
+.ms-practice-part + .ms-practice-part,
+.ms-previous-draft {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--filete);
+}
+.ms-practice-prompt {
+  margin: 0 0 10px;
+  font: 400 1rem/1.62 var(--serif);
+  color: var(--tinta);
+  overflow-wrap: anywhere;
+}
+.ms-practice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+.ms-practice-actions:empty { display: none; }
+.ms-practice-actions .secondary[aria-pressed="true"] {
+  background: var(--enlace);
+  border-color: var(--enlace);
+  color: var(--papel);
+}
+.ms-practice-status { color: var(--enlace); margin: 0; font-size: .8125rem; font-family: var(--mono); }
+.ms-previous-draft { font-size: .875rem; color: var(--nota); }
+.ms-previous-draft summary { min-height: 44px; display: inline-flex; align-items: center; color: var(--enlace); }
+.ms-previous-draft p { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 6px; }
+
+@media (max-width: 760px) {
+  body.canvas-only .graph-section { min-height: 460px; }
+  body.canvas-only .graph-paper { min-height: 400px; }
+  .ms-functions .bench {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "stage" "graph";
+  }
+  .ms-functions-practice .graph-paper { min-height: 390px; }
+}

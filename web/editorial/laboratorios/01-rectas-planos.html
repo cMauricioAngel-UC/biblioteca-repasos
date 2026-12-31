@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es" class="editorial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rectas y planos · Biblioteca de repasos</title>
+  <link rel="icon" href="/web/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../papel.css?v=20261228">
+  <link rel="stylesheet" href="/web/compartido/cabecera.css?v=20261228">
+  <link rel="stylesheet" href="./base.css?v=20261228">
+  <link rel="stylesheet" href="./01-rectas-planos.css?v=20261228">
+  <script defer src="/web/compartido/cabecera.js?v=20261228"></script>
+  <script type="module" src="./01-rectas-planos.js?v=20261228"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header"></header>
+  <main id="contenido" tabindex="-1">
+    <div class="ruta"><a href="/?curso=alga-ef-202620&amp;tema=alga-rectas&amp;estudio=1&amp;seccion=guia">Posición relativa de rectas</a></div>
+    <header class="intro">
+      <h1>Rectas y planos</h1>
+      <p>Compara dos rectas o una recta y un plano. Cambia un vector y comprueba qué ocurre con la distancia mínima.</p>
+    </header>
+
+  <div class="controls-bar" role="group" aria-label="Modo geométrico y casos de estudio">
+    <button type="button" class="btn" id="mode-r3-lines" aria-pressed="true">R³ · Dos rectas</button>
+    <button type="button" class="btn" id="mode-r3-lp" aria-pressed="false">R³ · Recta y plano</button>
+    <button type="button" class="btn" id="mode-r2-lines" aria-pressed="false">R² · Dos rectas</button>
+    <button type="button" class="btn" id="preset-alabeadas">Caso alabeadas (d = √6/3)</button>
+    <button type="button" class="btn" id="preset-secantes">Caso secantes</button>
+    <button type="button" class="btn" id="preset-plano">Caso punto–plano (d = 12/√35)</button>
+    <button type="button" class="btn" id="btn-reset">Reiniciar</button>
+  </div>
+
+  <div class="grid">
+    <section class="panel" aria-label="Parámetros numéricos">
+      <h2>Parámetros editables</h2>
+      <div class="group" style="border-top:none;padding-top:0;margin-top:0;">
+        <p class="group-title">Recta L₁ · P₁ + t·v₁</p>
+        <div class="vec-row" id="l1-p-row">
+          <label class="field">P₁x <input type="number" step="1" id="p1x" value="1"></label>
+          <label class="field">P₁y <input type="number" step="1" id="p1y" value="0"></label>
+          <label class="field z-only">P₁z <input type="number" step="1" id="p1z" value="2"></label>
+        </div>
+        <div class="vec-row" id="l1-v-row">
+          <label class="field">v₁x <input type="number" step="1" id="v1x" value="1"></label>
+          <label class="field">v₁y <input type="number" step="1" id="v1y" value="1"></label>
+          <label class="field z-only">v₁z <input type="number" step="1" id="v1z" value="0"></label>
+        </div>
+      </div>
+
+      <div class="group" id="group-l2">
+        <p class="group-title">Recta L₂ · P₂ + s·v₂</p>
+        <div class="vec-row" id="l2-p-row">
+          <label class="field">P₂x <input type="number" step="1" id="p2x" value="0"></label>
+          <label class="field">P₂y <input type="number" step="1" id="p2y" value="1"></label>
+          <label class="field z-only">P₂z <input type="number" step="1" id="p2z" value="0"></label>
+        </div>
+        <div class="vec-row" id="l2-v-row">
+          <label class="field">v₂x <input type="number" step="1" id="v2x" value="1"></label>
+          <label class="field">v₂y <input type="number" step="1" id="v2y" value="-1"></label>
+          <label class="field z-only">v₂z <input type="number" step="1" id="v2z" value="1"></label>
+        </div>
+      </div>
+
+      <div class="group" id="group-plane" hidden>
+        <p class="group-title">Plano π · n·(X − Q) = 0</p>
+        <div class="vec-row">
+          <label class="field">nx <input type="number" step="1" id="nx" value="5"></label>
+          <label class="field">ny <input type="number" step="1" id="ny" value="-1"></label>
+          <label class="field">nz <input type="number" step="1" id="nz" value="3"></label>
+        </div>
+        <div class="vec-row">
+          <label class="field">Qx <input type="number" step="1" id="qx" value="1"></label>
+          <label class="field">Qy <input type="number" step="1" id="qy" value="0"></label>
+          <label class="field">Qz <input type="number" step="1" id="qz" value="1"></label>
+        </div>
+      </div>
+
+      <div class="status-box" aria-live="polite" id="live-summary">
+        <p class="rel" id="rel-label">Rectas alabeadas</p>
+        <p class="dist" id="dist-label">Distancia mínima d = √6 / 3 ≈ 0,8165</p>
+      </div>
+    </section>
+
+    <section class="canvas-card" aria-label="Proyección geométrica y tabla sincronizada">
+      <div class="svg-wrap">
+        <svg id="scene" viewBox="0 0 640 400" role="img" aria-labelledby="svg-title svg-desc">
+          <title id="svg-title">Representación gráfica de rectas y planos</title>
+          <desc id="svg-desc">Diagrama SVG sincronizado con los parámetros y la tabla de resultados.</desc>
+        </svg>
+      </div>
+      <div class="cam-bar" id="cam-bar">
+        <label>Azimut (°) <input type="range" id="azimut" min="-180" max="180" value="35"> <span id="azimut-val">35°</span></label>
+        <label>Elevación (°) <input type="range" id="elev" min="-60" max="80" value="24"> <span id="elev-val">24°</span></label>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de magnitudes y resultados geométricos">
+        <table>
+          <thead>
+            <tr><th>Magnitud</th><th>Expresión / Valor</th><th>Interpretación geométrica</th></tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  
+  </main>
+</body>
+</html>

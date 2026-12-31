@@ -1,0 +1,70 @@
+{
+  "id": "demo-vec-escalar",
+  "title": "Producto escalar y mapa conceptual",
+  "shortTitle": "Producto escalar",
+  "unit": 1,
+  "week": 1,
+  "points": 5,
+  "prerequisites": ["demo-vec-componentes"],
+  "goal": "Identificar vectores ortogonales mediante el producto escalar y recorrer el mapa visual editable en Excalidraw.",
+  "keyFact": "Dos vectores no nulos u y w son perpendiculares si y solo si u · w = 0.",
+  "guide": [
+    "Calcula u · w = uₓwₓ + uᵧwᵧ. Si el resultado es 0, el ángulo entre ellos es 90°."
+  ],
+  "boards": [
+    {
+      "id": "mapa-vectores-demo",
+      "title": "Mapa · Componentes y ortogonalidad",
+      "placement": "session",
+      "src": "/pizarras/demo/mapa-vectores.excalidraw",
+      "mode": "explore",
+      "description": "Pizarra compilada desde una receta semántica sin coordenadas."
+    }
+  ],
+  "session": {
+    "blocks": [
+      {
+        "type": "text",
+        "title": "Signo del producto escalar",
+        "paragraphs": [
+          "Para u = (uₓ, uᵧ) y w = (wₓ, wᵧ), el producto escalar u · w = uₓwₓ + uᵧwᵧ clasifica el ángulo: positivo (agudo), cero (recto) y negativo (obtuso)."
+        ]
+      },
+      {
+        "type": "board",
+        "id": "mapa",
+        "boardId": "mapa-vectores-demo"
+      },
+      {
+        "type": "checkpoint",
+        "id": "check-orto",
+        "title": "Comprobación rápida",
+        "question": "¿Cuánto vale (2, 1) · (−1, 2) y qué ángulo forman?",
+        "answer": "0; son ortogonales (90°)."
+      }
+    ]
+  },
+  "theory": {
+    "diagram": "/recursos/demo/ortogonal.svg",
+    "diagramAlt": "Dos vectores perpendiculares u = (2, 1) y w = (-1, 2) formando un ángulo recto en el origen.",
+    "viewBox": "0 0 400 220",
+    "steps": [
+      {
+        "marker": 1,
+        "title": "Comprobar perpendicularidad en un paso",
+        "body": [
+          "El [[t:producto escalar]] resume la alineación entre dos direcciones. Para $\\mathbf{u}=(2,1)$ y $\\mathbf{w}=(-1,2)$ se cumple $\\mathbf{u}\\cdot\\mathbf{w}=2(-1)+1(2)=0$, confirmando un ángulo de $90^\\circ$."
+        ],
+        "marginNote": "El vector nulo da producto cero con cualquier vector, pero no tiene ángulo definido."
+      }
+    ]
+  },
+  "prompt": [
+    "Halla el valor de k para que los vectores u = (3, −2) y w = (4, k) sean ortogonales (5 pts)."
+  ],
+  "hint": "Iguala el producto escalar u · w a cero y despeja k.",
+  "solution": [
+    "u · w = 3(4) + (−2)k = 12 − 2k = 0 ⇒ k = 6.",
+    "Verificación: (3, −2)·(4, 6) = 12 − 12 = 0."
+  ]
+}

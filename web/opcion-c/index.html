@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es" class="editorial">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#142C3C" />
+    <meta
+      name="description"
+      content="Elige un curso, identifica un tema por sus recursos y pasa directamente a la guía o a la práctica."
+    />
+    <script>
+      // Los enlaces guardados a prácticas anteriores conservan su fragmento y curso.
+      if (
+        /^#(ejercicio|bloque|progreso|tanda|lamina|herramientas|recursos-visuales|biblioteca)/.test(
+          location.hash,
+        )
+      )
+        location.replace("/web/index.html" + location.search + location.hash);
+      else if (new URLSearchParams(location.search).get("estudio") === "1") {
+        const params = new URLSearchParams(location.search);
+        if (params.get("curso") && params.get("tema")) {
+          // Anticipar el mismo par de lecturas de openLibrary, sin repetir la petición.
+          const url = "/api/contenido?" + new URLSearchParams({
+            vista: "estudio", curso: params.get("curso"), tema: params.get("tema"), indice: "breve",
+          });
+          window.lecturaInicial = new Map([url, "/api/progreso"].map(ruta =>
+            [ruta, fetch(ruta, {cache: "no-store"}).catch(() => null)]));
+        }
+        // En escritorio el primer pliego ya incluye ecuaciones. Evitar el cambio
+        // de métricas al sustituir la fuente de reserva por la de KaTeX.
+        if (matchMedia("(width > 760px)").matches && /^(ms|alga)(-|$)/i.test(params.get("curso"))) {
+          for (const nombre of ["Main-Regular", "Math-Italic"]) {
+            document.head.append(Object.assign(document.createElement("link"), {
+              rel: "preload", as: "font", crossOrigin: "anonymous",
+              href: `/web/vendor/katex/fonts/KaTeX_${nombre}.woff2`,
+            }));
+          }
+        }
+        // Descubrir las dependencias de lectura antes de recibir el catálogo.
+        for (const recurso of [
+          { rel: "modulepreload", href: "/web/vendor/katex/katex.min.js", fetchPriority: "high" },
+          { rel: "modulepreload", href: "/web/editorial/comun.js" },
+          { rel: "modulepreload", href: "/web/editorial/teoria.js" },
+          { rel: "modulepreload", href: "/web/editorial/atlas.js" },
+          { rel: "modulepreload", href: "/web/editorial/graficas.js" },
+          { rel: "modulepreload", href: "/web/editorial/vectores.js" },
+          { rel: "modulepreload", href: "/web/editorial/banco-atlas.js" },
+          { rel: "modulepreload", href: "/web/editorial/laboratorios/enlaces.js" },
+          { rel: "modulepreload", href: "/web/editorial/pliego.js" },
+          { rel: "stylesheet", href: "/web/editorial/teoria.css?v=20261228" },
+          { rel: "stylesheet", href: "/web/editorial/pliego.css?v=20261231" },
+        ]) {
+          const nodo = Object.assign(document.createElement("link"), recurso);
+          if (recurso.rel === "stylesheet") {
+            nodo.onload = () => { nodo.dataset.estado = "ok"; };
+            nodo.onerror = () => { nodo.dataset.estado = "error"; };
+          }
+          document.head.append(nodo);
+        }
+      }
+    </script>
+    <link rel="preload" as="font" href="/web/tipografias/interfaz.woff2" crossorigin />
+    <title>Mis cursos · Biblioteca de repasos</title>
+    <link rel="icon" href="/web/marca.svg" />
+    <link
+      rel="preload"
+      as="font"
+      href="/web/tipografias/lectura.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      if (new URLSearchParams(location.search).get("estudio") !== "1" &&
+          (location.search || matchMedia("(width > 760px)").matches)) {
+        for (const href of ["/web/editorial/comun.js", "/web/vendor/katex/katex.min.js"])
+          document.head.append(Object.assign(document.createElement("link"), {rel: "modulepreload", href}));
+      }
+    </script>
+    <script defer fetchpriority="high" src="/web/compartido/cabecera.js?v=20261228"></script>
+    <link rel="stylesheet" href="/web/vendor/katex/katex.min.css?v=20261228" />
+    <link rel="stylesheet" href="/web/editorial/papel.css?v=20261228" />
+    <link rel="stylesheet" href="/web/opcion-c/biblioteca.css?v=20261228" />
+    <link rel="stylesheet" href="/web/opcion-c/estudio.css?v=20261228" />
+    <script defer src="/web/compartido/nombres.js?v=20261228"></script>
+    <script defer src="/web/compartido/datos.js?v=20261228"></script>
+    <script defer src="/web/compartido/rutas.js?v=20261228"></script>
+    <script defer src="/web/opcion-c/geometria.js?v=20261228"></script>
+    <script defer src="/web/opcion-c/render.js?v=20261228"></script>
+    <script defer src="/web/opcion-c/poliedro.js?v=20261228"></script>
+    <script defer src="/web/opcion-c/sesion.js?v=20261228"></script>
+    <script defer src="/web/opcion-c/estudio.js?v=20261228"></script>
+    <script defer src="/web/opcion-c/biblioteca.js?v=20261228"></script>
+    <link rel="stylesheet" href="/web/compartido/cabecera.css?v=20261228" />
+    <link rel="stylesheet" href="/web/tipografias/lectura.css?v=20261228" />
+  </head>
+  <body>
+    <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="semana" viewBox="0 0 24 24"><path d="M4 5h16v15H4zM8 3v5m8-5v5M4 10h16m-13 5h4"/></symbol>
+        <symbol id="flecha" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></symbol>
+      <symbol id="abrir" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="lapiz" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4M12 21h9" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6" /></symbol>
+      <symbol id="pending" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" /></symbol>
+      <symbol id="draft" viewBox="0 0 20 20"><path d="M4 12 13 3l4 4-9 9-5 1zM11 5l4 4" /></symbol>
+      <symbol id="retry" viewBox="0 0 20 20"><path d="M3 3v6h6M3 9a7 7 0 1 1 1 5" /></symbol>
+      <symbol id="solved" viewBox="0 0 20 20"><path d="m2 10 5 5L18 4" /></symbol>
+      <symbol id="lens" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#titulo">Ir al contenido</a>
+    <header class="site-header"></header>
+    <p id="loading" class="frame" role="status">Cargando la biblioteca…</p>
+    <main class="frame" id="contenido" hidden>
+      <section aria-labelledby="titulo" class="stage">
+        <div class="heading">
+          <a href="/" class="back" id="back" hidden
+            ><svg aria-hidden="true"><use href="#arrow" /></svg>Mis cursos</a
+          >
+          <h1 id="titulo" tabindex="-1">Mis cursos</h1>
+          <p id="count" role="status"></p>
+        </div>
+        <a class="resume" id="resume" hidden
+          ><span class="label">Retomar</span><span id="last"></span
+          ><svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+        <div id="home-actions" hidden>
+          <button id="quick-open" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+            <svg aria-hidden="true"><use href="#lens" /></svg>Buscar curso o tema <kbd>Ctrl+K</kbd>
+          </button>
+          <button id="show-list" aria-expanded="false" aria-controls="course-panel">Ver lista</button>
+        </div>
+        <div class="sculpture" id="course-solid" aria-hidden="true" hidden>
+          <canvas id="object"></canvas>
+          <div id="pins"></div>
+          <span id="gesture">Arrastra para girar</span>
+        </div>
+        <div class="index" id="course-panel">
+          <div id="course-context" hidden>
+            <span id="course-progress"></span>
+            <span id="milestone" hidden></span>
+            <a id="course-resume">Retomar en este curso</a>
+            <button id="current-week" hidden></button>
+          </div>
+          <nav id="course-views" aria-label="Vistas del curso" hidden>
+            <a data-view="unidad">Por unidad</a>
+            <a data-view="matriz" aria-label="Matriz semanal">Matriz<span> semanal</span></a>
+            <a data-view="recursos" aria-label="Índice de recursos"><span>Índice de </span>recursos</a>
+          </nav>
+          <div id="course-links" hidden>
+            <button id="study-paths" aria-label="Rutas de estudio" aria-expanded="false" aria-controls="course-guide" hidden><span>Rutas<span> de estudio</span></span></button>
+            <a id="overview">Mapa visual</a>
+            <button id="outline" aria-label="Índice de temas" aria-controls="outline-list" aria-expanded="false">Índice</button>
+            <button id="sheets" aria-controls="sheet-list" aria-expanded="false">Hojas de consulta</button>
+            <button id="labs" aria-controls="labs-list" aria-expanded="false" hidden>Laboratorios</button>
+            <button id="toggle-all-course" type="button" aria-pressed="false" hidden>Desplegar todo</button>
+            <a id="tools">Herramientas <svg aria-hidden="true"><use href="#abrir" /></svg></a>
+          </div>
+          <section id="course-guide" aria-labelledby="study-paths" hidden></section>
+          <div id="quick-filter" role="group" aria-label="Filtrar temas del curso" hidden>
+            <button aria-pressed="true" data-state="">Todos</button>
+            <button aria-pressed="false" data-state="Por reforzar">Por reforzar</button>
+            <button aria-pressed="false" data-state="Pendiente">Pendientes</button>
+          </div>
+          <div id="outline-list" hidden></div>
+          <div id="sheet-list" hidden></div>
+          <div id="labs-list" hidden></div>
+          <div class="catalog-filters" id="catalog-filters" hidden>
+            <label for="course-filter">Curso<select id="course-filter"><option value="">Todos</option></select></label>
+            <label class="search" id="search-box">
+              <svg aria-hidden="true"><use href="#lens" /></svg>
+              <input
+                type="search"
+                id="search"
+                aria-label="Buscar tema, concepto, fuente o error"
+                placeholder="Tema, concepto, fuente o error"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </label>
+            <label class="state-filter" for="state-filter">
+              <span>Estado</span>
+              <select id="state-filter">
+                <option value="">Todos</option>
+                <option value="Por reforzar">Por reforzar</option>
+                <option value="En curso">En curso</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="Resuelto">Resuelto</option>
+              </select>
+            </label>
+          </div>
+          <div id="course-content" hidden></div>
+          <div id="rows"></div>
+          <p id="empty" hidden role="status">No hay coincidencias. Prueba otro nombre o código.</p>
+          <a href="/?vista=indice" id="all"
+            >Ver todos los temas <svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <button id="show-solid" aria-controls="course-solid" aria-expanded="false" hidden>Explorar en 3D</button>
+      </section>
+    </main>
+    <dialog id="quick-search" aria-labelledby="quick-title">
+      <div class="toolbar">
+        <h2 id="quick-title">Buscar curso o tema</h2>
+        <button id="quick-close" aria-label="Cerrar búsqueda"><svg aria-hidden="true"><use href="#close" /></svg></button>
+      </div>
+      <input id="quick-query" type="search" aria-labelledby="quick-title" autocomplete="off" autofocus />
+      <p id="quick-status" role="status"></p>
+      <div id="quick-results"></div>
+    </dialog>
+    <dialog id="preview" aria-labelledby="name" aria-describedby="goal">
+      <div class="spread">
+        <div class="toolbar">
+          <button type="button" class="back" id="return">
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+            <kbd aria-hidden="true">[Esc]</kbd><span id="origin"></span>
+          </button>
+          <span class="folio">[ <span id="code"></span> · <span id="number"></span> ]</span>
+        </div>
+        <div id="resources"></div>
+        <div class="info">
+          <h2 id="name" tabindex="-1" autofocus></h2>
+          <div class="facts"><span id="state"></span><span id="points"></span></div>
+          <h3 class="label">[ Objetivo ]</h3>
+          <p id="goal"></p>
+          <div id="requirements" hidden>
+            <h3 class="label">[ Prerrequisitos ]</h3>
+            <p></p>
+          </div>
+          <div class="actions">
+            <a id="study">Estudiar tema <svg aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a id="open-practice">Abrir práctica <svg aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a id="sheet" hidden>Ver lámina <svg aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a id="attempt" hidden></a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="viewer" aria-labelledby="caption">
+      <div class="toolbar">
+        <h2 id="caption"></h2>
+        <button type="button" id="dismiss" aria-label="Cerrar imagen" autofocus>
+          <svg aria-hidden="true"><use href="#close" /></svg>
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>

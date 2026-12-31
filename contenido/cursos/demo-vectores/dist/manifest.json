@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "collectionId": "demo-vectores",
+  "course": "VEC",
+  "title": "Vectores en ℝ² (Demo)",
+  "currentUnit": 1,
+  "currentWeek": 1,
+  "units": [
+    {
+      "number": 1,
+      "title": "Unidad 1 · Geometría vectorial en el plano"
+    }
+  ],
+  "topics": [
+    {
+      "id": "demo-vec-componentes",
+      "unit": 1,
+      "week": 1,
+      "title": "Componentes, desplazamiento y norma",
+      "shortTitle": "Componentes",
+      "points": 5,
+      "prerequisites": [],
+      "sourceRef": []
+    },
+    {
+      "id": "demo-vec-escalar",
+      "unit": 1,
+      "week": 1,
+      "title": "Producto escalar y mapa conceptual",
+      "shortTitle": "Producto escalar",
+      "points": 5,
+      "prerequisites": [
+        "demo-vec-componentes"
+      ],
+      "sourceRef": []
+    }
+  ]
+}

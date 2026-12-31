@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es" class="editorial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secciones cónicas · Biblioteca de repasos</title>
+  <link rel="icon" href="/web/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../papel.css?v=20261228">
+  <link rel="stylesheet" href="/web/compartido/cabecera.css?v=20261228">
+  <link rel="stylesheet" href="./base.css?v=20261228">
+  <link rel="stylesheet" href="./02-secciones-conicas.css?v=20261228">
+  <script defer src="/web/compartido/cabecera.js?v=20261228"></script>
+  <script type="module" src="./02-secciones-conicas.js?v=20261228"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header"></header>
+  <main id="contenido" tabindex="-1">
+    <div class="ruta"><a href="/?curso=alga-ef-202620&amp;tema=alga-elipse&amp;estudio=1&amp;seccion=guia">Elipse centrada en el origen</a></div>
+    <header class="intro">
+      <h1>Secciones cónicas</h1>
+      <p>Modifica los coeficientes de la ecuación general. Observa cuándo cambia el tipo de curva y qué giro elimina el término mixto.</p>
+    </header>
+
+  <div class="presets" role="group" aria-label="Casos preconfigurados">
+    <button type="button" class="btn" id="p-rotada" aria-pressed="true">Elipse rotada (3x²+2xy+3y²=16)</button>
+    <button type="button" class="btn" id="p-elipse" aria-pressed="false">Elipse trasladada</button>
+    <button type="button" class="btn" id="p-circ" aria-pressed="false">Circunferencia</button>
+    <button type="button" class="btn" id="p-parabola" aria-pressed="false">Parábola</button>
+    <button type="button" class="btn" id="p-hiperbola" aria-pressed="false">Hipérbola</button>
+    <button type="button" class="btn" id="p-reset">Reiniciar</button>
+  </div>
+
+  <div class="grid">
+    <section class="panel" aria-label="Coeficientes de la ecuación general">
+      <h2>Coeficientes</h2>
+      <div class="eq-banner" id="eq-display">3x² + 2xy + 3y² − 16 = 0</div>
+      <div class="coeff-grid">
+        <label class="field">A (x²) <input type="number" step="0.5" id="cA" value="3"></label>
+        <label class="field">B (xy) <input type="number" step="0.5" id="cB" value="2"></label>
+        <label class="field">C (y²) <input type="number" step="0.5" id="cC" value="3"></label>
+        <label class="field">D (x) <input type="number" step="0.5" id="cD" value="0"></label>
+        <label class="field">E (y) <input type="number" step="0.5" id="cE" value="0"></label>
+        <label class="field">F (const) <input type="number" step="1" id="cF" value="-16"></label>
+      </div>
+      <div class="status-box" aria-live="polite">
+        <p class="rel" id="conic-type">Elipse (con rotación de 45°)</p>
+        <p class="meta" id="conic-delta">Δ = B² − 4AC = −32 &lt; 0</p>
+      </div>
+    </section>
+
+    <section class="canvas-card" aria-label="Gráfica SVG y invariantes">
+      <div class="svg-wrap">
+        <svg id="plot" viewBox="0 0 600 400" role="img" aria-labelledby="pt pt-d">
+          <title id="pt">Gráfica de la sección cónica</title>
+          <desc id="pt-d">Curva implícita evaluada localmente y ejes rotados x' e y' cuando B ≠ 0.</desc>
+        </svg>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de invariantes y parámetros de la cónica">
+        <table>
+          <thead><tr><th>Invariante / Parámetro</th><th>Valor</th><th>Criterio</th></tr></thead>
+          <tbody id="metrics-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  
+  </main>
+</body>
+</html>

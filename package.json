@@ -1,0 +1,24 @@
+{
+  "name": "biblioteca-repasos",
+  "version": "0.1.0",
+  "description": "Local-first, offline editorial study and spaced-repetition workbench with declarative math graphics, a Markdown course compiler, and Excalidraw maps.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cMauricioAngel-UC/biblioteca-repasos.git"
+  },
+  "scripts": {
+    "start": "python3 servidor.py",
+    "demo": "python3 pruebas/servidor_temporal.py",
+    "compile:demo": "python3 herramientas/compilar-curso.py contenido/cursos/demo-calculo --emit-manifest && python3 herramientas/compilar-curso.py contenido/cursos/demo-vectores --emit-manifest && node herramientas/excalidraw/compilar-mapa.mjs --all",
+    "check:demo": "python3 herramientas/compilar-curso.py contenido/cursos/demo-calculo --check --emit-manifest && python3 herramientas/compilar-curso.py contenido/cursos/demo-vectores --check --emit-manifest && node herramientas/excalidraw/compilar-mapa.mjs --all",
+    "test:unit": "python3 -m unittest discover -s pruebas -p \"test_*.py\" -v",
+    "test:e2e": "playwright test --project=desktop --project=mobile",
+    "test": "npm run check:demo && npm run test:unit && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.50.0",
+    "playwright": "^1.50.0"
+  }
+}

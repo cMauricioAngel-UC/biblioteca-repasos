@@ -1,0 +1,25 @@
+.presets { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+.grid { display: grid; grid-template-columns: minmax(280px, 370px) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.panel { background: var(--papel-secundario); border: 1px solid var(--filete); padding: 1rem; }
+.panel h2 { font-family: var(--serif); font-size: 1.15rem; margin: 0 0 0.5rem; }
+.eq-banner { font-family: var(--mono); font-size: 0.92rem; padding: 0.5rem 0.65rem; background: var(--papel); border: 1px solid var(--filete); margin-bottom: 0.8rem; word-break: break-word; }
+.coeff-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+label.field { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.8rem; font-family: var(--mono); color: var(--nota); }
+label.field input {
+  width: 100%; min-height: 44px; padding: 0.3rem 0.45rem;
+  border: 1px solid var(--eje); background: var(--papel); color: var(--tinta);
+  font-family: var(--mono); font-size: 16px; font-variant-numeric: tabular-nums;
+}
+.status-box { margin-top: 1rem; padding: 0.85rem 1rem; border-left: 4px solid var(--dato); background: var(--papel); }
+.status-box .rel { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; margin: 0 0 0.2rem; }
+.status-box .meta { font-family: var(--mono); font-size: 0.88rem; color: var(--dato-texto); margin: 0; font-variant-numeric: tabular-nums; }
+.canvas-card { background: var(--papel); border: 1px solid var(--filete); padding: 0.75rem; }
+.svg-wrap { padding: 8px; width: 100%; border: 1px solid var(--filete); overflow: hidden; }
+main svg { display: block; width: 100%; height: auto; }
+.table-scroll { padding: 8px; overflow-x: auto; margin-top: 1rem; border: 1px solid var(--filete); }
+.table-scroll table { min-width: 460px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { padding: 0.55rem 0.65rem; border-bottom: 1px solid var(--filete); text-align: left; }
+th { background: var(--papel-secundario); font-weight: 600; }
+td.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } main { padding: 1rem 0.85rem 2rem; } }

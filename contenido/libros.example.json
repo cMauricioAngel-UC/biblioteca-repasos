@@ -1,0 +1,22 @@
+{
+  "books": [
+    {
+      "id": "sample-book",
+      "titulo": "Sample Open Textbook",
+      "autor": "Author Name",
+      "paginas": 120,
+      "idioma": "en",
+      "categoria": "Reference",
+      "archivo": "/libros/sample-book.pdf",
+      "mapas": [
+        {
+          "id": "sample-map",
+          "titulo": "Concept Map · Chapters 1–3",
+          "rango": "Ch. 1–3",
+          "src": "/pizarras/demo/mapa-vectores.excalidraw",
+          "modo": "explore"
+        }
+      ]
+    }
+  ]
+}

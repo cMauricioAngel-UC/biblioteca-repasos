@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es" class="editorial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparador de borradores · Biblioteca de repasos</title>
+  <link rel="icon" href="/web/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../papel.css?v=20261228">
+  <link rel="stylesheet" href="/web/compartido/cabecera.css?v=20261228">
+  <link rel="stylesheet" href="./base.css?v=20261228">
+  <link rel="stylesheet" href="./03-comparador-borradores.css?v=20261228">
+  <script defer src="/web/compartido/cabecera.js?v=20261228"></script>
+  <script type="module" src="./03-comparador-borradores.js?v=20261228"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header"></header>
+  <main id="contenido" tabindex="-1">
+    <div class="ruta"><a href="/?curso=cpt2&amp;tema=cpt2-u1-introduccion-expositivo&amp;estudio=1&amp;seccion=guia">Introducción del texto expositivo</a></div>
+    <header class="intro">
+      <h1>Comparador de borradores</h1>
+      <p>Reescribe el pasaje antes de consultar la revisión. Guarda hasta tres versiones por caso y descarga una copia al terminar.</p>
+    </header>
+
+  <div class="toolbar" role="group" aria-label="Selección de caso y vista">
+    <button type="button" class="btn" id="case-0" aria-pressed="true">1. Introducción</button>
+    <button type="button" class="btn" id="case-1" aria-pressed="false">2. Comparación-contraste</button>
+    <button type="button" class="btn" id="case-2" aria-pressed="false">3. Conclusión de síntesis</button>
+    <button type="button" class="btn" id="view-split" aria-pressed="true">Lado a lado</button>
+    <button type="button" class="btn" id="view-uni" aria-pressed="false">Unificada</button>
+  </div>
+
+  <div class="tags" role="group" aria-label="Filtrar y resaltar etiquetas de fallo" id="tag-bar"></div>
+
+  <section class="compare-grid" id="compare-grid" aria-label="Comparación de versiones">
+    <article class="doc-card weak">
+      <h2>Borrador inicial <span style="font-family:var(--mono);font-size:0.78rem;color:var(--dato-texto);">ANTES</span></h2>
+      <p class="prose" id="weak-text"></p>
+    </article>
+    <article id="model" class="doc-card" hidden>
+      <h2>Versión revisada <span style="font-family:var(--mono);font-size:0.78rem;color:var(--enlace);">DESPUÉS</span></h2>
+      <p class="prose" id="revised-text"></p>
+    </article>
+  </section>
+
+  <div class="diag-box" aria-live="polite" id="diag-box"></div>
+
+  <section class="editor-section">
+    <h2>Tu versión propia (borrador local)</h2>
+    <label for="own-draft" style="display:block;font-size:0.88rem;color:var(--nota);margin-bottom:0.35rem;">Reescribe el borrador inicial en esta pestaña. Para la segunda y tercera versión, distingue cambios de significado de correcciones de forma.</label>
+    <textarea id="own-draft" placeholder="Escribe aquí tu versión revisada..."></textarea>
+    <p id="word-count" style="font-family:var(--mono);font-size:0.82rem;color:var(--nota);margin:0.35rem 0 0;">0 palabras</p>
+  </section>
+
+  <div class="rubric-row" id="revision" hidden>
+    <label>Tipo de cambio
+      <select id="tipo"><option>Significado</option><option>Superficie</option></select>
+    </label>
+    <label>Qué cambió <input id="que" type="text"></label>
+    <label>Por qué <input id="por" type="text"></label>
+  </div>
+  <button id="save-version" class="btn primary" type="button">Guardar V1</button>
+  <p role="status" id="aviso"></p>
+  <section id="versiones" aria-label="Mis versiones"></section>
+  <section class="rubric-section">
+    <div id="calibrar" hidden>
+      <h2>Ensayo de evaluación</h2>
+      <p>Evalúa el borrador inicial en dos minutos. Después contrasta cada criterio con una referencia editorial y revisa tu texto.</p>
+      <div id="ensayo"></div>
+      <button id="contrastar" class="btn" type="button">Contrastar con la referencia</button>
+      <p id="resultado" role="status"></p>
+    </div>
+    <div id="propia" hidden>
+      <h2>Autoevaluación de tu versión</h2>
+      <div id="rubric-rows"></div>
+    </div>
+    <div class="toolbar" style="margin-top:0.9rem;">
+      <button type="button" class="btn primary" id="btn-export">Descargar borrador y rúbrica</button>
+      <span id="score-live" aria-live="polite" style="font-family:var(--mono);font-size:0.9rem;color:var(--enlace);"></span>
+    </div>
+    <pre class="export-out" tabindex="0" role="region" aria-label="Texto de la descarga" id="export-out" hidden></pre>
+  </section>
+  <footer class="note">Las respuestas quedan en esta pestaña hasta que la cierres o recargues. Descarga una copia antes de salir.</footer>
+  </main>
+</body>
+</html>

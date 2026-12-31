@@ -1,0 +1,15 @@
+/* Ajustes complementarios de diseño editorial (Fase 2B). */
+#saved-work .work-frame {
+  height: 540px;
+  min-height: 400px;
+}
+#saved-work > div:first-child {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#saved-work button[aria-pressed="true"] {
+  background: var(--enlace);
+  border-color: var(--enlace);
+  color: var(--papel);
+}

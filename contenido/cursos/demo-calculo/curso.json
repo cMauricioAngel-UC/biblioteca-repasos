@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 2,
+  "collectionId": "demo-calculo",
+  "course": "CALC",
+  "archetype": "cuantitativo",
+  "title": "Cálculo y Funciones (Demo)",
+  "description": "Curso de demostración abierto y original sobre unicidad de correspondencia, transformaciones del plano y asíntotas de funciones racionales.",
+  "date": "2026-12-31",
+  "duration": 45,
+  "points": 15,
+  "currentUnit": 1,
+  "currentWeek": 1,
+  "courseGuide": {
+    "focus": "Comprueba primero el dominio y las restricciones de cada expresión antes de graficar o resolver ecuaciones.",
+    "studyPaths": [
+      {
+        "id": "rapida",
+        "title": "Ruta rápida",
+        "minutes": 20,
+        "steps": [
+          {
+            "topicId": "demo-calc-unicidad",
+            "action": "teoria",
+            "instruction": "Revisa el criterio de la recta vertical y mueve la sonda sobre la circunferencia."
+          },
+          {
+            "topicId": "demo-calc-asintotas",
+            "action": "practica",
+            "instruction": "Factoriza numerador y denominador antes de clasificar el agujero y la asíntota."
+          }
+        ]
+      },
+      {
+        "id": "completa",
+        "title": "Ruta completa",
+        "steps": [
+          {
+            "topicId": "demo-calc-unicidad",
+            "action": "teoria",
+            "instruction": "Fija la regla de unicidad con el gráfico interactivo y la tabla de diagnóstico."
+          },
+          {
+            "topicId": "demo-calc-transformaciones",
+            "action": "practica",
+            "instruction": "Completa el orden de pasos de transformación (Parsons) sin abrir la pista."
+          },
+          {
+            "topicId": "demo-calc-asintotas",
+            "action": "practica",
+            "instruction": "Contrasta el comportamiento lateral en la asíntota vertical con la tabla de signos."
+          }
+        ]
+      }
+    ],
+    "examCriterion": "Puedo justificar cada exclusión de dominio, predecir el efecto de (a, b, h, k) sobre un punto base y diferenciar un agujero de una asíntota vertical."
+  },
+  "ticker": [
+    "Demo abierta: todos los enunciados, gráficos y ejemplos son originales bajo licencia MIT.",
+    "Criterio de la recta vertical: una sola vertical con dos cortes basta para descartar una función.",
+    "En funciones racionales, cancela factores comunes solo conservando la restricción original del dominio."
+  ],
+  "sources": {
+    "openstax-precalc-1-1": {
+      "tipo": "web",
+      "etiqueta": "OpenStax · Precalculus 2e (CC BY 4.0)",
+      "url": "https://openstax.org/books/precalculus-2e/pages/1-1-functions-and-function-notation",
+      "referencia": "Abramson, J. (2021). Precalculus 2e, §1.1. OpenStax. CC BY 4.0."
+    },
+    "openstax-precalc-1-5": {
+      "tipo": "web",
+      "etiqueta": "OpenStax · Precalculus 2e §1.5 (CC BY 4.0)",
+      "url": "https://openstax.org/books/precalculus-2e/pages/1-5-transformation-of-functions",
+      "referencia": "Abramson, J. (2021). Precalculus 2e, §1.5. OpenStax. CC BY 4.0."
+    },
+    "openstax-precalc-3-7": {
+      "tipo": "web",
+      "etiqueta": "OpenStax · Precalculus 2e §3.7 (CC BY 4.0)",
+      "url": "https://openstax.org/books/precalculus-2e/pages/3-7-rational-functions",
+      "referencia": "Abramson, J. (2021). Precalculus 2e, §3.7. OpenStax. CC BY 4.0."
+    }
+  },
+  "units": [
+    {
+      "number": 1,
+      "title": "Unidad 1 · Funciones y comportamiento gráfico"
+    }
+  ],
+  "weekMeta": [
+    {
+      "unit": 1,
+      "number": 1,
+      "title": "Unicidad y transformaciones",
+      "resourceIds": ["demo-hoja-funciones"]
+    },
+    {
+      "unit": 1,
+      "number": 2,
+      "title": "Funciones racionales",
+      "resourceIds": ["demo-hoja-funciones"]
+    }
+  ],
+  "weeks": [
+    "semana-01/01-unicidad-recta-vertical.md",
+    "semana-01/02-transformaciones-plano.md",
+    "semana-02/03-asintotas-racionales.md"
+  ],
+  "labs": [
+    {
+      "id": "05-simulacro-cronometrado",
+      "title": "Simulacro cronometrado",
+      "src": "/web/editorial/laboratorios/05-simulacro-cronometrado.html?curso=CALC"
+    }
+  ],
+  "resources": [
+    {
+      "id": "demo-hoja-funciones",
+      "thumbnail": "/recursos/demo/recta-vertical.svg",
+      "previewTitle": "Hoja A4: Funciones y asíntotas",
+      "previewScope": "Unidad 1 · Semanas 1 y 2",
+      "previewKind": "Hoja de consulta",
+      "title": "Hoja de consulta · Funciones, transformaciones y racionales",
+      "kind": "cheatsheet",
+      "kindLabel": "Hoja de consulta",
+      "topicIds": [
+        "demo-calc-unicidad",
+        "demo-calc-transformaciones",
+        "demo-calc-asintotas"
+      ],
+      "scopeLabel": "Unidad 1 · Demo MIT",
+      "src": "/web/editorial/lamina.html?id=demo-hoja-funciones",
+      "alt": "Resumen imprimible en A4 sobre criterio de la recta vertical, transformaciones afines y asíntotas de funciones racionales.",
+      "format": "HTML · A4",
+      "summary": "Tres reglas de decisión listas para imprimir en una hoja A4 sin conexión.",
+      "highlights": [
+        "Unicidad: una salida por entrada; la recta vertical resume la prueba geométrica.",
+        "Transformaciones: factoriza b(x − h) antes de leer el desplazamiento horizontal.",
+        "Racionales: diferencia agujeros removibles de polos verticales y revisa el cociente lejano."
+      ],
+      "sheet": {
+        "title": "Funciones, transformaciones y racionales",
+        "sections": [
+          {
+            "topicId": "demo-calc-unicidad",
+            "title": "Criterio de la recta vertical",
+            "lead": "Una relación en el plano define una función $y=f(x)$ cuando ninguna vertical la corta más de una vez.",
+            "blocks": [
+              "Si $(x;y_1)\\in f$ y $(x;y_2)\\in f$, entonces necesariamente $y_1=y_2$.",
+              {
+                "type": "table",
+                "columns": ["Objeto", "¿Función de x?", "Motivo"],
+                "rows": [
+                  ["$y = x^2$", "Sí", "Cada vertical $x=c$ produce un solo punto $(c;c^2)$."],
+                  ["$x^2 + y^2 = 9$", "No", "En $x=0$ aparecen dos salidas: $y=3$ y $y=-3$."]
+                ]
+              }
+            ],
+            "caption": "Una vertical sin cortes solo indica que esa entrada no pertenece al dominio."
+          },
+          {
+            "topicId": "demo-calc-transformaciones",
+            "title": "Orden de las transformaciones",
+            "lead": "Para graficar $g(x)=a\\cdot f(b(x-h))+k$, transforma cada punto base $(u;v)$.",
+            "blocks": [
+              "Abscisa nueva: resuelve $b(x-h)=u$, de modo que $x = h + u/b$.",
+              "Ordenada nueva: conserva esa abscisa y calcula $y = a\\cdot v + k$."
+            ]
+          },
+          {
+            "topicId": "demo-calc-asintotas",
+            "title": "Agujeros y asíntotas",
+            "lead": "Factoriza completamente numerador y denominador antes de simplificar.",
+            "blocks": [
+              "Si un factor $(x-c)$ se cancela y no queda en el denominador, hay un agujero en $x=c$; su altura se obtiene evaluando la forma simplificada.",
+              "Si el factor $(x-p)$ permanece en el denominador, $x=p$ es asíntota vertical. Si $\\deg(P)=\\deg(Q)+1$, la división euclidiana entrega la asíntota oblicua."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

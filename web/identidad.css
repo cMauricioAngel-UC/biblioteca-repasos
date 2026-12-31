@@ -1,0 +1,40 @@
+/* Tokens editoriales unificados (Fase 2B). Hereda papel.css. */
+@import url("/web/editorial/papel.css");
+
+:root {
+  color-scheme: light;
+  --plano-superior: #F2F0E8;
+  --plano-medio: #FAF9F6;
+  --plano-profundo: #FAF9F6;
+  --pizarra: #F2F0E8;
+  --pizarra-clara: #FAF9F6;
+  --pizarra-activa: #E8EEF4;
+  --marfil: #161614;
+  --marfil-reposo: #57534E;
+  --marfil-elevado: #FAF9F6;
+  --tinta: #161614;
+  --tinta-suave: #57534E;
+  --azul-plano: #1E3A5F;
+  --salvia: #1E3A5F;
+  --salvia-activa: #142C3C;
+  --tapiz-lamina: #F2F0E8;
+
+  --display: "Source Serif 4", serif;
+  --serif: "Source Serif 4", serif;
+  --sans: "IBM Plex Sans", sans-serif;
+  --mono: "IBM Plex Mono", monospace;
+
+  --fondo-biblioteca: #FAF9F6;
+  --ancho-seccion: min(1080px, 100% - clamp(24px, 6vw, 80px));
+  --surface: #FAF9F6;
+  --ink: #161614;
+  --muted: #57534E;
+  --rule: #DDD8CE;
+  --control: #626E79;
+  --green: #1E3A5F;
+  --line: #DDD8CE;
+  --bg: #FAF9F6;
+  --accent: #1E3A5F;
+  --dato: #C84B11;
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,67 @@
+# Architecture
+
+**Biblioteca de repasos** is intentionally simple to run, audit, and back up: one local Python server, one SQLite database in WAL mode, static offline frontend modules, and two deterministic build-time compilers.
+
+```text
+contenido/
+  cursos/<course>/*.md | *.json  ──▶  herramientas/compilar-curso.py
+                                        ├── contenido/repasos.json
+                                        ├── contenido/indice-agente.json
+                                        └── contenido/cursos/<course>/dist/manifest.json
+
+  pizarras/<dir>/*.mapa.json     ──▶  herramientas/excalidraw/compilar-mapa.mjs
+                                        └── contenido/pizarras/<dir>/*.excalidraw
+
+servidor.py (127.0.0.1, Python stdlib + SQLite WAL)
+  ├── Serves static offline UI (web/) + local assets (/recursos/, /pizarras/, /libros/)
+  ├── Persists drafts, attempts, spaced-repetition state, error journal,
+  │   custom exercises, study batches, annotations, and personal whiteboards
+  └── Exposes Markdown review export & SQLite online backup
+```
+
+## Backend (`servidor.py`)
+
+- **Runtime:** Python 3.11+ standard library only (`http.server`, `sqlite3`, `zoneinfo`, `hashlib`, `json`, `urllib`).
+- **Binding:** Strictly loopback (`127.0.0.1`). Mutating `POST` routes verify local origin/request rules.
+- **Timezone:** Configured via `BIBLIOTECA_TZ` environment variable (default `UTC`, safe fallback if system `tzdata` is unavailable).
+- **Optional PDF Library:** Loaded dynamically from `contenido/libros.json` (see `contenido/libros.example.json`). When absent, `/api/libros` cleanly returns an empty catalog.
+- **Database:** `data/progreso.sqlite3` (created automatically on first run; gitignored) with WAL journaling and online backup support via `GET /api/respaldo`.
+
+### HTTP Endpoints
+
+| Method & Path | Purpose |
+| --- | --- |
+| `GET /api/estado` | Server identity, project root, and active database path |
+| `GET /api/contenido` | Compiled catalog merged with user-created exercises |
+| `GET /api/progreso` | Resume pointers, drafts, attempt history, help events, error journal, and active batch |
+| `POST /api/progreso` | Record `open`, `draft`, `solution`, `help`, `attempt` (UUID idempotency), `review`, `checkpoint`, `error_status`, `fresh` |
+| `POST /api/ejercicios` | Create a persistent custom exercise in SQLite |
+| `GET / POST /api/pizarra` | Fetch, duplicate, or save personal Excalidraw copies with optimistic revision locking (`409 Conflict` on stale write) |
+| `GET / POST /api/taller` | Save per-topic workspace state with optimistic revisioning |
+| `GET / POST /api/tanda` | Create and advance interleaved practice batches |
+| `GET /api/libros` | Optional local PDF catalog |
+| `GET / POST /api/lectura` | Reading position and color-coded annotations for local PDFs |
+| `GET / POST /api/lectura/adjuntos` | Upload/fetch reader attachments (validated by magic bytes: PNG, JPEG, GIF, WebP, PDF) |
+| `GET /api/archivo` | Exportable archive of solved items, drafts, and boards |
+| `GET /api/revision` | Markdown study-review export (also available offline via `python3 servidor.py --review`) |
+| `GET /api/respaldo` | Download consistent SQLite snapshot (via SQLite Backup API) |
+
+## Frontend (`web/`)
+
+- **Zero CDN requests:** fonts, icons, KaTeX, Excalidraw, and PDF.js are vendored directly under `web/` with original license files intact (see `THIRD_PARTY_NOTICES.md`).
+- **Two UI zones:**
+  - *Index Zone*: `web/opcion-c/` (Courses hub with optional WebGL2 polyhedron + list parity, course page, global search).
+  - *Sheet / Workbench Zone*: `web/editorial/` (continuous reading, declarative math graphs, A4 printable cheatsheets) and `web/index.html` + `web/taller/` (split-pane Practice, Parsons step ordering, progressive aids, Excalidraw whiteboard, Progress, Batches).
+- **Routing:**
+  - `/` — Courses hub
+  - `/?curso=<id>&tema=<topicId>&estudio=1` — Course / Theory view
+  - `/web/index.html?curso=<id>#bloque/<courseId>/<topicId>` — Practice split-pane
+  - `/web/editorial/lamina.html?id=<sheetId>` — Printable A4 cheatsheet
+  - `/web/libros/` — Optional local PDF reader
+
+## Testing & CI
+
+- `pruebas/servidor_temporal.py` starts the real server with an in-memory SQLite database (`:memory:`), leaving zero files on disk.
+- `pruebas/test_servidor.py` & `pruebas/test_compilador.py` use stdlib `unittest`.
+- `pruebas/demo-e2e.spec.mjs` runs Playwright + `@axe-core/playwright` on desktop (`1440×900`) and mobile (`375×812`).
+- `.github/workflows/ci.yml` executes compiler drift checks, map compilation, unit tests, and E2E/accessibility checks on every push and pull request.

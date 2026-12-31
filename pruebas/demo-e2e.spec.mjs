@@ -1,0 +1,91 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test.describe("Biblioteca de repasos OSS demo", () => {
+  test("home hub renders demo courses without errors or mobile overflow", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+
+    await expect(page.locator("body")).toContainText("Cálculo y Funciones");
+    await expect(page.locator("body")).toContainText("Vectores en ℝ²");
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth
+    );
+    expect(overflow, "horizontal overflow detected").toBeLessThanOrEqual(2);
+    expect(errors).toEqual([]);
+  });
+
+  test("course hub, continuous theory, KaTeX, and interactive graph", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+
+    await page.goto("/?curso=demo-calculo&tema=demo-calc-unicidad&estudio=1");
+    await page.waitForLoadState("networkidle");
+
+    await expect(page.locator("body")).toContainText("Unicidad y criterio de la recta vertical");
+    await expect(page.locator(".katex").first()).toBeVisible();
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth
+    );
+    expect(overflow, "horizontal overflow on theory view").toBeLessThanOrEqual(2);
+    expect(errors).toEqual([]);
+  });
+
+  test("practice split-pane supports variants, progressive aids, and Parsons", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+
+    await page.goto("/web/index.html?curso=demo-calculo#bloque/demo-calculo/demo-calc-transformaciones");
+    await page.waitForLoadState("networkidle");
+
+    await expect(page.locator("body")).toContainText("Transformaciones en el plano");
+    await expect(page.locator("body")).toContainText("Secuencia de transformación por puntos");
+    await expect(page.locator(".katex").first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("printable A4 cheatsheet renders cleanly with KaTeX", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+
+    await page.goto("/web/editorial/lamina.html?id=demo-hoja-funciones");
+    await page.waitForLoadState("networkidle");
+
+    await expect(page.locator("body")).toContainText("Funciones, transformaciones y racionales");
+    await expect(page.locator(".katex").first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("vectores demo course and Excalidraw map route load cleanly", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+
+    await page.goto("/?curso=demo-vectores&tema=demo-vec-escalar&estudio=1");
+    await page.waitForLoadState("networkidle");
+
+    await expect(page.locator("body")).toContainText("Producto escalar");
+    expect(errors).toEqual([]);
+  });
+
+  test("no critical or serious accessibility violations on main views", async ({ page }) => {
+    for (const url of ["/", "/web/editorial/lamina.html?id=demo-hoja-funciones"]) {
+      await page.goto(url);
+      await page.waitForLoadState("networkidle");
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa"])
+        .analyze();
+      const blocking = results.violations.filter((v) =>
+        v.impact === "critical" || v.impact === "serious"
+      );
+      expect(
+        blocking,
+        `a11y violations on ${url}: ${blocking.map((v) => `${v.id} (${v.impact})`).join(", ")}`
+      ).toEqual([]);
+    }
+  });
+});

@@ -1,0 +1,35 @@
+{
+  "layout": "flujo-visual",
+  "titulo": "De las componentes al producto escalar",
+  "curso": "demo-vectores",
+  "papel": "#faf7f2",
+  "estaciones": [
+    {
+      "titulo": "Lee el desplazamiento",
+      "figuras": ["/recursos/demo/componentes.svg"],
+      "formula": "v = B − A = (4, 3)\n‖v‖ = √(4² + 3²) = 5",
+      "nota": {
+        "rol": "intuicion_o_idea",
+        "texto": "Restar punto final menos inicial produce\nel vector libre equivalente desde el origen."
+      },
+      "enlaces": [
+        { "tema": "demo-vec-componentes", "titulo": "Componentes y norma" }
+      ],
+      "hacia": "Mide el ángulo"
+    },
+    {
+      "titulo": "Comprueba ortogonalidad",
+      "figuras": ["/recursos/demo/ortogonal.svg"],
+      "formula": "u = (2, 1), w = (−1, 2)\nu · w = (2)(−1) + (1)(2) = 0",
+      "nota": {
+        "rol": "verificacion_o_resuelto",
+        "texto": "Dos vectores no nulos son perpendiculares\nsi y solo si su producto escalar es cero."
+      },
+      "enlaces": [
+        { "tema": "demo-vec-escalar", "titulo": "Producto escalar" },
+        { "practica": "demo-vec-escalar", "titulo": "Practicar ejercicio" }
+      ]
+    }
+  ],
+  "regla": "Las componentes miden el salto.\nEl producto escalar mide la alineación."
+}

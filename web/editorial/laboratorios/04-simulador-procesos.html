@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es" class="editorial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de procesos · Biblioteca de repasos</title>
+  <link rel="icon" href="/web/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../papel.css?v=20261228">
+  <link rel="stylesheet" href="/web/compartido/cabecera.css?v=20261228">
+  <link rel="stylesheet" href="./base.css?v=20261228">
+  <link rel="stylesheet" href="./04-simulador-procesos.css?v=20261228">
+  <script defer src="/web/compartido/cabecera.js?v=20261228"></script>
+  <script type="module" src="./04-simulador-procesos.js?v=20261228"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header"></header>
+  <main id="contenido" tabindex="-1">
+    <div class="ruta"><a href="/?curso=modelado-negocios&amp;tema=mn-u1-funcional-vs-procesos&amp;estudio=1&amp;seccion=guia">Visión funcional y por procesos</a></div>
+    <header class="intro">
+      <h1>Simulador de procesos</h1>
+      <p>Sigue una solicitud de beca desde el ingreso hasta la resolución. Compara las esperas del proceso actual y del rediseño.</p>
+    </header>
+
+  <div class="toolbar" role="group" aria-label="Escenario y control del token">
+    <button type="button" class="btn" id="btn-asis" aria-pressed="true">As-Is (con silos)</button>
+    <button type="button" class="btn" id="btn-tobe" aria-pressed="false">To-Be (estado compartido)</button>
+    <button type="button" class="btn primary" id="btn-prev">Anterior</button>
+    <button type="button" class="btn primary" id="btn-next">Siguiente</button>
+    <button type="button" class="btn" id="btn-reset">Reiniciar</button>
+    <label class="cap-control">Capacidad: <input type="range" id="cap" min="50" max="100" step="10" value="100"> <span id="cap-val">100 %</span></label>
+  </div>
+
+  <section class="kpis" aria-label="Indicadores extremo a extremo">
+    <div class="kpi"><div class="lbl">Tiempo de proceso</div><div class="val" id="k-work">0 min</div></div>
+    <div class="kpi"><div class="lbl">Tiempo de espera</div><div class="val alert" id="k-wait">0 min</div></div>
+    <div class="kpi"><div class="lbl">Tiempo total</div><div class="val" id="k-total">0 min</div></div>
+    <div class="kpi"><div class="lbl">Eficiencia de flujo</div><div class="val" id="k-eff">0 %</div></div>
+  </section>
+
+  <div class="svg-scroll" tabindex="0" role="region" aria-label="Diagrama BPMN desplazable horizontalmente">
+    <svg id="bpmn" viewBox="0 0 820 260" role="img" aria-labelledby="bt bt-d">
+      <title id="bt">Diagrama BPMN 2.0 del trámite de beca</title>
+      <desc id="bt-d">Lanes para Bienestar Estudiantil y Tesorería con tareas verbo-objeto, compuerta XOR y token activo.</desc>
+    </svg>
+  </div>
+
+  <div class="step-banner" aria-live="polite" id="step-banner"></div>
+
+  <div class="two-col">
+    <section>
+      <h2 class="sub">Tabla de eventos y cuellos de botella</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de eventos y cuellos de botella">
+        <table>
+          <thead><tr><th>#</th><th>Lane / Actividad</th><th>Proceso</th><th>Espera</th><th>Estado</th></tr></thead>
+          <tbody id="events-body"></tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h2 class="sub">Regla desacoplada (Tabla DMN · Evaluación)</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de decisión DMN">
+        <table>
+          <thead><tr><th>Promedio</th><th>Docs. completos</th><th>Decisión</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">≥ 15,0</td><td>Sí</td><td>Aprobar directa</td></tr>
+            <tr><td class="mono">13,0 – 14,99</td><td>Sí</td><td>Revisar en comité</td></tr>
+            <tr><td class="mono">&lt; 13,0</td><td>Cualquiera</td><td>Denegar con motivo</td></tr>
+            <tr><td class="mono">Cualquiera</td><td>No</td><td>Devolver para subsanar</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.82rem;color:var(--nota);margin-top:0.45rem;">Separar esta lógica de la compuerta XOR evita cascadas ilegibles y permite verificar valores frontera (13,0 y 15,0).</p>
+    </section>
+  </div>
+  
+  </main>
+</body>
+</html>

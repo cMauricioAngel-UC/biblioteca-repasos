@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -eu
+project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if [[ $# -eq 0 && -f "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/biblioteca-repasos.service" ]]; then
+    exec python3 "$project_dir/escritorio.py" abrir
+fi
+exec python3 "$project_dir/servidor.py" --open "$@"

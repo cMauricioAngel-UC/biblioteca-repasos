@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es" class="editorial">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142C3C">
+    <meta name="description" content="Hoja de consulta con ejemplos y gráficos para repasar e imprimir en una cara A4.">
+    <title>Hoja de consulta · Biblioteca de repasos</title>
+    <link rel="icon" href="/web/marca.svg">
+    <link rel="modulepreload" href="/web/vendor/katex/katex.min.js">
+    <link rel="preload" as="font" href="/web/tipografias/source-serif-4-latin-wght-normal.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="/web/tipografias/ibm-plex-sans-latin-wght-normal.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/web/vendor/katex/katex.min.css">
+    <link rel="stylesheet" href="papel.css?v=20261228">
+    <link rel="stylesheet" href="lamina.css?v=20261228">
+    <link rel="stylesheet" href="/web/compartido/cabecera.css?v=20261228">
+    <script defer src="/web/compartido/cabecera.js?v=20261228"></script>
+    <script defer src="/web/compartido/nombres.js?v=20261228"></script>
+    <script defer src="/web/compartido/rutas.js?v=20261228"></script>
+    <script defer src="/web/compartido/datos.js?v=20261228"></script>
+    <script type="module" src="lamina.js?v=20261228"></script>
+  </head>
+  <body>
+    <a class="skip" href="#titulo">Ir al contenido</a>
+    <header class="site-header"></header>
+    <main>
+      <p id="loading" role="status">Cargando la hoja de consulta…</p>
+      <article id="contenido" hidden>
+        <div class="migas"><a id="curso"></a><span id="semana"></span></div>
+        <header class="portada">
+          <h1 id="titulo" tabindex="-1"></h1>
+          <button class="accion" id="imprimir" type="button">Imprimir / Guardar PDF A4</button>
+        </header>
+        <div id="secciones"></div>
+      </article>
+    </main>
+  </body>
+</html>

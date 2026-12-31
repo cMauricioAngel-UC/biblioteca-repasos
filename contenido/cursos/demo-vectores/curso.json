@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "collectionId": "demo-vectores",
+  "course": "VEC",
+  "archetype": "cuantitativo",
+  "overviewBoard": {
+    "id": "mapa-vectores-demo",
+    "title": "De las componentes al producto escalar",
+    "src": "/pizarras/demo/mapa-vectores.excalidraw",
+    "mode": "explore",
+    "description": "Mapa semántico compilado desde una receta sin coordenadas (JSON -> Excalidraw)."
+  },
+  "title": "Vectores en ℝ² (Demo)",
+  "description": "Curso de demostración con el motor interactivo de vectores 2D y un mapa conceptual compilado para Excalidraw.",
+  "date": "2026-12-31",
+  "duration": 30,
+  "points": 10,
+  "currentUnit": 1,
+  "currentWeek": 1,
+  "ticker": [
+    "Un vector libre describe desplazamiento: extremo final menos punto inicial (AB = B − A).",
+    "Dos vectores no nulos son ortogonales si y solo si su producto escalar es cero."
+  ],
+  "sources": {
+    "openstax-calc3-2-3": {
+      "tipo": "web",
+      "etiqueta": "OpenStax · Calculus Vol. 3 §2.3 (CC BY 4.0)",
+      "url": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product",
+      "referencia": "Herman, E. y Strang, G. (2016). Calculus Volume 3, §2.3. OpenStax. CC BY 4.0."
+    }
+  },
+  "units": [
+    {
+      "number": 1,
+      "title": "Unidad 1 · Geometría vectorial en el plano"
+    }
+  ],
+  "weekMeta": [
+    {
+      "unit": 1,
+      "number": 1,
+      "title": "Componentes, norma y ortogonalidad"
+    }
+  ],
+  "weeks": [
+    "unidad-01/01-componentes-norma.json",
+    "unidad-01/02-producto-escalar-mapa.json"
+  ],
+  "resources": []
+}

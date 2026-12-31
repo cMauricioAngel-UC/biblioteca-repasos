@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es" class="editorial">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#FAF9F6" />
+    <title>Mesa de trabajo · Biblioteca de repasos</title>
+    <link rel="icon" href="/web/marca.svg" />
+    <link rel="preload" href="vendor/excalidraw/fonts/Assistant/Assistant-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="vendor/excalidraw/fonts/Assistant/Assistant-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/web/vendor/katex/katex.min.css" />
+    <link rel="stylesheet" href="/web/editorial/papel.css?v=20261228" />
+    <link rel="stylesheet" href="./base.css?v=20261228" />
+    <link rel="stylesheet" href="./pantalla.css?v=20261228" />
+  </head>
+  <body>
+    <main aria-label="Taller del ejercicio" hidden>
+      <section id="practice">
+        <div class="progress-area">
+          <div class="progress-label">
+            <span id="count"></span>
+          </div>
+          <nav class="steps" id="steps" aria-label="Pasos del ejercicio"></nav>
+        </div>
+        <div class="bench">
+          <section class="stage" aria-labelledby="step-title">
+            <h2 id="step-title" tabindex="-1"></h2>
+            <p id="instruction"></p>
+            <div id="questions"></div>
+            <div class="stage-actions">
+              <button id="check" class="primary" type="button">Comprobar paso</button>
+              <button id="next" type="button" hidden>Siguiente paso</button>
+            </div>
+            <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+          </section>
+          <section class="graph-section" aria-label="Grafo y pizarra">
+            <div class="graph-head">
+              <h2>Grafo dirigido</h2>
+              <div class="segmented" role="group" aria-label="Modo del grafo">
+                <button id="explore" type="button" aria-pressed="true">Explorar</button>
+                <button id="draw" type="button" aria-pressed="false">Dibujar</button>
+              </div>
+            </div>
+            <div class="graph-paper" id="graph-paper">
+              <div id="diagram"></div>
+              <div id="board" hidden></div>
+            </div>
+            <div class="graph-foot">
+              <span id="graph-info"></span>
+              <button class="text-button" id="tutor-open" type="button" aria-expanded="false" aria-controls="tutor">
+                Consultar este paso
+              </button>
+            </div>
+          </section>
+        </div>
+        <aside id="tutor" hidden aria-labelledby="tutor-title">
+          <div class="aside-heading">
+            <h2 id="tutor-title">Consulta del paso</h2>
+            <button id="tutor-close" type="button" class="text-button">Cerrar</button>
+          </div>
+          <label for="question" id="question-label">Tu pregunta</label>
+          <textarea id="question" rows="2" placeholder="¿En qué parte de este paso te atascaste?"></textarea>
+          <div class="tutor-buttons">
+            <button id="copy" type="button" class="secondary copy-trigger"><span class="copy-idle">Copiar para mi tutor</span><span class="copy-done">Copiado</span></button>
+            <button id="hint" type="button" class="text-button">Ver pista</button>
+            <button id="more-help" class="text-button" type="button">Abrir guía y láminas</button>
+          </div>
+          <p id="hint-text" hidden></p>
+          <small id="copy-result" role="status"></small>
+        </aside>
+        <div class="practice-foot">
+          <span id="saved" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+
+    <script defer src="/web/vendor/katex/katex.min.js"></script>
+    <script defer src="/web/compartido/matematica.js?v=20261228"></script>
+    <script defer src="ejercicio.js?v=20261228"></script>
+    <script defer src="pizarra.js?v=20261228"></script>
+  </body>
+</html>
