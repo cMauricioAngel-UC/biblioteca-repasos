@@ -12,7 +12,9 @@ test("cola por día de estudio e intervalos", async ({page}) => {
     const bien = {status:"solved", helpTracked:true};
     const pista = {...bien, helpEvents:[{phase:"before",kind:"hint"}]};
     const series = [[{status:"reinforce"}],[pista],[bien],[bien,bien],[bien,bien,bien]];
-    return {dias, intervalos:series.map(reviewInterval)};
+    const historiales = [series[0],series[1],series[4]];
+    return {dias, intervalos:series.map(reviewInterval),
+      sinValoracion:historiales.map(h => h.every(a => !("rating" in a) && !("cardId" in a)))};
   });
-  expect(valores).toEqual({dias:[[1,2,2,2],[1,1,1,2],[1,2,2,2]],intervalos:[1,2,4,10,21]});
+  expect(valores).toEqual({dias:[[1,2,2,2],[1,1,1,2],[1,2,2,2]],intervalos:[1,2,4,10,21],sinValoracion:[true,true,true]});
 });

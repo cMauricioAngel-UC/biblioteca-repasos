@@ -74,3 +74,30 @@ Usa un nombre IANA disponible tanto en el sistema como en el navegador.
 El valor predeterminado, la demo estática y el respaldo ante una zona
 desconocida son UTC. Para usar el día peruano inicia el servidor con
 `BIBLIOTECA_TZ=America/Lima python3 servidor.py`.
+
+## Decisión de planificación de repasos
+
+Conservamos el planificador actual. El diario mide intentos por tema y
+registra cuándo se pidió ayuda. El modelo de [py-fsrs 6.3.5](https://pypi.org/project/fsrs/6.3.5/)
+(MIT, requiere `typing-extensions`) agenda por tarjeta. Una autoevaluación
+binaria y el uso de ayudas dejan indeterminada la elección entre Again,
+Hard, Good y Easy. La prueba `dias.spec.mjs` reproduce estas situaciones.
+
+| Historial sintético | Próximo repaso | Información ausente |
+| --- | --- | --- |
+| Por reforzar | 1 día | Valoración de la tarjeta e identidad del ítem |
+| Resuelto tras pista | 2 días | Valoración explícita y estado de memoria |
+| Tres aciertos autónomos | 21 días | Valoraciones de cada revisión y continuidad entre variantes |
+
+La exportación a Anki permite estudiar pares de texto en un planificador
+externo. El historial del tema permanece en Biblioteca. No convertimos una
+pista en una calificación ni copiamos vencimientos entre productos.
+
+Para reevaluar un adaptador opcional harían falta un ID estable por tarjeta,
+valoración explícita en cada revisión, fechas, versión de parámetros y
+estado persistido (fase, estabilidad, dificultad, vencimiento y última
+revisión). Empezar con tarjetas nuevas y un historial paralelo evitaría
+inventar revisiones anteriores. Medir carga de repaso y recuerdo diferido
+con participación voluntaria antes de adoptarlo. Desactivar el adaptador
+debería restituir la cola original directamente desde los intentos. No
+se añade ninguna dependencia al servidor.
