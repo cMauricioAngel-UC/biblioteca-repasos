@@ -16,7 +16,8 @@
     "test:e2e": "playwright test --project=desktop --project=mobile",
     "test": "npm run check:demo && npm run test:unit && npm run test:e2e",
     "check:privacy": "python3 herramientas/privacidad.py",
-    "test:print": "playwright test -c pruebas/print.config.mjs"
+    "test:print": "playwright test -c pruebas/print.config.mjs",
+    "build:pages": "python3 herramientas/pages.py && python3 herramientas/privacidad.py --dir _site"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",

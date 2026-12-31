@@ -41,6 +41,7 @@ jobs:
 
       - name: Verify compiled demo courses and Excalidraw map
         run: npm run check:demo
+      - run: npm run build:pages
 
       - name: Run Python unit & API tests
         run: npm run test:unit

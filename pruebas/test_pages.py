@@ -22,3 +22,39 @@ class Rutas(unittest.TestCase):
         for base in ["//otro/", "/../", "https://otro/", "/ruta"]:
             with self.assertRaises(ValueError):
                 prefijar("", base)
+
+
+class Sitio(unittest.TestCase):
+    def test_distribucion(self):
+        from herramientas.pages import construir, INVENTARIO, RAIZ
+        from tempfile import TemporaryDirectory
+        from hashlib import sha256
+        import shutil
+        import json
+        with TemporaryDirectory() as d:
+            copia = Path(d).resolve() / "origen"
+            for archivo in INVENTARIO.read_text().splitlines():
+                (copia / archivo).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(RAIZ / archivo, copia / archivo)
+            (copia / "web/privado.js").write_text("privado")
+            def inventario(nombre):
+                sitio = copia.parent / nombre
+                construir(sitio, raiz=copia)
+                return {p.relative_to(sitio).as_posix(): sha256(p.read_bytes()).digest()
+                        for p in sitio.rglob("*") if p.is_file()}
+            archivos = inventario("uno")
+            self.assertEqual(archivos, inventario("dos"))
+            self.assertIn("index.html", archivos)
+            self.assertNotIn("web/privado.js", archivos)
+            self.assertEqual([a for a in archivos if a.startswith("contenido/")], ["contenido/repasos.json"])
+            datos = json.loads((copia.parent / "uno/contenido/repasos.json").read_text())
+            def verificar(obj):
+                if isinstance(obj, dict):
+                    for k, v in obj.items():
+                        if k in {"src", "diagram"}:
+                            self.assertTrue(v.split("?")[0].removeprefix("/biblioteca-repasos/") in archivos, v)
+                        verificar(v)
+                elif isinstance(obj, list):
+                    for elemento in obj:
+                        verificar(elemento)
+            verificar(datos)
