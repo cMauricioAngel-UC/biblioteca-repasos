@@ -196,7 +196,7 @@ async function openStudy(course, topic, progress, catalog) {
     svg.append(use);
     return svg;
   }
-  const { resaltar } = await import("/web/editorial/comun.js");
+  const { resaltar, parrafos, texto } = await import("/web/editorial/comun.js");
   // La guía se lee sin crear intentos. La escritura y Excalidraw siguen en el taller.
   function workshop(activity, board = false) {
     const url = new URL(blockUrl(course, topic, activity), location.href);
@@ -451,12 +451,14 @@ async function openStudy(course, topic, progress, catalog) {
         if (theorySteps.length) {
           const s = theorySteps[i];
           el("concepto").innerHTML =
-            `<h2>${html(s.title)}</h2><p>${html(s.body)}</p>` +
+            `<h2></h2>` +
             (s.example ? `<p><strong>Ejemplo guiado:</strong> ${html(s.example)}</p>` : "") +
             (s.check ? `<details class="verificacion">
               <summary><strong>Control de examen</strong><span>Ver verificación</span></summary>
               <p>${html(s.check)}</p>
             </details>` : "");
+          const titulo = texto("h2", s.title);
+          el("concepto").firstChild.replaceWith(titulo, ...parrafos(s.body));
           if (s.check) {
             renderCheckpointActions(el("concepto").querySelector(".verificacion"), topic,
               "theory:" + i, checkpoints, practiceHref());

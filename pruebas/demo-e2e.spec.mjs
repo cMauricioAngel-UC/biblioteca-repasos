@@ -118,3 +118,19 @@ test("transformaciones comparte puntos entre gráfica y tabla", async ({page}) =
   await expect(page.getByText("Reintentar")).toHaveCount(0);
   expect(errores).toEqual([]);
 });
+
+test("componentes conserva notación, término y entrada a práctica", async ({page}) => {
+  await page.goto("/?curso=demo-vectores&tema=demo-vec-componentes&estudio=1");
+  const texto = page.locator("#concepto");
+  await expect(texto.locator("dfn")).toHaveText("norma");
+  await expect(texto.locator(".katex").first()).toBeVisible();
+  await expect(texto.locator("annotation").nth(2)).toContainText("(4,3)");
+  await expect(texto.locator("annotation").last()).toContainText("=5");
+  await expect(texto).not.toContainText(/\$|\[\[/);
+  await page.locator("#avanzar").click();
+  await expect(page.locator("#panel-practica")).toBeVisible({timeout: 3500});
+  await page.goto("/?curso=demo-vectores&tema=demo-vec-escalar&estudio=1");
+  await expect(page.locator("body")).toContainText("Signo del producto escalar");
+  await expect(page.locator("body")).toContainText("qué ángulo forman");
+  await expect(page.locator("body")).toContainText("Mapa");
+});
