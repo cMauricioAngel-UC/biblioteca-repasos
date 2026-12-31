@@ -20,7 +20,8 @@ function sessionResource(src, kind) {
     return null;
   }
   if (url.origin !== location.origin || url.username || url.password) return null;
-  const path = url.pathname;
+  if (baseDemo && !url.pathname.startsWith(baseDemo)) return null;
+  const path = baseDemo ? url.pathname.slice(baseDemo.length - 1) : url.pathname;
   if (kind === "board") return /^\/pizarras\/.+\.excalidraw$/.test(path) ? url : null;
   if (/^\/recursos\/.+\.(svg|png|jpe?g|webp)$/i.test(path)) return url;
   if (kind === "embed" && (/^\/(recursos|libros)\/.+\.pdf$/i.test(path)
@@ -273,7 +274,8 @@ function renderSessionBoard(box, board, topic) {
   const bar = sessionNode("div", "", "sesion-capsula");
   bar.setAttribute("role", "group");
   bar.setAttribute("aria-label", "Acciones de la biblioteca");
-  bar.append(toggle, nav, expand, duplicate);
+  bar.append(toggle, nav, expand);
+  if (!baseDemo) bar.append(duplicate);
   frame.append(bar, surface);
   function label(button, text, path) {
     button.replaceChildren(sessionNode("span", text));
@@ -430,7 +432,7 @@ function renderSessionBoard(box, board, topic) {
       [engine, base, personal] = await Promise.all([
         import("/web/compartido/pizarra.js"),
         fetch(sessionResource(board.src, "board")).then(json),
-        solicitarDatos("/api/pizarra?" + params).then(json),
+        baseDemo ? {revision: 0} : solicitarDatos("/api/pizarra?" + params).then(json),
       ]);
       await showScene(board.mode === "editable" && personal.revision > 0);
       engine.conectarExpansion(frame, { refrescar: () => controller?.refrescar() }, expand, board.title, open => {

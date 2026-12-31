@@ -27,7 +27,7 @@ function avisoDemo() {
   const aviso = document.querySelector("#aviso-demo span");
   if (aviso) aviso.textContent = temporalDemo
     ? "Progreso temporal. No se puede guardar en este navegador."
-    : "Demo · Progreso solo en este navegador.";
+    : "Demo · Progreso solo en este navegador. Ejecuta python3 servidor.py en el clon para editar mapas y crear respaldos.";
 }
 function leerDemo() {
   if (temporalDemo) return;

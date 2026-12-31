@@ -270,6 +270,7 @@ async function flushAllWork() {
   await Promise.all([...widgets.values()].map(saveWidget));
 }
 async function presentWorkshop(force = false) {
+  if (baseDemo) return;
   if (!selected || document.body.dataset.vista !== "practica") return;
   const topic = selected;
   const requested = isEmbeddedSplit(topic) ? location.hash.split("/")[3] || "" : "";

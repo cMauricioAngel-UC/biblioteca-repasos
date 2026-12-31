@@ -250,6 +250,7 @@ function setWorkMode(mode) {
 
 function showRoute() {
   let target = location.hash.slice(1);
+  if (baseDemo && target === "tanda") target = "progreso";
   if (target.startsWith("bloque/") && (collections.length || archivedCollections.length)) {
     const all = [...collections, ...archivedCollections];
     const parts = target.split("/");
@@ -1022,7 +1023,7 @@ function clearErrorFields() {
 }
 
 function setupVariants(topic) {
-  setWorkMode("board");
+  setWorkMode(baseDemo ? "text" : "board");
   setRailCollapsed(false);
   const tabs = byId("variant-tabs");
   const meta = byId("variant-meta");

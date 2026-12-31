@@ -1,7 +1,7 @@
 import { archivosUsados, cargarImagenes, subirAdjunto, urlAdjunto } from "../libros/adjuntos-pizarra.js";
 
 const vendor = "/web/taller/vendor/excalidraw/";
-const clavePlantillas = "biblioteca-excalidraw:plantillas";
+const clavePlantillas = (typeof prefijoDemo === "string" ? prefijoDemo : "") + "biblioteca-excalidraw:plantillas";
 let biblioteca;
 let visorPdf;
 

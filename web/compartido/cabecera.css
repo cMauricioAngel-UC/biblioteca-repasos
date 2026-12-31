@@ -133,3 +133,7 @@ header.site-header :focus-visible { outline: 2px solid currentColor; outline-off
 }
 #aviso-demo button { color: inherit; background: transparent; border: 1px solid; padding: .3rem .6rem; cursor: pointer; }
 @media print { #aviso-demo { display: none; } }
+html[data-demo] :is([data-nav="libros"], [data-nav="tanda"], #new-topic, #backup, #export-review,
+  #toggle-desk-rail, [data-work-mode="board"], #return-to-board, #writing-return, #expand-work) {
+  display: none !important;
+}
