@@ -828,7 +828,12 @@ def catalog_view(catalog, query):
             return {k: topic[k] for k in ("id", "title", "shortTitle") if k in topic}
         if topic["id"] == topic_id or "theory" not in topic:
             return topic
-        return {k: v for k, v in topic.items() if k != "theory"}
+        resumen = {k: v for k, v in topic.items() if k != "theory"}
+        if view == "practica" and not resumen.get("diagram"):
+            for campo in ("diagram", "diagramAlt"):
+                if campo in topic["theory"]:
+                    resumen[campo] = topic["theory"][campo]
+        return resumen
 
     if brief:
         # Para el acceso directo bastan la posición, los recursos del curso y la ficha.

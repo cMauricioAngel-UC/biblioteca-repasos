@@ -891,9 +891,13 @@ function renderPrompt(topic, initialPart = null) {
   renderAutomaton(topic, container);
   parts.hidden = !parts.children.length;
   const diagram = byId("diagram-frame");
-  diagram.hidden = !topic.diagram;
-  if (topic.diagram) byId("topic-diagram").src = topic.diagram;
-  byId("prompt-layout").classList.toggle("with-diagram", Boolean(topic.diagram));
+  const src = topic.diagram || topic.theory?.diagram;
+  const imagen = byId("topic-diagram");
+  diagram.hidden = !src;
+  imagen.alt = topic.diagramAlt || topic.theory?.diagramAlt || topic.title;
+  if (src) imagen.src = src;
+  else imagen.removeAttribute("src");
+  byId("prompt-layout").classList.toggle("with-diagram", Boolean(src));
 }
 
 function formatAttemptOption(attempt, index) {

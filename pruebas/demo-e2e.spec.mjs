@@ -134,3 +134,20 @@ test("componentes conserva notación, término y entrada a práctica", async ({p
   await expect(page.locator("body")).toContainText("qué ángulo forman");
   await expect(page.locator("body")).toContainText("Mapa");
 });
+
+test("práctica y progreso solo piden diagramas declarados", async ({page}) => {
+  const fallos = [];
+  page.on("requestfailed", r => fallos.push(r.url()));
+  page.on("response", r => { if (r.status() >= 400) fallos.push(r.url()); });
+  for (const ruta of ["demo-calculo#bloque/demo-calculo/demo-calc-transformaciones",
+                      "demo-calculo#progreso", "demo-vectores#bloque/demo-vectores/demo-vec-componentes"]) {
+    const archivo = ruta.endsWith("#progreso") ? page.waitForResponse("**/api/archivo") : null;
+    await page.goto("/web/index.html?curso=" + ruta, {waitUntil:"networkidle"});
+    if (archivo) await (await archivo).finished();
+  }
+  expect(fallos).toEqual([]);
+  const imagen = page.locator("#topic-diagram");
+  await expect(imagen).toHaveAttribute("alt", /Vector v/);
+  await expect(imagen).toHaveJSProperty("complete", true);
+  expect(await imagen.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+});
