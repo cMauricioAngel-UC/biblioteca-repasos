@@ -147,3 +147,13 @@ pendientes. El conversor no lee otras notas. Copia las entradas revisadas de
 `fuentes.json` a `sources` y agrega `tema.md` a `weeks` en tu paquete.
 Un borrador incompleto no se instala. Hay un ejemplo íntegro en
 [la prueba de conversión](../pruebas/test_obsidian.py).
+
+### Tarjetas de texto
+
+Usa dos columnas UTF-8 sin encabezado, pregunta y respuesta.
+`python3 herramientas/tarjetas.py pares.csv --origen csv --destino tsv`
+valida sin escribir. Añade `--salida data/pares.tsv` para crear un archivo
+nuevo en una carpeta existente. Los perfiles CSV y TSV admiten comillas y
+saltos internos. Las posibles fórmulas de hoja de cálculo se rechazan sin
+alterar el original. Escribe valores negativos como `$-2$` si usas matemáticas.
+El contenido se trata como texto. No se importan programaciones ni historiales.
