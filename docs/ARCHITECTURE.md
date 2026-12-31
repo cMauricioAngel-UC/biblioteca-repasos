@@ -121,3 +121,20 @@ El wheel incluye el servidor, la interfaz, los avisos de licencia y el
 catálogo compilado con sus recursos. La autoría y la construcción de mapas
 requieren el clon, Node 24 y `npm ci`. La lectura instalada funciona sin
 npm y sin dependencias Python adicionales.
+
+### Ejecutar el wheel local
+
+Después de construir, elige un método. Sustituye la versión al cambiar de
+candidato. Si deseas abrir el navegador añade `--open`.
+
+```bash
+WHEEL="$PWD/dist/biblioteca_repasos-0.5.0-py3-none-any.whl"
+uvx --from "$WHEEL" biblioteca-repasos
+# Alternativa tras cerrar con Ctrl+C
+pipx run --spec "$WHEEL" biblioteca-repasos
+```
+
+Para verificar ambos métodos en Linux ejecuta
+`python pruebas/distribucion.py "$WHEEL"`. Se comprueban la ayuda,
+la apertura en loopback, los recursos y la persistencia entre procesos.
+El comando requiere una copia local del wheel. No presupone publicación en PyPI.
