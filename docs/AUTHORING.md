@@ -133,3 +133,17 @@ ayuda a detectar colisiones, pero no autentica al autor. No publiques el perfil.
    usa `npm run compile:demo`, `npm run check:demo` y `git diff`.
 5. Antes de distribuir, una persona revisa exactitud, procedencia, licencia y
    privacidad. La edición manual sigue el mismo proceso sin servicios de IA.
+
+### Una nota de Obsidian
+
+Usa `python3 herramientas/obsidian.py nota.md ficha.json data/conversion` con
+una carpeta nueva. El primer título de nivel 1 da nombre al tema. Separa la
+teoría de la práctica con `## Consigna` y añade `## Solución` si la tienes.
+La ficha JSON aporta `meta` (ID, semana, unidad, puntos, objetivo, regla y
+referencias del formato anterior), `sources` y un diccionario `enlaces` de
+destinos conocidos a texto. Las referencias conocidas pasan a texto y se
+respeta el alias. Revisa propiedades omitidas, incrustaciones y enlaces
+pendientes. El conversor no lee otras notas. Copia las entradas revisadas de
+`fuentes.json` a `sources` y agrega `tema.md` a `weeks` en tu paquete.
+Un borrador incompleto no se instala. Hay un ejemplo íntegro en
+[la prueba de conversión](../pruebas/test_obsidian.py).
