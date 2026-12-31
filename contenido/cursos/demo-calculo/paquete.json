@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "origen": "biblioteca-repasos/demo-calculo",
+  "licencia": "MIT, con fuentes atribuidas en curso.json",
+  "dependencias": {},
+  "recursos": [
+    "/recursos/demo/recta-vertical.svg",
+    "/web/editorial/laboratorios/05-simulacro-cronometrado.html?curso=CALC",
+    "/web/editorial/lamina.html?id=demo-hoja-funciones"
+  ]
+}

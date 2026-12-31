@@ -80,3 +80,19 @@ node herramientas/excalidraw/compilar-mapa.mjs --all
 ```
 
 Palette and font tokens live in `herramientas/excalidraw/tokens.json`.
+
+## Paquetes locales v1
+
+Un paquete reúne `curso.json` (esquema 2), las rutas relativas de `weeks` y
+`paquete.json`. El último declara `version` 1, `origen` estable, `licencia`,
+`dependencias` (ID de tema a lista de requisitos del curso) y `recursos`
+(URL exacta de cada recurso preinstalado). Mantén `collectionId` y los ID de
+tema al corregir un texto para conservar el progreso. El manifiesto ligero
+`dist/manifest.json` describe el resultado y carece de las fuentes necesarias
+para instalarlo. Las demos incluyen ambos ejemplos.
+
+Ejecuta `python3 herramientas/paquetes.py contenido/cursos/demo-vectores`.
+La validación trabaja en una copia temporal con el compilador del clon y su
+KaTeX. Solo procesa Markdown y JSON. Rechaza enlaces simbólicos y recursos
+ajenos al inventario. Los ejecutables, complementos y recursos arbitrarios
+quedan fuera de v1. Revisa los textos y los derechos antes de usarlos.

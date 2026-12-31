@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "origen": "biblioteca-repasos/demo-vectores",
+  "licencia": "MIT, con fuentes atribuidas en curso.json",
+  "dependencias": {},
+  "recursos": [
+    "/pizarras/demo/mapa-vectores.excalidraw",
+    "/recursos/demo/componentes.svg",
+    "/recursos/demo/ortogonal.svg"
+  ]
+}
