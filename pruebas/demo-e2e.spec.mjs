@@ -168,3 +168,33 @@ test("la lectura mantiene contraste AA y foco visible", async ({page}) => {
     .withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze();
   expect(results.violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([]);
 });
+
+test("el marco SVG conserva tinta, trama y leyenda al imprimir", async ({page}) => {
+  await page.goto("/?curso=demo-calculo&tema=demo-calc-unicidad&estudio=1");
+  const ficha = page.locator(".ficha[data-pliego-perfil]").first();
+  await ficha.evaluate(el => el.insertAdjacentHTML("beforeend", `
+    <figure id="ensayo" class="pliego-svg-marco">
+      <svg viewBox="0 0 400 110">
+        <defs><pattern id="rayado" width="8" height="8" patternUnits="userSpaceOnUse">
+          <path d="M0 0L8 8" stroke="black"/></pattern></defs>
+        <rect width="400" height="110" fill="white"/>
+        <rect width="80" height="60" fill="teal"/>
+        <rect x="90" width="80" height="60" fill="url(#rayado)"/>
+        <text x="5" y="90">Muestra</text>
+      </svg><figcaption>Leyenda de prueba</figcaption>
+    </figure>`));
+  const figura = page.locator("#ensayo");
+  const antes = await figura.boundingBox();
+  await page.emulateMedia({media:"print"});
+  const estilos = await figura.evaluate(el => {
+    const svg = el.querySelector("svg");
+    return [svg.clientWidth <= el.clientWidth && svg.clientWidth <= 447,
+      ...Array.from(svg.querySelectorAll("rect"), r => getComputedStyle(r).fill),
+      getComputedStyle(svg.querySelector("text")).stroke];
+  });
+  expect(estilos).toEqual([true, "rgb(255, 255, 255)", "rgb(0, 128, 128)", expect.stringContaining("#rayado"), "none"]);
+  await expect(figura.locator("figcaption")).toBeVisible();
+  await expect(page.locator(".pliego-cta:visible")).toHaveCount(0);
+  await page.emulateMedia({media:"screen"});
+  expect((await figura.boundingBox()).width).toBe(antes.width);
+});

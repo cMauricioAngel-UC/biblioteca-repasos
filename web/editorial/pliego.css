@@ -1882,16 +1882,38 @@
     break-inside: avoid;
     box-shadow: none;
   }
-  .editorial .ficha[data-pliego-perfil] .pliego-svg-marco svg {
-    max-width: 115mm;
-    background: #ffffff !important;
+  .editorial .ficha[data-pliego-perfil] .pliego-cta {
+    display: none !important;
   }
-  .editorial .ficha[data-pliego-perfil] .pliego-svg-marco svg * {
-    stroke: #000000 !important;
+  .editorial .ficha[data-pliego-perfil] .pliego-grabado img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+  }
+  .editorial .ficha[data-pliego-perfil] .pliego-lectura {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    flex-wrap: wrap;
+  }
+  .editorial .ficha[data-pliego-perfil] .pliego-svg-marco {
+    margin: 3mm auto;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .editorial .ficha[data-pliego-perfil] .pliego-svg-marco svg {
+    display: block;
+    width: min(100%, 118mm);
+    max-width: 100%;
+    height: auto;
+    margin: auto;
+    background: var(--pliego-fondo);
+    print-color-adjust: exact;
   }
   .editorial .ficha[data-pliego-perfil] .pliego-svg-marco svg text {
-    fill: #000000 !important;
-    stroke: #ffffff !important;
+    fill: var(--pliego-tinta) !important;
+    stroke: none !important;
+    text-shadow: none;
   }
   .editorial .ficha[data-pliego-perfil] .pliego-grabado {
     max-width: 110mm;
