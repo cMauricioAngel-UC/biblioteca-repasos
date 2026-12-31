@@ -80,3 +80,23 @@ class Paquetes(unittest.TestCase):
         self.meta.write_text(json.dumps({**p.leer(self.meta), "origen":"otro"}))
         with self.assertRaisesRegex(ValueError, "Conflicto"):
             p.instalar(self.curso, destino, True)
+
+    def test_edicion_por_id(self):
+        destino = self.raiz/"prueba"
+        revision = p.instalar(self.curso, destino, True)["revision"]
+        temas = p.leer(destino/revision/"indice-agente.json")["collections"][0]["topics"]
+        elegido = temas[0]["id"]
+        archivos = [self.curso / nombre for nombre in p.leer(self.archivo)["weeks"]]
+        fuente, = (f for f in archivos if p.leer(f)["id"] == elegido)
+        otros = {f:f.read_bytes() for f in self.curso.rglob("*") if f.is_file() and f != fuente}
+        fuente.write_text(json.dumps({**p.leer(fuente), "title":"Título corregido"}))
+        cambio = p.instalar(self.curso, destino, True)
+        self.assertEqual(cambio["cambios"], [elegido])
+        self.assertNotEqual(revision, cambio["revision"])
+        for nombre in ("repasos.json", "indice-agente.json"):
+            original = p.leer(destino/revision/nombre)
+            nuevo = p.leer(destino/cambio["revision"]/nombre)
+            original["collections"][0]["topics"][0]["title"] = "Título corregido"
+            self.assertEqual(original, nuevo)
+        self.assertEqual(otros, {f:f.read_bytes() for f in otros})
+        self.assertEqual(cambio["revision"], p.instalar(self.curso, destino, True)["revision"])

@@ -116,3 +116,20 @@ Para volver a la versión previa usa el valor anterior de `rev` al iniciar el
 servidor. Conserva la misma base para continuar estudiando. Usa otra base
 si cambias a una colección ajena con ID coincidentes. El origen declarado
 ayuda a detectar colisiones, pero no autentica al autor. No publiques el perfil.
+
+### Corregir un tema con ayuda de IA
+
+1. Busca el ID en `indice-agente.json`. Localiza su fuente entre las rutas de
+   `curso.json → weeks`. En JSON usa el campo `id` y en Markdown el bloque
+   `json meta`. Trabaja en una copia privada si el material no es público.
+2. Da al asistente solo esa fuente y las referencias autorizadas. Pide una
+   propuesta de cambio y una lista de dudas. Conserva el ID, las citas y el
+   nivel. Verifica cada `sourceRef` contra la fuente y el rango declarado.
+3. Resuelve la consigna por separado y coteja la solución, unidades y casos
+   límite. Si falta evidencia, deja el tema en borrador.
+4. Previsualiza con `paquetes.py`. Comprueba que solo cambia el ID elegido,
+   revisa el diff de su fuente, catálogo, índice y manifiesto. Repite el
+   proceso y exige la misma revisión. Para las demos mantenidas en el clon,
+   usa `npm run compile:demo`, `npm run check:demo` y `git diff`.
+5. Antes de distribuir, una persona revisa exactitud, procedencia, licencia y
+   privacidad. La edición manual sigue el mismo proceso sin servicios de IA.
