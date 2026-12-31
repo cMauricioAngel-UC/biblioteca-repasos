@@ -10,7 +10,7 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
-import { dirname, join, resolve, sep } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { crearLienzo, cadena, campos } from "./lienzo.mjs";
 import { radial, mental, flujo, atlasLibro } from "./distribuciones.mjs";
@@ -208,7 +208,7 @@ try {
     });
     for (const [path, data] of lote) {
       if (statSync(path, { throwIfNoEntry: false })?.isFile() && readFileSync(path, "utf8") === data) {
-        console.log(path + " · sin cambios");
+        console.log(relative(raiz, path) + " · sin cambios");
         continue;
       }
       if (comprobar) throw Error("Escena ausente o desactualizada: " + path);
@@ -219,7 +219,7 @@ try {
       } finally {
         rmSync(tmp, { force: true });
       }
-      console.log(path + " · " + Buffer.byteLength(data) + " bytes");
+      console.log(relative(raiz, path) + " · " + Buffer.byteLength(data) + " bytes");
     }
   }
 } catch (error) {

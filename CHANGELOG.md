@@ -4,6 +4,16 @@ All notable changes to the open-source edition of **Biblioteca de repasos** will
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - Unreleased
+
+Local candidate covering the roadmap milestones since 0.1.0.
+
+- Demo fixes, read-only map checks, A4 printing and Node 24 workflows.
+- A static demo build with browser-only progress and an opt-in Pages deployment.
+- Local course packs, a Markdown note converter and two-column card profiles.
+- A Python wheel with separate writable profiles and an ES/EN interface for core study controls.
+- Cross-mode accessibility tests and distribution checks. Manual review remains open.
+
 ## [0.1.0] - 2026-12-31
 
 Initial public open-source release (MIT License).

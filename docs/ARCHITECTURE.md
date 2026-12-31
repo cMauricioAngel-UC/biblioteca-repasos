@@ -169,3 +169,40 @@ nivel de accesibilidad, revisar esos casos con teclado y lector de pantalla,
 el texto alternativo de diagramas, la lectura de fórmulas, el orden de foco
 y el zoom real del navegador al 200 %. Registrar el navegador, tecnología
 de apoyo y resultados. La prueba automatizada por sí sola no acredita WCAG.
+
+### Comprobar un candidato desde una revisión limpia
+
+En un clon limpio del SHA elegido, prepara Python 3.11 o posterior, Node 24,
+Chromium, Poppler y la herramienta de desarrollo `python -m pip install build`.
+No reutilices una carpeta de salida de otra versión.
+
+```bash
+git status --short
+git rev-parse HEAD
+npm ci
+npx playwright install chromium
+npm run check:privacy && npm run check:privacy -- --index
+npm run check:demo && npm run test:unit && npm run test:e2e
+npm run build:pages && npm run test:pages && npm run test:print && npm run test:matrix
+python -m herramientas.registro_ci python -m build
+python -m herramientas.candidato
+python pruebas/distribucion.py dist/*.whl
+sha256sum dist/*
+git status --short
+```
+
+Detenerse ante cambios inesperados o un error. `herramientas.candidato`
+contrasta nombre y versión de npm, lockfile, pyproject, CHANGELOG y metadatos
+Python. Examina el historial disponible, el TAR de HEAD, Pages, wheel y sdist,
+incluidos contenedores ZIP y TAR internos. Compara licencias y recursos con el
+clon y rechaza dependencias de ejecución. Se usa para artefactos producidos
+por este proyecto. En CI los comandos de pruebas pasan por
+`herramientas.registro_ci` antes de imprimir. Para revisar un registro guardado
+usa `python -m herramientas.candidato --registro archivo.log`. Revisar aparte
+los mensajes del proveedor y el historial completo si el clon es superficial.
+
+Guardar SHA de Git, versiones de herramientas y sumas de los archivos exactos
+que se vayan a publicar. El procedimiento reconstruye el contenido y comprueba
+cada archivo. Los tiempos y el entorno de construcción pueden cambiar las
+sumas entre compilaciones. Verificar de nuevo tras cualquier corrección.
+Se requiere revisión de procedencia y licencias antes de un tag o despliegue.

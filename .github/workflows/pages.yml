@@ -28,8 +28,8 @@ jobs:
           node-version: "24"
           cache: npm
       - run: npm ci && npx playwright install --with-deps chromium
-      - run: npm run check:privacy && npm run check:demo && npm run build:pages
-      - run: npm run test:pages && npm run check:privacy -- --dir _site
+      - run: python -m herramientas.registro_ci npm run check:privacy && python -m herramientas.registro_ci npm run check:demo && python -m herramientas.registro_ci npm run build:pages
+      - run: python -m herramientas.registro_ci npm run test:pages && python -m herramientas.registro_ci npm run check:privacy -- --dir _site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
         with:

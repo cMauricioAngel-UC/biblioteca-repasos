@@ -52,7 +52,7 @@ def load_books_config(path: Path = BOOKS_CONFIG) -> tuple[dict, ...]:
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
-        print(f"WARN: ignoring invalid {path}: {exc}", file=sys.stderr)
+        print(f"WARN: ignoring invalid book configuration ({type(exc).__name__})", file=sys.stderr)
         return ()
     items = raw.get("books", raw) if isinstance(raw, dict) else raw
     if not isinstance(items, list):

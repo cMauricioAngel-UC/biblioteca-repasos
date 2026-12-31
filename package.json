@@ -1,6 +1,6 @@
 {
   "name": "biblioteca-repasos",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "description": "Local-first, offline editorial study and spaced-repetition workbench with declarative math graphics, a Markdown course compiler, and Excalidraw maps.",
   "license": "MIT",
   "repository": {

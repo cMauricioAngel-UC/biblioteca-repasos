@@ -2091,7 +2091,7 @@ def main(argv: list[str] | None = None) -> int:
     action = "Verificado" if summary["checked"] else "Compilado"
     msg = f"{action} {summary['collectionId']}: {summary['topics']} temas, {summary['katexExpressions']} expresiones KaTeX OK."
     if summary["manifest"]:
-        msg += f" Manifest: {summary['manifest']}"
+        msg += f" Manifest: {Path(summary['manifest']).name}"
     print(msg)
     return 0
 
