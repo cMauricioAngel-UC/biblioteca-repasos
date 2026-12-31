@@ -65,3 +65,12 @@ servidor.py (127.0.0.1, Python stdlib + SQLite WAL)
 - `pruebas/test_servidor.py` & `pruebas/test_compilador.py` use stdlib `unittest`.
 - `pruebas/demo-e2e.spec.mjs` runs Playwright + `@axe-core/playwright` on desktop (`1440×900`) and mobile (`375×812`).
 - `.github/workflows/ci.yml` executes compiler drift checks, map compilation, unit tests, and E2E/accessibility checks on every push and pull request.
+
+## Día de estudio
+
+Las marcas históricas permanecen en UTC. El servidor resuelve
+`BIBLIOTECA_TZ` al arrancar y entrega `timeZone` con el progreso.
+Usa un nombre IANA disponible tanto en el sistema como en el navegador.
+El valor predeterminado, la demo estática y el respaldo ante una zona
+desconocida son UTC. Para usar el día peruano inicia el servidor con
+`BIBLIOTECA_TZ=America/Lima python3 servidor.py`.

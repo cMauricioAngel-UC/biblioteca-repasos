@@ -599,7 +599,7 @@ function prepareTopic(c, t, state, catalog, figura, all) {
     el("attempt").href = el("study").href + "&seccion=intentos";
     el("attempt").textContent =
       "Último intento · " +
-      new Date(last.at).toLocaleDateString("es-PE", { dateStyle: "medium", timeZone: "America/Lima" });
+      new Date(last.at).toLocaleDateString("es-PE", { dateStyle: "medium", timeZone: zonaEstudio });
     appendIcon(el("attempt"));
   }
 
@@ -919,7 +919,7 @@ openLibrary(async (courses, progress, portada) => {
     el("course-context").hidden = false;
     el("course-resume").title = [short(target), detail].filter(Boolean).join(" · ");
     el("course-progress").textContent = solvedCount(c.topics) + " / " + c.topics.length + " " + palabras(c).avance + "s";
-    const today = new Date().toLocaleDateString("sv-SE", {timeZone:"America/Lima"});
+    const today = new Date().toLocaleDateString("sv-SE", {timeZone:zonaEstudio});
     const milestone = (c.milestones || []).filter(m => m.date ? m.date >= today : (m.week ?? Infinity) >= active.week)
       .sort((a,b) => (a.date || "9999").localeCompare(b.date || "9999") || a.week - b.week)[0];
     el("milestone").hidden = !milestone;

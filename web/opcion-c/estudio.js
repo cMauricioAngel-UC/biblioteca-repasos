@@ -516,7 +516,7 @@ async function openStudy(course, topic, progress, catalog) {
       const dates = new Intl.DateTimeFormat("es-PE", {
         dateStyle: "medium",
         timeStyle: "short",
-        timeZone: "America/Lima",
+        timeZone: zonaEstudio,
       });
       el("panel-intentos").innerHTML = attempts
         .slice()

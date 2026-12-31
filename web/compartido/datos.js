@@ -40,6 +40,7 @@ async function openLibrary(render, params) {
         topics: c.topics || [],
       }));
     // Solo Retomar necesita las secciones de un tema. El índice inicial carece de teoría.
+    configurarZona(progress.timeZone);
     await render(courses, progress, portada);
     status.hidden = true;
     document.getElementById("contenido").hidden = false;

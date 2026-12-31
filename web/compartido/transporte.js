@@ -114,3 +114,12 @@ async function progresoDemo(opciones) {
   }
   return Response.json(p);
 }
+
+let zonaEstudio = "UTC";
+function configurarZona(nombre) {
+  try {
+    zonaEstudio = new Intl.DateTimeFormat("en", {timeZone: nombre || "UTC"}).resolvedOptions().timeZone;
+  } catch {
+    zonaEstudio = "UTC";
+  }
+}

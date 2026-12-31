@@ -77,11 +77,11 @@ def _resolve_local_tz():
     tz_name = os.environ.get("BIBLIOTECA_TZ", "UTC").strip() or "UTC"
     try:
         return ZoneInfo(tz_name)
-    except ZoneInfoNotFoundError:
+    except (ZoneInfoNotFoundError, ValueError):
         return timezone.utc
 
 
-LIMA_TZ = _resolve_local_tz()
+STUDY_TZ = _resolve_local_tz()
 RUBRIC_MIN_ITEMS = 3
 RUBRIC_MAX_ITEMS = 5
 RUBRIC_MAX_ITEM_LEN = 160
@@ -201,11 +201,11 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
-def lima_day(iso_utc: str) -> str:
+def study_day(iso_utc: str) -> str:
     dt = datetime.fromisoformat(iso_utc.replace("Z", "+00:00"))
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(LIMA_TZ).date().isoformat()
+    return dt.astimezone(STUDY_TZ).date().isoformat()
 
 
 def validate_rubric(rubric) -> list[str]:
@@ -702,7 +702,7 @@ def update_errors(db, topic, attempt, event, fields, solution_seen, *, now=None,
     """, (topic,)).fetchall()
     if not active_rows:
         return
-    day = lima_day(stamp)
+    day = study_day(stamp)
     valid_variants = topic_variants(catalog, topic) if catalog else set()
     variant_id = fields["variantId"]
     for row in active_rows:
@@ -983,7 +983,7 @@ def snapshot(db: sqlite3.Connection) -> dict:
             topics[row[0]]["draftHelp"] = True
     for topic_id, checkpoint_id, value in db.execute("SELECT topic_id,checkpoint_id,value FROM session_checkpoints"):
         topics[topic_id].setdefault("checkpoints", {})[checkpoint_id] = value
-    return {"lastTopic": state["value"] if state else None, "topics": topics,
+    return {"timeZone": str(STUDY_TZ), "lastTopic": state["value"] if state else None, "topics": topics,
             "lastByCollection": dict(db.execute("SELECT collection_id,topic_id FROM collection_resume")),
             "batch": batch_snapshot(db)}
 

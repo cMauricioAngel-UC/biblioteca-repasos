@@ -41,9 +41,7 @@ const saveErrors = new Set();
 const sessionSolutions = new Map();
 const confirmedDrafts = new Set();
 
-const dateTime = new Intl.DateTimeFormat("es-PE", {
-  dateStyle: "medium", timeStyle: "short", timeZone: "America/Lima",
-});
+let dateTime;
 function loadDraftBackup() {
   try {
     const values = JSON.parse(localStorage.getItem(backupKey) || "{}");
@@ -147,9 +145,8 @@ function resumeTopic() {
 }
 
 // Días de calendario en Lima: una sesión nocturna puede vencer al día siguiente.
-const limaDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Lima" });
 function studyDay(date = new Date()) {
-  return Date.parse(limaDate.format(date)) / 86400000;
+  return Date.parse(date.toLocaleDateString("sv-SE", {timeZone: zonaEstudio})) / 86400000;
 }
 
 function reviewInterval(attempts) {
@@ -1041,6 +1038,8 @@ async function init() {
     const initialData = await datosIniciales;
     if (initialData.error) throw initialData.error;
     [catalog, progress] = initialData;
+    configurarZona(progress.timeZone);
+    dateTime = new Intl.DateTimeFormat("es-PE", {dateStyle:"medium", timeStyle:"short", timeZone:zonaEstudio});
     // Compatibilidad declarativa sin modificar los materiales de las colecciones archivadas.
     for (const course of catalog.collections)
       for (const topic of course.topics) topic.practice ??= catalog.legacyPractice?.[topic.id];
