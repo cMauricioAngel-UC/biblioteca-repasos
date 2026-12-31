@@ -138,3 +138,18 @@ Para verificar ambos métodos en Linux ejecuta
 `python pruebas/distribucion.py "$WHEEL"`. Se comprueban la ayuda,
 la apertura en loopback, los recursos y la persistencia entre procesos.
 El comando requiere una copia local del wheel. No presupone publicación en PyPI.
+
+### Idioma de la interfaz
+
+El selector ES/EN cambia los controles principales del catálogo, curso,
+teoría, hoja A4, mapa, práctica y progreso, incluidos avisos de almacenamiento
+y errores de carga. El valor inicial es español. Si el navegador bloquea la
+escritura, el cambio dura hasta salir de la página. La demo separa su clave por
+ruta. Los identificadores, las fórmulas, las respuestas y el texto del autor
+se conservan. Las fechas nuevas usan la región elegida y la zona de estudio.
+
+La traducción es parcial. Quedan en su idioma original el lector de libros,
+la interfaz interna de Excalidraw, laboratorios, tandas, filtros avanzados,
+rúbricas, detalles del historial y algunos mensajes dinámicos. Para añadir
+un control propio, incluir su selector y su par de textos en
+`web/compartido/idioma.js`. Evitar selectores de contenido editorial.

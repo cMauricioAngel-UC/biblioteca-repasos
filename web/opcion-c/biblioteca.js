@@ -599,7 +599,7 @@ function prepareTopic(c, t, state, catalog, figura, all) {
     el("attempt").href = el("study").href + "&seccion=intentos";
     el("attempt").textContent =
       "Último intento · " +
-      new Date(last.at).toLocaleDateString("es-PE", { dateStyle: "medium", timeZone: zonaEstudio });
+      new Date(last.at).toLocaleDateString(idiomaUI.region(), { dateStyle: "medium", timeZone: zonaEstudio });
     appendIcon(el("attempt"));
   }
 

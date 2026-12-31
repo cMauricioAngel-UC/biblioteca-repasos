@@ -23,6 +23,7 @@ function setMenu(open) {
   if (document.body.classList.contains("libros"))
     header.querySelector('[data-nav="libros"]').setAttribute("aria-current", "page");
   const menu = header.querySelector("#menu");
+  if (window.idiomaUI) menu.before(idiomaUI.selector());
   const symbol = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   symbol.setAttribute("aria-hidden", "true");
   symbol.setAttribute("viewBox", "0 0 24 24");

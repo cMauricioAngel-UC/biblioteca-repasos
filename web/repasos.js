@@ -413,6 +413,7 @@ function refreshSaveLabel(id) {
 
 function setFeedback(text, isError = false) {
   const feedback = byId("attempt-message");
+  delete feedback.resumen;
   feedback.classList.remove("confirmed");
   feedback.textContent = text;
   feedback.dataset.error = String(isError);
@@ -756,7 +757,7 @@ function selectCollection(item, remember = false) {
   byId("collection-title").textContent = courseNames[item.course] || item.title;
   const meta = [];
   if (item.date) {
-    const date = new Intl.DateTimeFormat("es-PE", { day: "numeric", month: "long", timeZone: "UTC" });
+    const date = new Intl.DateTimeFormat(idiomaUI.region(), { day: "numeric", month: "long", timeZone: "UTC" });
     meta.push("Simulacro del " + date.format(new Date(item.date + "T12:00:00Z")));
   }
   if (item.duration) meta.push(item.duration + " min");
@@ -1013,7 +1014,10 @@ async function registerAttempt(event) {
         notes.push("Volverá a repaso en 1 día.");
       }
       if (finished) notes.push("Completaste los pendientes.");
-      setFeedback(`Guardaste «${topic.title}» como «${outcome}». ` + notes.join(" "));
+      const resumen = () => idiomaUI.texto("Guardaste «{titulo}» como «{estado}».",
+        {titulo: topic.title, estado: idiomaUI.texto(outcome)}) + " " + notes.map(n => idiomaUI.texto(n)).join(" ");
+      setFeedback(resumen());
+      byId("attempt-message").resumen = resumen;
       updateErrorCauseControls();
       byId("attempt-message").classList.add("confirmed");
       byId("review-solution").hidden = !topic.solution?.length;
@@ -1039,7 +1043,16 @@ async function init() {
     if (initialData.error) throw initialData.error;
     [catalog, progress] = initialData;
     configurarZona(progress.timeZone);
-    dateTime = new Intl.DateTimeFormat("es-PE", {dateStyle:"medium", timeStyle:"short", timeZone:zonaEstudio});
+    function formatoFecha() {
+      dateTime = new Intl.DateTimeFormat(idiomaUI.region(), {dateStyle:"medium", timeStyle:"short", timeZone:zonaEstudio});
+    }
+    formatoFecha();
+    window.addEventListener("idioma", () => {
+      formatoFecha();
+      const aviso = byId("attempt-message");
+      if (aviso.resumen) aviso.textContent = aviso.resumen();
+      renderHistory(reportTopics());
+    });
     // Compatibilidad declarativa sin modificar los materiales de las colecciones archivadas.
     for (const course of catalog.collections)
       for (const topic of course.topics) topic.practice ??= catalog.legacyPractice?.[topic.id];

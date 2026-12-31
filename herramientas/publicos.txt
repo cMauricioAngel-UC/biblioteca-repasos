@@ -7,6 +7,7 @@ web/biblioteca.js
 web/compartido/cabecera.css
 web/compartido/cabecera.js
 web/compartido/datos.js
+web/compartido/idioma.js
 web/compartido/matematica.js
 web/compartido/nombres.js
 web/compartido/pizarra.css

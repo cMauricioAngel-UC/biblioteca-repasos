@@ -53,7 +53,7 @@ if (baseDemo) document.addEventListener("DOMContentLoaded", () => {
   const borrar = document.createElement("button");
   borrar.textContent = "Borrar demo";
   borrar.onclick = () => {
-    if (!confirm("¿Borrar el progreso de esta demo?")) return;
+    if (!confirm(idiomaUI.texto("¿Borrar el progreso de esta demo?"))) return;
     try {
       for (const clave of Object.keys(localStorage)) {
         if (clave.startsWith(prefijoDemo)) localStorage.removeItem(clave);

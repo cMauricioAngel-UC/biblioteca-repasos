@@ -513,7 +513,7 @@ async function openStudy(course, topic, progress, catalog) {
         )
         .join("");
     if (attempts.length) {
-      const dates = new Intl.DateTimeFormat("es-PE", {
+      const dates = new Intl.DateTimeFormat(idiomaUI.region(), {
         dateStyle: "medium",
         timeStyle: "short",
         timeZone: zonaEstudio,
@@ -597,6 +597,7 @@ function openCourseMap(course) {
   const back = sessionNode("a", "← " + course.name, "volver");
   back.href = courseReturnUrl(course);
   const heading = sessionNode("h1", "Mapa del curso");
+  heading.className = "mapa-titulo";
   document.title = heading.textContent + " · " + course.name;
   el("practice").href = appUrl(course, "ejercicio");
   el("progress").href = appUrl(course, "progreso");

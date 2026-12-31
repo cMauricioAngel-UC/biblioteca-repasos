@@ -2,7 +2,7 @@ import {test, expect} from "@playwright/test";
 
 test("progreso estático aislado, idempotente y tolerante a fallos", async ({page}) => {
   await page.route("**/aislado/", route => route.fulfill({contentType:"text/html",
-    body:'<html data-demo="/aislado/"><script src="/web/compartido/transporte.js"></script><body></body></html>'}));
+    body:'<html data-demo="/aislado/"><script src="/web/compartido/transporte.js"></script><script src="/web/compartido/idioma.js"></script><body></body></html>'}));
   await page.route("**/aislado/contenido/repasos.json", route => route.fulfill({json:{
     collections:[{id:"c", topics:[{id:"a"}]}]}}));
   const probar = () => page.evaluate(async () => {
