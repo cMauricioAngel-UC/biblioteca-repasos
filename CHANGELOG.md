@@ -18,3 +18,9 @@ Initial public open-source release (MIT License).
 - **Original MIT-licensed demo courses:** `demo-calculo` (3 topics, 187 KaTeX expressions, `plano-sonda`, `transformaciones`, `racional-asintotas`, Parsons problem, 3 variants, A4 cheatsheet) and `demo-vectores` (2 topics, 8 KaTeX expressions, `vectores-2d`, compiled Excalidraw map).
 - **Automated verification & CI:** stdlib `unittest` API/compiler suites, Playwright E2E + `@axe-core/playwright` WCAG 2.1 AA checks across desktop (`1440×900`) and mobile (`375×812`), and GitHub Actions workflow (`.github/workflows/ci.yml`).
 - **Engineering chronicle & documentation:** `README.md`, `docs/README.es.md`, `docs/PROCESS.md`, `docs/ARCHITECTURE.md`, `docs/AUTHORING.md`, `docs/DESIGN.md`, `CONTRIBUTING.md`, `SECURITY.md`, and `THIRD_PARTY_NOTICES.md`.
+
+## Unreleased
+
+- Removed unused scene data and an unreferenced chapter prototype present in v0.1.0.
+  The public edition uses the automatic renderer for every topic. This change
+  affects new distributions and leaves the historical tag intact.

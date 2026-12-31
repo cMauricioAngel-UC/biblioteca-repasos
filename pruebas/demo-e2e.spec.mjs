@@ -89,3 +89,13 @@ test.describe("Biblioteca de repasos OSS demo", () => {
     }
   });
 });
+
+test("un tema nuevo usa el perfil automático sin escena privada", async ({page}) => {
+  await page.goto("/");
+  const perfil = await page.evaluate(async () => {
+    const { ESCENAS, obtenerEscena } = await import("/web/editorial/escenas/index.js");
+    const { resolverPerfilCurso } = await import("/web/editorial/escenas/perfiles.js");
+    return [Object.keys(ESCENAS), obtenerEscena({id:"tema-nuevo"}), resolverPerfilCurso({id:"nuevo"}).id];
+  });
+  expect(perfil).toEqual([[], null, "plano"]);
+});
