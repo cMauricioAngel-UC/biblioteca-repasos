@@ -53,3 +53,7 @@ jobs:
         run: |
           sudo apt-get install -y poppler-utils
           npm run test:print
+
+      - name: Cross-check local and static builds in ES and EN
+        if: matrix.python == '3.11'
+        run: npm run test:matrix

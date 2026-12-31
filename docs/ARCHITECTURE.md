@@ -153,3 +153,19 @@ la interfaz interna de Excalidraw, laboratorios, tandas, filtros avanzados,
 rúbricas, detalles del historial y algunos mensajes dinámicos. Para añadir
 un control propio, incluir su selector y su par de textos en
 `web/compartido/idioma.js`. Evitar selectores de contenido editorial.
+
+### Cobertura de accesibilidad
+
+Tras `npm run build:pages`, ejecuta `npm run test:matrix` con Chromium y
+Poppler. Cada combinación de idioma, tamaño y modo recorre once vistas,
+incluye los cinco temas y usa progreso aislado. La prueba desactiva WebGL,
+prefiere movimiento reducido, simula ampliación CSS al 200 % para entrar
+al curso y comprueba foco y navegación de teclado en la práctica y el mapa.
+
+Las infracciones de axe hacen fallar la prueba. Para los casos que axe no
+puede decidir, consultar las rutas y reglas de la salida y los selectores
+en `.playwright-cli/matriz/*/axe-incompletos.json`. Antes de declarar un
+nivel de accesibilidad, revisar esos casos con teclado y lector de pantalla,
+el texto alternativo de diagramas, la lectura de fórmulas, el orden de foco
+y el zoom real del navegador al 200 %. Registrar el navegador, tecnología
+de apoyo y resultados. La prueba automatizada por sí sola no acredita WCAG.

@@ -44,6 +44,12 @@ async function openLibrary(render, params) {
     await render(courses, progress, portada);
     status.hidden = true;
     document.getElementById("contenido").hidden = false;
+    const mapa = document.getElementById("overview");
+    if (mapa && !mapa.hidden && document.referrer) {
+      const anterior = new URL(document.referrer);
+      if (anterior.origin === location.origin && anterior.searchParams.get("vista") === "mapa" &&
+          anterior.searchParams.get("curso") === params?.get("curso")) mapa.focus();
+    }
   } catch (error) {
     console.error("Error al cargar la biblioteca", error);
     status.replaceChildren("No se pudo abrir la biblioteca. ");

@@ -181,6 +181,10 @@ window.idiomaUI = (() => {
   let idioma = "es";
   try { if (localStorage.getItem(clave) === "en") idioma = "en"; } catch {}
   document.documentElement.lang = idioma;
+  // El editor embebido intenta asignar a toda la página el idioma del lienzo.
+  new MutationObserver(() => {
+    if (document.documentElement.lang !== idioma) document.documentElement.lang = idioma;
+  }).observe(document.documentElement, {attributeFilter:["lang"]});
   const region = () => idioma === "en" ? "en-US" : "es-PE";
   const numero = n => new Intl.NumberFormat(region()).format(n);
   const texto = (clave, valores = {}) => (diccionarios[idioma][clave] ?? clave)

@@ -18,7 +18,8 @@
     "check:privacy": "python3 herramientas/privacidad.py",
     "test:print": "playwright test -c pruebas/print.config.mjs",
     "build:pages": "python3 herramientas/pages.py && python3 herramientas/privacidad.py --dir _site",
-    "test:pages": "playwright test -c pruebas/pages.config.mjs"
+    "test:pages": "playwright test -c pruebas/pages.config.mjs",
+    "test:matrix": "playwright test -c pruebas/matriz.config.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",

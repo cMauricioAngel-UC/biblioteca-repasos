@@ -366,7 +366,7 @@ export async function montarPizarra(contenedor, opciones = {}) {
   const root = window.ReactDOM.createRoot(contenedor);
   const menu = lib.MainMenu;
   root.render(crear(lib.Excalidraw, {
-    langCode: "es-ES",
+    langCode: document.documentElement.lang === "en" ? "en" : "es-ES",
     ...(tema ? { theme: tema } : {}),
     name: nombre,
     viewModeEnabled: soloLectura,
