@@ -28,6 +28,36 @@ The app opens at `http://127.0.0.1:8765` (or the printed random port in temporar
 - **Cálculo y Funciones (`CALC`):** 3 Markdown topics, 187 validated KaTeX expressions, `plano-sonda`, `transformaciones`, `racional-asintotas`, Parsons step ordering, 3 variants, and an A4 printable cheatsheet.
 - **Vectores en ℝ² (`VEC`):** 2 JSON topics, `vectores-2d` interactive graph, and a semantic Excalidraw map compiled from a coordinate-free JSON recipe.
 
+### For students
+
+From the repository root, run `python3 pruebas/servidor_temporal.py`.
+Select **EN** for English controls, then **Show list** if needed.
+Choose **Cálculo y Funciones (Demo)** → **Transformaciones en el plano**
+→ **Open practice**. In the step ordering exercise, move a step, use
+**Hint**, choose **Solved** and **Save attempt**. Reload and open
+**Progress** (under **Menu** on mobile). Check that one topic is solved.
+Closing the temporary server discards the session. For persistent study
+use `python3 servidor.py --open`. Course content stays in Spanish.
+
+### For teachers
+
+Try a local two-card round trip in a POSIX shell from this checkout.
+The converter writes a new tab-separated file, then reads it back for validation.
+
+```bash
+mkdir -p data
+ejemplo=$(mktemp -d ./data/demo.XXXXXX)
+printf '2 + 3,5\n3 × 4,12\n' > "$ejemplo/pares.csv"
+python3 herramientas/tarjetas.py "$ejemplo/pares.csv" --origen csv --destino quizlet --salida "$ejemplo/pares.tsv"
+python3 herramientas/tarjetas.py "$ejemplo/pares.tsv" --origen quizlet --destino csv
+```
+
+Both commands should report `2 tarjetas válidas`. The example needs no account.
+It leaves the course catalogue unchanged. See the [authoring guide](docs/AUTHORING.md)
+for Markdown notes, local packs, Anki and Quizlet text formats, and the
+[packaging instructions](docs/ARCHITECTURE.md) for a local wheel.
+See [Contributing](CONTRIBUTING.md) to report a reproducible issue.
+
 ## Screenshots
 
 | Interactive theory & graphs | Split-pane practice & Parsons |
@@ -62,6 +92,7 @@ npm run test:unit
 npm run test:e2e
 npm run check:privacy
 npm run test:print  # Chromium + poppler-utils
+npm run build:pages && npm run test:pages && npm run test:matrix
 ```
 
 ## Development

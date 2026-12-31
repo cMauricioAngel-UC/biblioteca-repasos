@@ -4,10 +4,10 @@ Thank you for your interest in improving **Biblioteca de repasos**.
 
 ## Development Setup
 
-Runtime requires only **Python 3.11+** (no `pip install` needed). For compiling Excalidraw maps and running browser/accessibility tests, install **Node.js 20+**:
+Runtime requires only **Python 3.11+** (no `pip install` needed). For compiling Excalidraw maps and running browser/accessibility tests, install **Node.js 24 and Poppler**:
 
 ```bash
-npm install
+npm ci
 npx playwright install chromium
 ```
 
@@ -28,9 +28,27 @@ npx playwright install chromium
    npm run check:demo
    npm run test:unit
    npm run test:e2e
+   npm run test:print
+   npm run build:pages && npm run test:pages && npm run test:matrix
+   npm run check:privacy && npm run check:privacy -- --index
    ```
 
 ## Issue & PR Guidelines
 
-- For bugs, include OS, Python/Node version, steps to reproduce, and whether it happens with `npm run demo` (in-memory DB) or `python3 servidor.py`.
-- For features or authoring improvements, explain the study workflow problem first and keep the UI calm and print-friendly.
+English and Spanish reports are welcome. Include the release or short Git
+revision, OS, browser, viewport, local or static mode, interface language
+and relevant runtime versions. Give exact steps, the expected result, what
+you observed and a tiny synthetic example. Try a fresh temporary session.
+Avoid real notes, course files, personal paths, screenshots, credentials,
+databases and raw logs. Summarize the error in your own words.
+
+For example, to report a regression in duplicate handling, start with
+the two synthetic rows from the [teacher walkthrough](README.md#for-teachers).
+Repeat the first row as row three and run the converter without
+`--salida`. Expected behavior is an error on row three with no output file.
+State the actual result of your run. No account or student data is needed.
+
+For feature requests, describe the task that is difficult, the steps that
+lead to it and how a proposed change would help a student or teacher.
+Keep pull requests small and include the regression test and its result.
+See [local release checks](docs/ARCHITECTURE.md) before preparing artifacts.

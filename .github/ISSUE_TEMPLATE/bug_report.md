@@ -6,20 +6,18 @@ labels: bug
 ---
 
 ## Environment
-- OS:
-- Python version:
-- Node.js version (if running tests/map compiler):
-- Browser / viewport:
+Release or Git revision, OS, browser, viewport, language, local or static mode,
+and relevant Python or Node versions.
 
 ## Steps to reproduce
-1. Start with `npm run demo` (or `python3 servidor.py`)
-2. Navigate to ...
-3. Trigger ...
+1. Start a fresh session with the temporary server or static demo.
+2. Select the demo topic and specify each action.
 
-## Expected behavior
+## Minimal synthetic example
+Use invented data. Omit course material, personal paths, accounts,
+screenshots, databases, credentials and raw logs.
 
-## Actual behavior
+## Expected result
 
-## Console / server output
-```text
-```
+## Actual result
+Summarize any error without private details.

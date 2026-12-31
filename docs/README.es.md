@@ -23,6 +23,38 @@ Para probar los **cursos demo originales bajo licencia MIT** sin escribir una ba
 python3 pruebas/servidor_temporal.py
 ```
 
+### Para estudiantes
+
+Desde la raíz, ejecuta `python3 pruebas/servidor_temporal.py`.
+Si aparece **Ver lista**, ábrela. Elige **Cálculo y Funciones (Demo)**
+→ **Transformaciones en el plano** → **Abrir práctica**.
+En el ejercicio de ordenar pasos mueve uno, usa **Pista**, elige
+**Resuelto** y pulsa **Registrar intento**. Recarga y abre **Progreso**
+(en móvil está en **Menú**). Debe figurar un tema resuelto. Al cerrar
+el servidor temporal se descarta la sesión. Para conservar el progreso
+ejecuta `python3 servidor.py --open`. El botón **EN** cambia los controles
+principales y conserva los textos del curso.
+
+### Para docentes
+
+Prueba con dos tarjetas locales desde la raíz del clon en una terminal POSIX.
+El primer comando de Python crea un archivo tabulado y el segundo verifica
+que se puede volver a leer.
+
+```bash
+mkdir -p data
+ejemplo=$(mktemp -d ./data/demo.XXXXXX)
+printf '2 + 3,5\n3 × 4,12\n' > "$ejemplo/pares.csv"
+python3 herramientas/tarjetas.py "$ejemplo/pares.csv" --origen csv --destino quizlet --salida "$ejemplo/pares.tsv"
+python3 herramientas/tarjetas.py "$ejemplo/pares.tsv" --origen quizlet --destino csv
+```
+
+Ambos deben indicar `2 tarjetas válidas`. La prueba funciona sin cuenta
+y deja el catálogo intacto. La [guía de autoría](AUTHORING.md) explica
+cómo convertir una nota Markdown, validar paquetes e intercambiar texto
+con Anki y Quizlet. Consulta [cómo usar un wheel local](ARCHITECTURE.md)
+o [cómo informar de un problema reproducible](../CONTRIBUTING.md).
+
 ## Cursos demo incluidos
 
 - **Cálculo y Funciones (`CALC`):** 3 temas en Markdown, 187 expresiones KaTeX validadas, gráficas declarativas (`plano-sonda`, `transformaciones`, `racional-asintotas`), ejercicio de ordenamiento de pasos (**Parsons**), 3 variantes (`Guiado`, `Práctica`, `Examen`) y hoja de consulta A4 imprimible.
@@ -43,6 +75,7 @@ npm run test:unit
 npm run test:e2e
 npm run check:privacy
 npm run test:print  # Chromium + poppler-utils
+npm run build:pages && npm run test:pages && npm run test:matrix
 ```
 
 ## Biblioteca PDF opcional y zona horaria

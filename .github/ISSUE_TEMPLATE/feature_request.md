@@ -1,17 +1,18 @@
 ---
 name: Feature request
-about: Suggest an improvement grounded in a real study workflow
+about: Suggest an improvement grounded in a study workflow
 title: "[Feature] "
 labels: enhancement
 ---
 
-## Study problem to solve
-Describe the friction or limitation in your current review/authoring workflow.
+## Current workflow
+Release or Git revision, mode, interface language and steps that cause friction.
 
-## Proposed solution
+## Minimal synthetic example
+Describe a made-up scenario using a demo topic. Omit personal data, private
+notes, course files, credentials, screenshots and logs.
 
-## Alternatives considered
+## Expected result and how it would help
 
-## Offline / accessibility considerations
-- Works offline without external CDNs?
-- Works on keyboard and mobile (`375×812`)?
+## Alternatives, offline use and accessibility
+How could a keyboard or mobile user complete this task?

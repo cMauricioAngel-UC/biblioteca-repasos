@@ -3,6 +3,11 @@
 window.idiomaUI = (() => {
   const pares = {
     "Mis cursos": "My courses",
+    "Estudiar tema": "Study topic",
+    "Abrir práctica": "Open practice",
+    "Ver lámina": "View sheet",
+    "[ Objetivo ]": "[ Goal ]",
+    "[ Prerrequisitos ]": "[ Prerequisites ]",
     "Menú": "Menu",
     "Temas": "Topics",
     "Práctica": "Practice",
@@ -207,7 +212,7 @@ window.idiomaUI = (() => {
   const controles = [
     ".skip", "#menu", "#nav", "#nav a", "#loading", "#loading button", "#load-status",
     "#load-status button", "#aviso-demo span", "#aviso-demo button", ".stage.home #titulo", ".stage.catalog #titulo", ".mapa-titulo",
-    "#back", "#quick-open", "#show-list", "#resume .label", "#gesture", "#count",
+    "#study", "#open-practice", "#sheet", ".info .label", "#back", "#quick-open", "#show-list", "#resume .label", "#gesture", "#count",
     "#course-progress", "#course-resume", "#current-week", "#course-views", "#course-views a",
     "#course-views span", "#course-links > *", "#study-paths span", "#quick-filter",
     "#quick-filter button", "#all", ".unit-code", "#course-panel .progress", ".week h3",
