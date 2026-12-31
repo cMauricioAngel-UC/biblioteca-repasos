@@ -14,7 +14,8 @@
     "check:demo": "python3 herramientas/compilar-curso.py contenido/cursos/demo-calculo --check --emit-manifest && python3 herramientas/compilar-curso.py contenido/cursos/demo-vectores --check --emit-manifest && node herramientas/excalidraw/compilar-mapa.mjs --all",
     "test:unit": "python3 -m unittest discover -s pruebas -p \"test_*.py\" -v",
     "test:e2e": "playwright test --project=desktop --project=mobile",
-    "test": "npm run check:demo && npm run test:unit && npm run test:e2e"
+    "test": "npm run check:demo && npm run test:unit && npm run test:e2e",
+    "check:privacy": "python3 herramientas/privacidad.py"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
