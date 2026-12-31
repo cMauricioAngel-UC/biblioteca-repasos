@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biblioteca-repasos"
+version = "0.5.0"
+description = "Local study library with interactive lessons, practice, and printable sheets"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = []
+
+[project.scripts]
+biblioteca-repasos = "biblioteca_repasos.servidor:main"
+
+[project.urls]
+Repository = "https://github.com/cMauricioAngel-UC/biblioteca-repasos"

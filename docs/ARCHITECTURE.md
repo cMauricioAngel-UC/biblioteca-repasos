@@ -111,3 +111,13 @@ el estado en `$XDG_DATA_HOME/biblioteca-repasos` (por defecto bajo
 `BIBLIOTECA_DATOS` con una carpeta privada. Contendrá la base, la
 configuración opcional `libros.json` y `libros/`. La opción `--database`
 tiene prioridad para SQLite. Ninguna base se mueve al cambiar de perfil.
+
+### Construir la distribución
+
+Desde un clon limpio con Python 3.11 o posterior y el paquete de desarrollo
+[build](https://build.pypa.io/), ejecuta `python -m build`. La distribución
+fuente contiene el inventario de lectura `herramientas/distribucion.txt`.
+El wheel incluye el servidor, la interfaz, los avisos de licencia y el
+catálogo compilado con sus recursos. La autoría y la construcción de mapas
+requieren el clon, Node 24 y `npm ci`. La lectura instalada funciona sin
+npm y sin dependencias Python adicionales.
