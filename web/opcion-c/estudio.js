@@ -320,6 +320,7 @@ async function openStudy(course, topic, progress, catalog) {
     <div class="presentacion"><div><h1 id="titulo" tabindex="-1">${html(short(topic))}</h1>
       ${topic.goal && !editorial ? `<p>${html(topic.goal)}</p>` : ""}</div>
       ${editorial ? `<a class="accion" href="${workshop()}">Ir a práctica${icon("flecha")}</a>` : ""}
+      <button type="button" class="tarjeta-ctx-btn" id="study-create-card">Crear tarjeta</button>
       <a class="pizarra" href="${workshop(null, true)}">${icon("lapiz")} Abrir pizarra ${icon("abrir")}</a>
     </div>
     ${tabs.map(([key]) => `<section id="panel-${key}" role="tabpanel" tabindex="0" aria-labelledby="tab-${key}" hidden></section>`).join("")}
@@ -532,6 +533,28 @@ async function openStudy(course, topic, progress, catalog) {
     }
     for (const node of main.querySelectorAll("[data-icono]"))
       node.replaceWith(createIcon(node.dataset.icono, node.className));
+    const studyCardBtn = el("study-create-card");
+    if (studyCardBtn && window.TarjetasContexto) {
+      studyCardBtn.onclick = () => {
+        const currentStep = theorySteps[step] || theorySteps[0] || null;
+        const stepTitle = currentStep?.title || short(topic);
+        const bodyRaw = Array.isArray(currentStep?.body) ? currentStep.body[0] : (guide[step] || "");
+        const anchor = currentStep?.id && /^[a-zA-Z0-9_-]{1,120}$/.test(currentStep.id)
+          ? currentStep.id
+          : (editorial && stepsCount ? "paso-" + (step + 1) : "");
+        TarjetasContexto.abrirCompositor({
+          courseId: course.id,
+          courseLabel: course.code || course.name,
+          topicId: topic.id,
+          topicTitle: topic.title,
+          sourceKind: "theory",
+          sourceAnchor: anchor,
+          createdWithHelp: false,
+          suggestedFront: stepTitle ? `¿Qué establece «${stepTitle}»?` : short(topic),
+          suggestedBack: topic.keyFact || bodyRaw || "",
+        });
+      };
+    }
     choose(initialSection, false, false);
     if (hasHash) {
       const applyHash = (tries) => {

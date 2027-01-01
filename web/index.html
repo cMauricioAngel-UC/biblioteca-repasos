@@ -34,11 +34,13 @@
   <link rel="stylesheet" href="/web/biblioteca.css?v=20261228">
   <link rel="stylesheet" href="/web/secciones.css?v=20261228">
   <link rel="stylesheet" href="/web/compartido/cabecera.css?v=20261228">
+  <link rel="stylesheet" href="/web/compartido/tarjetas.css?v=20261228">
 
   <script defer src="/web/vendor/katex/katex.min.js"></script>
   <script defer src="/web/compartido/matematica.js?v=20261228"></script>
   <script defer src="/web/compartido/cabecera.js?v=20261228"></script>
   <script defer src="/web/compartido/nombres.js?v=20261228"></script>
+  <script defer src="/web/compartido/tarjetas.js?v=20261228"></script>
   <script defer src="/web/movimiento.js?v=20261228"></script>
   <script defer src="/web/biblioteca.js?v=20261228"></script>
   <script defer src="/web/automatas.js?v=20261228"></script>
@@ -130,6 +132,7 @@
                   <button type="button" id="expand-work" class="tool-link" aria-pressed="false" hidden>Ampliar taller</button>
                   <button type="button" class="focus-button" id="focus-toggle" aria-pressed="true">Concentración</button>
                   <button type="button" class="tool-link copy-trigger" id="copy-link"><span class="copy-idle">Copiar enlace del bloque</span><span class="copy-done">Copiado</span></button>
+                  <button type="button" class="tool-link" id="options-create-card">Crear tarjeta de repaso</button>
                   <button type="button" class="tool-link" id="fresh-attempt">Nuevo intento en blanco</button>
                 </div>
               </details>
@@ -211,6 +214,7 @@
                     </details>
                     <p id="help-empty" hidden>Este bloque aún no tiene ayudas.</p>
                   </div>
+                  <button type="button" id="help-create-card" class="tool-link card-context-btn">Crear tarjeta de repaso</button>
                 </section>
 
                 <section class="rail-section" id="panel-registro" aria-labelledby="registro-heading">
@@ -278,6 +282,7 @@
                   </div>
                   <div class="post-attempt-actions">
                     <button type="button" id="review-solution" class="tool-link" hidden>Comparar con la solución</button>
+                    <button type="button" id="attempt-create-card" class="tool-link" hidden>Crear tarjeta de repaso</button>
                     <button type="button" id="next-pending" class="small-button" hidden>Siguiente pendiente</button>
                   </div>
                   <details class="reference compare" id="compare">
@@ -398,6 +403,7 @@
             <ol id="review-schedule" start="2" aria-label="Siguientes repasos" hidden></ol>
           </section>
         </div>
+        <section id="contextual-cards" class="contextual-cards" aria-labelledby="cards-title"></section>
         <section class="error-journal" aria-labelledby="errors-title">
           <h2 id="errors-title">Errores activos</h2>
           <div class="journal-filters">

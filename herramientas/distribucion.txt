@@ -18,6 +18,8 @@ web/compartido/nombres.js
 web/compartido/pizarra.css
 web/compartido/pizarra.js
 web/compartido/rutas.js
+web/compartido/tarjetas.css
+web/compartido/tarjetas.js
 web/compartido/transporte.js
 web/editor.js
 web/editorial/atlas.js

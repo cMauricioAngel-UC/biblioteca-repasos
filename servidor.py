@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import gzip
 try:
     import brotli
 except ImportError:
     brotli = None
 import hashlib
+import io
 import json
 import mimetypes
 import os
@@ -19,7 +21,7 @@ import threading
 import unicodedata
 import webbrowser
 from uuid import UUID, uuid4
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, parse_qs
@@ -76,6 +78,25 @@ ERROR_CAUSES = {
     "calculo": "Cálculo / signo",
     "planteamiento": "Planteamiento",
     "formula": "Fórmula",
+}
+CARD_SOURCE_KINDS = ("theory", "practice", "error")
+CARD_RATINGS = ("again", "hard", "good", "easy")
+CARD_EVIDENCE_KINDS = (
+    "autonomous",
+    "with_hint",
+    "theory_consulted",
+    "solution_revealed",
+    "conceptual_error",
+    "procedural_error",
+    "omitted",
+)
+CARD_EXPORT_FORMATS = {"csv": ",", "tsv": "\t", "anki": "\t", "quizlet": "\t"}
+CARD_ANKI_DIRECTIVES = ("#separator:tab", "#html:false")
+CARD_EXPORT_META = {
+    "csv": ("text/csv; charset=utf-8", "csv"),
+    "tsv": ("text/tab-separated-values; charset=utf-8", "tsv"),
+    "anki": ("text/plain; charset=utf-8", "txt"),
+    "quizlet": ("text/tab-separated-values; charset=utf-8", "tsv"),
 }
 MAX_BODY = 1_000_000
 MAX_SCENE_BYTES = 16_000_000
@@ -598,7 +619,54 @@ def connect(db_path: Path) -> sqlite3.Connection:
             external INTEGER NOT NULL CHECK(external IN (0,1)),
             tracked INTEGER NOT NULL CHECK(tracked IN (0,1))
         );
+        CREATE TABLE IF NOT EXISTS review_cards (
+            id TEXT PRIMARY KEY,
+            course_id TEXT NOT NULL,
+            topic_id TEXT NOT NULL,
+            variant_id TEXT NOT NULL DEFAULT '',
+            variant_label TEXT NOT NULL DEFAULT '',
+            part_key TEXT NOT NULL DEFAULT '',
+            source_kind TEXT NOT NULL CHECK(source_kind IN ('theory','practice','error')),
+            source_anchor TEXT NOT NULL DEFAULT '',
+            error_cause TEXT NOT NULL DEFAULT '',
+            error_attempt_id INTEGER,
+            front TEXT NOT NULL,
+            back TEXT NOT NULL,
+            created_with_help INTEGER NOT NULL DEFAULT 0 CHECK(created_with_help IN (0,1)),
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            archived INTEGER NOT NULL DEFAULT 0 CHECK(archived IN (0,1)),
+            due_day TEXT NOT NULL,
+            interval_days INTEGER NOT NULL DEFAULT 0,
+            streak INTEGER NOT NULL DEFAULT 0,
+            lapses INTEGER NOT NULL DEFAULT 0,
+            last_rating TEXT NOT NULL DEFAULT '',
+            last_reviewed_at TEXT NOT NULL DEFAULT '',
+            scheduler_mode TEXT NOT NULL DEFAULT 'classic'
+        );
+        CREATE INDEX IF NOT EXISTS idx_review_cards_topic
+            ON review_cards(topic_id, archived);
+        CREATE INDEX IF NOT EXISTS idx_review_cards_due
+            ON review_cards(archived, due_day);
+        CREATE TABLE IF NOT EXISTS card_reviews (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            review_id TEXT UNIQUE,
+            card_id TEXT NOT NULL REFERENCES review_cards(id) ON DELETE CASCADE,
+            at TEXT NOT NULL,
+            study_day TEXT NOT NULL,
+            rating TEXT NOT NULL CHECK(rating IN ('again','hard','good','easy')),
+            evidence TEXT NOT NULL DEFAULT 'autonomous' CHECK(evidence IN (
+                'autonomous','with_hint','theory_consulted','solution_revealed',
+                'conceptual_error','procedural_error','omitted'
+            )),
+            counts_as_mastery INTEGER NOT NULL DEFAULT 0 CHECK(counts_as_mastery IN (0,1)),
+            interval_days INTEGER NOT NULL DEFAULT 1,
+            due_day TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_card_reviews_card
+            ON card_reviews(card_id, id);
     """)
+    db.execute("PRAGMA foreign_keys = ON")
     attachment_columns = {row[1] for row in db.execute("PRAGMA table_info(book_attachments)")}
     if "unused_at" not in attachment_columns:
         db.execute("ALTER TABLE book_attachments ADD COLUMN unused_at TEXT")
@@ -1006,6 +1074,201 @@ def response_lines(value: str) -> list[str]:
     return [f"{fence}text", value, fence, ""]
 
 
+def _validate_card_text(value, label, *, required=True, max_len=4000):
+    if not isinstance(value, str):
+        raise ValueError(f"{label} debe ser texto.")
+    cleaned = value.strip()
+    if required and not cleaned:
+        raise ValueError(f"{label} no puede estar vacío.")
+    if len(cleaned) > max_len:
+        raise ValueError(f"{label} supera el máximo de {max_len} caracteres.")
+    return cleaned
+
+
+def validate_card_fields(event: dict) -> dict:
+    if "path" in event or "filePath" in event or "ruta" in event:
+        raise ValueError("No se admiten rutas del sistema de archivos en las tarjetas.")
+    front = _validate_card_text(event.get("front", ""), "La pregunta", required=True, max_len=4000)
+    back = _validate_card_text(event.get("back", ""), "La respuesta", required=True, max_len=4000)
+    source_kind = event.get("sourceKind", "practice")
+    if source_kind not in CARD_SOURCE_KINDS:
+        raise ValueError("Origen de tarjeta inválido.")
+    variant_id = _validate_card_text(event.get("variantId", ""), "variantId", required=False, max_len=80)
+    variant_label = _validate_card_text(event.get("variantLabel", ""), "variantLabel", required=False, max_len=120)
+    part_key = _validate_card_text(event.get("partKey", ""), "partKey", required=False, max_len=20)
+    source_anchor = _validate_card_text(event.get("sourceAnchor", ""), "sourceAnchor", required=False, max_len=120)
+    if source_anchor and not re.fullmatch(r"[a-zA-Z0-9_-]{1,120}", source_anchor):
+        raise ValueError("Ancla de origen inválida.")
+    error_cause = event.get("errorCause", "")
+    if error_cause is None:
+        error_cause = ""
+    if not isinstance(error_cause, str) or (error_cause and error_cause not in ERROR_CAUSES):
+        raise ValueError("Causa de error inválida.")
+    error_attempt_id = event.get("errorAttemptId")
+    if error_attempt_id is not None and (type(error_attempt_id) is not int or error_attempt_id <= 0):
+        raise ValueError("errorAttemptId inválido.")
+    created_with_help = event.get("createdWithHelp", False)
+    if not isinstance(created_with_help, bool):
+        raise ValueError("createdWithHelp debe ser booleano.")
+    return {
+        "front": front,
+        "back": back,
+        "sourceKind": source_kind,
+        "variantId": variant_id,
+        "variantLabel": variant_label,
+        "partKey": part_key,
+        "sourceAnchor": source_anchor,
+        "errorCause": error_cause,
+        "errorAttemptId": error_attempt_id,
+        "createdWithHelp": created_with_help,
+    }
+
+
+def next_card_schedule(today_iso: str, *, streak: int, lapses: int, rating: str, evidence: str):
+    if rating not in CARD_RATINGS:
+        raise ValueError("Valoración inválida.")
+    if evidence not in CARD_EVIDENCE_KINDS:
+        raise ValueError("Tipo de evidencia inválido.")
+    base_day = date.fromisoformat(today_iso)
+    if evidence != "autonomous" or rating == "again":
+        counts_as_mastery = False
+        next_streak = 0
+        if rating == "again" or evidence in ("conceptual_error", "procedural_error", "omitted"):
+            interval_days = 1
+        else:
+            interval_days = 2
+        next_lapses = lapses + (1 if rating == "again" else 0)
+    elif rating == "hard":
+        counts_as_mastery = False
+        next_streak = streak
+        interval_days = 2
+        next_lapses = lapses
+    elif rating == "good":
+        counts_as_mastery = True
+        next_streak = min(3, streak + 1)
+        interval_days = (2, 4, 10, 21)[next_streak]
+        next_lapses = lapses
+    else:  # easy
+        counts_as_mastery = True
+        next_streak = min(3, streak + 1)
+        interval_days = (4, 7, 16, 35)[next_streak]
+        next_lapses = lapses
+    due_day_iso = (base_day + timedelta(days=interval_days)).isoformat()
+    return interval_days, due_day_iso, next_streak, next_lapses, counts_as_mastery
+
+
+def validate_cards_export(pairs, formato: str):
+    if formato not in CARD_EXPORT_FORMATS:
+        raise ValueError("Formato de exportación inválido.")
+    vistos = set()
+    preguntas = {}
+    for n, par in enumerate(pairs, 1):
+        if len(par) != 2:
+            raise ValueError(f"Fila {n}: se requieren dos campos")
+        for campo in par:
+            if not isinstance(campo, str) or not campo.strip():
+                raise ValueError(f"Fila {n}: campo vacío")
+            if campo.lstrip().startswith(("=", "+", "-", "@")) or campo.startswith(("\t", "\r", "\n")):
+                raise ValueError(f"Fila {n}: posible fórmula de hoja de cálculo. Usa delimitadores de matemáticas.")
+            if formato == "quizlet" and any(c in campo for c in "\t\r\n"):
+                raise ValueError(f"Fila {n}: tabulación o salto incompatible con Quizlet")
+        clave_par = (par[0], par[1])
+        if clave_par in vistos:
+            raise ValueError(f"Fila {n}: tarjeta duplicada")
+        if formato == "anki":
+            if par[0].lstrip().startswith("#"):
+                raise ValueError(f"Fila {n}: posible directiva de Anki")
+            pregunta = par[0].replace("\r\n", " ").replace("\n", " ").replace("\r", " ")
+            clave = unicodedata.normalize("NFC", pregunta)
+            if clave in preguntas:
+                raise ValueError(f"Fila {n}: pregunta de Anki repetida en la fila {preguntas[clave]}")
+            preguntas[clave] = n
+        vistos.add(clave_par)
+    if not vistos:
+        raise ValueError("Sin tarjetas")
+
+
+def format_cards_export(pairs, formato: str) -> str:
+    validate_cards_export(pairs, formato)
+    buf = io.StringIO(newline="")
+    if formato == "anki":
+        buf.write("\n".join(CARD_ANKI_DIRECTIVES) + "\n")
+    writer = csv.writer(
+        buf,
+        delimiter=CARD_EXPORT_FORMATS[formato],
+        quotechar=None if formato == "quizlet" else '"',
+        quoting=csv.QUOTE_NONE if formato == "quizlet" else csv.QUOTE_ALL,
+    )
+    writer.writerows(pairs)
+    return buf.getvalue()
+
+
+def cards_snapshot(
+    db: sqlite3.Connection,
+    *,
+    course_id: str | None = None,
+    topic_id: str | None = None,
+    include_archived: bool = False,
+) -> dict:
+    today_iso = study_day(utc_now())
+    today_date = date.fromisoformat(today_iso)
+    clauses = []
+    params = []
+    if not include_archived:
+        clauses.append("c.archived = 0")
+    if course_id:
+        clauses.append("c.course_id = ?")
+        params.append(course_id)
+    if topic_id:
+        clauses.append("c.topic_id = ?")
+        params.append(topic_id)
+    where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+    rows = db.execute(f"""
+        SELECT c.*,
+               COUNT(r.id) AS review_count,
+               COALESCE(SUM(r.counts_as_mastery), 0) AS mastery_reviews
+        FROM review_cards c
+        LEFT JOIN card_reviews r ON r.card_id = c.id
+        {where}
+        GROUP BY c.id
+        ORDER BY c.archived ASC, c.due_day ASC, c.created_at ASC, c.rowid ASC
+    """, params).fetchall()
+    cards = []
+    for row in rows:
+        due_date = date.fromisoformat(row["due_day"])
+        overdue_days = max(0, (today_date - due_date).days)
+        cards.append({
+            "id": row["id"],
+            "courseId": row["course_id"],
+            "topicId": row["topic_id"],
+            "variantId": row["variant_id"],
+            "variantLabel": row["variant_label"],
+            "partKey": row["part_key"],
+            "sourceKind": row["source_kind"],
+            "sourceAnchor": row["source_anchor"],
+            "errorCause": row["error_cause"],
+            "errorAttemptId": row["error_attempt_id"],
+            "front": row["front"],
+            "back": row["back"],
+            "createdWithHelp": bool(row["created_with_help"]),
+            "createdAt": row["created_at"],
+            "updatedAt": row["updated_at"],
+            "archived": bool(row["archived"]),
+            "dueDay": row["due_day"],
+            "due": row["due_day"] <= today_iso and not bool(row["archived"]),
+            "overdueDays": overdue_days if not bool(row["archived"]) else 0,
+            "intervalDays": row["interval_days"],
+            "streak": row["streak"],
+            "lapses": row["lapses"],
+            "lastRating": row["last_rating"],
+            "lastReviewedAt": row["last_reviewed_at"],
+            "schedulerMode": row["scheduler_mode"],
+            "reviewCount": row["review_count"],
+            "masteryReviews": row["mastery_reviews"],
+        })
+    return {"timeZone": str(STUDY_TZ), "today": today_iso, "cards": cards}
+
+
 def review_markdown(db: sqlite3.Connection, catalog: dict, *, include_book_notes=False) -> str:
     data = snapshot(db)
     titles = {topic['id']: topic.get('title', topic['id']) for item in catalog['collections'] for topic in item['topics']}
@@ -1086,6 +1349,23 @@ def review_markdown(db: sqlite3.Connection, catalog: dict, *, include_book_notes
                     lines.extend([f"Página {page}", "", *response_lines(text)])
         if not has_notes:
             lines.append("No hay sumillas guardadas.")
+    card_data = cards_snapshot(db, include_archived=False)["cards"]
+    if card_data:
+        lines.extend(["", "## Tarjetas de repaso contextuales", ""])
+        for card in card_data:
+            ayuda = " · creada con ayuda (sin dominio autónomo automático)" if card["createdWithHelp"] else ""
+            lines.extend([
+                f"### {titles.get(card['topicId'], card['topicId'])} (`{card['id'][:8]}`)",
+                "",
+                f"Origen: {card['sourceKind']} · Vence: {card['dueDay']}{ayuda}",
+                "",
+                "Pregunta:",
+                "",
+                *response_lines(card["front"]),
+                "Respuesta:",
+                "",
+                *response_lines(card["back"]),
+            ])
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -1504,6 +1784,47 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header("Cache-Control", "no-store")
                 self.end_headers()
                 self.wfile.write(body)
+            elif path == "/api/tarjetas":
+                query = parse_qs(urlsplit(self.path).query)
+                course_id = query.get("curso", [""])[0] or None
+                topic_id = query.get("tema", [""])[0] or None
+                include_archived = query.get("incluir_archivadas", [""])[0] == "1"
+                with self.app["db_lock"]:
+                    data = cards_snapshot(
+                        self.app["db"],
+                        course_id=course_id,
+                        topic_id=topic_id,
+                        include_archived=include_archived,
+                    )
+                self._json(200, data)
+            elif path == "/api/tarjetas/exportar":
+                query = parse_qs(urlsplit(self.path).query)
+                formato = query.get("formato", ["anki"])[0].lower()
+                if formato not in CARD_EXPORT_FORMATS:
+                    self._error(400, "Formato inválido. Usa anki, quizlet, csv o tsv.")
+                    return
+                course_id = query.get("curso", [""])[0] or None
+                card_id = query.get("id", [""])[0] or None
+                with self.app["db_lock"]:
+                    rows = cards_snapshot(self.app["db"], course_id=course_id, include_archived=False)["cards"]
+                if card_id:
+                    rows = [r for r in rows if r["id"] == card_id]
+                pairs = [(r["front"], r["back"]) for r in rows]
+                try:
+                    text = format_cards_export(pairs, formato)
+                except ValueError as exc:
+                    self._error(422, str(exc))
+                    return
+                body = text.encode("utf-8")
+                ctype, ext = CARD_EXPORT_META[formato]
+                self.send_response(200)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Content-Disposition", f'attachment; filename="tarjetas-{formato}.{ext}"')
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(body)
             elif path == "/" or path.startswith("/web/"):
                 rel = "opcion-c/index.html" if path == "/" else unquote(path[len("/web/"):])
                 self._serve_file(WEB, rel)
@@ -1817,13 +2138,150 @@ class Handler(BaseHTTPRequestHandler):
             result = batch_snapshot(db)
         self._json(200, {"batch": result})
 
+    def _cards_post(self, event):
+        action = event.get("action")
+        if action not in ("create", "update", "delete", "review"):
+            raise ValueError("Acción de tarjeta inválida.")
+        now = utc_now()
+        today_iso = study_day(now)
+        with self.app["db_lock"], self.app["db"] as db:
+            if action == "create":
+                raw_id = event.get("id")
+                if raw_id is None:
+                    card_id = str(uuid4())
+                else:
+                    if not isinstance(raw_id, str):
+                        raise ValueError("id de tarjeta inválido.")
+                    card_id = str(UUID(raw_id))
+                topic_id = event.get("topicId")
+                if not isinstance(topic_id, str) or not topic_id:
+                    raise ValueError("topicId requerido.")
+                course_id = self.app["topic_courses"].get(topic_id)
+                if course_id is None:
+                    row = db.execute("SELECT collection_id FROM custom_topics WHERE id=?", (topic_id,)).fetchone()
+                    if not row:
+                        raise ValueError("El tema no figura en el catálogo.")
+                    course_id = row[0]
+                fields = validate_card_fields(event)
+                existing = db.execute("SELECT * FROM review_cards WHERE id=?", (card_id,)).fetchone()
+                if existing:
+                    same = (
+                        existing["topic_id"] == topic_id
+                        and existing["front"] == fields["front"]
+                        and existing["back"] == fields["back"]
+                        and existing["source_kind"] == fields["sourceKind"]
+                    )
+                    if not same:
+                        self._error(409, "Ya existe otra tarjeta con ese identificador.")
+                        return
+                    status_code = 200
+                else:
+                    db.execute("""
+                        INSERT INTO review_cards(
+                            id, course_id, topic_id, variant_id, variant_label, part_key,
+                            source_kind, source_anchor, error_cause, error_attempt_id,
+                            front, back, created_with_help, created_at, updated_at,
+                            archived, due_day, interval_days, streak, lapses,
+                            last_rating, last_reviewed_at, scheduler_mode
+                        ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,0,?,0,0,0,'','','classic')
+                    """, (
+                        card_id, course_id, topic_id, fields["variantId"], fields["variantLabel"],
+                        fields["partKey"], fields["sourceKind"], fields["sourceAnchor"],
+                        fields["errorCause"], fields["errorAttemptId"], fields["front"], fields["back"],
+                        int(fields["createdWithHelp"]), now, now, today_iso,
+                    ))
+                    status_code = 201
+                data = cards_snapshot(db, include_archived=True)
+                card = next((c for c in data["cards"] if c["id"] == card_id), None)
+                self._json(status_code, {"card": card, "timeZone": data["timeZone"], "today": data["today"]})
+                return
+            raw_id = event.get("id")
+            if not isinstance(raw_id, str) or not raw_id:
+                raise ValueError("id de tarjeta requerido.")
+            card_id = str(UUID(raw_id))
+            row = db.execute("SELECT * FROM review_cards WHERE id=?", (card_id,)).fetchone()
+            if not row:
+                self._error(404, "Tarjeta no encontrada.")
+                return
+            if action == "update":
+                front = _validate_card_text(event.get("front", row["front"]), "La pregunta", required=True, max_len=4000)
+                back = _validate_card_text(event.get("back", row["back"]), "La respuesta", required=True, max_len=4000)
+                archived = row["archived"]
+                if "archived" in event:
+                    if not isinstance(event["archived"], bool):
+                        raise ValueError("archived debe ser booleano.")
+                    archived = int(event["archived"])
+                db.execute(
+                    "UPDATE review_cards SET front=?, back=?, archived=?, updated_at=? WHERE id=?",
+                    (front, back, archived, now, card_id),
+                )
+                data = cards_snapshot(db, include_archived=True)
+                card = next((c for c in data["cards"] if c["id"] == card_id), None)
+                self._json(200, {"card": card, "timeZone": data["timeZone"], "today": data["today"]})
+                return
+            if action == "delete":
+                db.execute("DELETE FROM review_cards WHERE id=?", (card_id,))
+                data = cards_snapshot(db, include_archived=False)
+                self._json(200, {"ok": True, "deletedId": card_id, "timeZone": data["timeZone"], "today": data["today"]})
+                return
+            # action == "review"
+            raw_review_id = event.get("reviewId")
+            if raw_review_id is None:
+                review_id = str(uuid4())
+            else:
+                if not isinstance(raw_review_id, str):
+                    raise ValueError("reviewId inválido.")
+                review_id = str(UUID(raw_review_id))
+            existing_rev = db.execute("SELECT id, card_id FROM card_reviews WHERE review_id=?", (review_id,)).fetchone()
+            if existing_rev:
+                if existing_rev["card_id"] != card_id:
+                    self._error(409, "reviewId pertenece a otra tarjeta.")
+                    return
+                data = cards_snapshot(db, include_archived=True)
+                card = next((c for c in data["cards"] if c["id"] == card_id), None)
+                self._json(200, {"card": card, "idempotent": True, "timeZone": data["timeZone"], "today": data["today"]})
+                return
+            rating = event.get("rating")
+            evidence = event.get("evidence", "autonomous")
+            interval_days, due_day, next_streak, next_lapses, counts_as_mastery = next_card_schedule(
+                today_iso,
+                streak=row["streak"],
+                lapses=row["lapses"],
+                rating=rating,
+                evidence=evidence,
+            )
+            db.execute("""
+                INSERT INTO card_reviews(review_id, card_id, at, study_day, rating, evidence, counts_as_mastery, interval_days, due_day)
+                VALUES(?,?,?,?,?,?,?,?,?)
+            """, (review_id, card_id, now, today_iso, rating, evidence, int(counts_as_mastery), interval_days, due_day))
+            db.execute("""
+                UPDATE review_cards
+                SET due_day=?, interval_days=?, streak=?, lapses=?, last_rating=?, last_reviewed_at=?, updated_at=?
+                WHERE id=?
+            """, (due_day, interval_days, next_streak, next_lapses, rating, now, now, card_id))
+            data = cards_snapshot(db, include_archived=True)
+            card = next((c for c in data["cards"] if c["id"] == card_id), None)
+            self._json(200, {
+                "card": card,
+                "review": {
+                    "reviewId": review_id,
+                    "rating": rating,
+                    "evidence": evidence,
+                    "countsAsMastery": counts_as_mastery,
+                    "intervalDays": interval_days,
+                    "dueDay": due_day,
+                },
+                "timeZone": data["timeZone"],
+                "today": data["today"],
+            })
+
     def do_POST(self):
         if not self._local_request(): return
         path = urlsplit(self.path).path
         if path == "/api/lectura/adjuntos":
             self._upload_attachment()
             return
-        if path not in ("/api/progreso", "/api/ejercicios", "/api/taller", "/api/tanda", "/api/lectura", "/api/pizarra"):
+        if path not in ("/api/progreso", "/api/ejercicios", "/api/taller", "/api/tanda", "/api/lectura", "/api/pizarra", "/api/tarjetas"):
             self._error(404, "Ruta no encontrada.")
             return
         if self.headers.get_content_type() != "application/json":
@@ -1831,6 +2289,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             event = self._body(MAX_SCENE_BYTES if path in ("/api/taller", "/api/lectura", "/api/pizarra") else MAX_BODY)
+            if path == "/api/tarjetas":
+                self._cards_post(event)
+                return
             if path == "/api/pizarra":
                 topic, board_id = event.get("topicId"), event.get("boardId")
                 if not isinstance(topic, str) or not isinstance(board_id, str):
