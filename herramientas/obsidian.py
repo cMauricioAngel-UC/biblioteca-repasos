@@ -3,8 +3,10 @@ import argparse
 import json
 from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 
 LINK = re.compile(r"(!?)\[\[([^\]\n]+)\]\]")
+PROPIEDADES_OMITIDAS = "Propiedades omitidas"
 
 
 def convertir(nota, ficha):
@@ -31,7 +33,7 @@ def convertir(nota, ficha):
 
     for i, linea in enumerate(nota.lstrip("\ufeff").splitlines()):
         if i == 0 and linea == "---":
-            avisos.append("Propiedades omitidas")
+            avisos.append(PROPIEDADES_OMITIDAS)
             propiedades = True
             continue
         if propiedades:
@@ -80,15 +82,56 @@ def convertir(nota, ficha):
     return texto, avisos, pendientes
 
 
-def importar(nota, ficha, salida):
+def leer(nota, ficha):
     datos = json.loads(ficha.read_text(encoding="utf-8-sig"))
+    if not isinstance(datos, dict) or not all(isinstance(datos.get(k, {}), dict)
+                                              for k in ("meta", "sources", "enlaces")):
+        raise ValueError("La ficha debe ser un objeto JSON con meta, sources y enlaces como objetos.")
+    referencias = datos.get("meta", {}).get("sourceRef", [])
+    if not isinstance(referencias, list) or not all(isinstance(r, dict) for r in referencias):
+        raise ValueError("meta.sourceRef debe ser una lista de referencias.")
     texto, avisos, pendientes = convertir(nota.read_text(encoding="utf-8-sig"), datos)
+    return datos, texto, avisos, pendientes
+
+
+def importar(nota, ficha, salida):
+    datos, texto, avisos, pendientes = leer(nota, ficha)
     salida.mkdir(parents=True, exist_ok=False)
     nombre = "borrador.md" if pendientes else "tema.md"
     (salida/nombre).write_text(texto, encoding="utf-8")
     (salida/"fuentes.json").write_text(json.dumps(datos.get("sources", {}), ensure_ascii=False, indent=2),
                                         encoding="utf-8")
     return {"archivo":nombre, "avisos":avisos, "pendientes":pendientes}
+
+
+def previsualizar(nota):
+    """Compilar una sola nota, sin instalarla ni asignarle una licencia."""
+    from herramientas import paquetes
+
+    if nota.suffix.lower() != ".md" or not nota.is_file():
+        raise ValueError("Selecciona un archivo Markdown .md existente.")
+    ficha = nota.with_suffix(".json")
+    if not ficha.is_file():
+        raise ValueError("Falta la ficha .json junto a la nota, con el mismo nombre.")
+    datos, texto, avisos, pendientes = leer(nota, ficha)
+    if pendientes:
+        raise ValueError("Borrador incompleto. Revisa " + ", ".join(pendientes) + ".")
+    if any(aviso != PROPIEDADES_OMITIDAS for aviso in avisos):
+        raise ValueError("Revisa los enlaces de la ficha y sustituye las incrustaciones por texto.")
+    curso = dict(schemaVersion=2, collectionId="vista-previa", course="NOTA",
+                 title="Vista previa", description="Nota temporal",
+                 units=[dict(number=datos["meta"]["unit"], title="Nota")],
+                 weeks=["tema.md"], sources=datos["sources"])
+    paquete = dict(version=1, origen="temporal", licencia="Sin declarar", recursos=[], dependencias={})
+    with TemporaryDirectory() as tmp:
+        raiz = Path(tmp).resolve()
+        origen = raiz / "nota"
+        origen.mkdir()
+        (origen / "tema.md").write_text(texto, encoding="utf-8")
+        for nombre, objeto in (("curso.json", curso), ("paquete.json", paquete)):
+            (origen / nombre).write_text(json.dumps(objeto), encoding="utf-8")
+        resultado, _ = paquetes.preparar(origen, raiz, {"collections": []})
+    return resultado, avisos
 
 
 if __name__ == "__main__":

@@ -45,6 +45,19 @@ principales y conserva los textos del curso.
 
 ### Para docentes
 
+**Prueba una nota como estudiante.** Desde un clon actualizado de `main`,
+con Python 3.11+ y Node.js 24 para validar las fórmulas, ejecuta lo siguiente.
+
+```bash
+python3 pruebas/servidor_temporal.py --nota pruebas/ejemplos/doble.md
+```
+
+En **El doble**, pulsa **Ir a práctica**. Escribe `6`, elige **Resuelto** y
+pulsa **Registrar intento** y **Comparar con la solución**. Cierra con
+Ctrl+C para descartar la sesión. [Edita una copia de la nota y su ficha](AUTHORING.md#vista-previa-de-una-nota)
+para probar otro ejercicio. Esta vista previa solo se ofrece desde el clon.
+
+**Intercambia tarjetas.**
 Prueba con dos tarjetas locales desde la raíz del clon en una terminal POSIX.
 El primer comando de Python crea un archivo tabulado y el segundo verifica
 que se puede volver a leer.

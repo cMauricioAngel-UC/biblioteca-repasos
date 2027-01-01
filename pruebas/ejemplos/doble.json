@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "id": "doble",
+    "unit": 1,
+    "week": 1,
+    "points": 1,
+    "goal": "Calcular el total en dos grupos iguales.",
+    "keyFact": "El doble de un valor se obtiene sumándolo consigo mismo.",
+    "sourceRef": [
+      {
+        "sourceId": "ejemplo",
+        "rango": "Dos grupos iguales",
+        "cita": "El doble de un valor se obtiene sumándolo consigo mismo."
+      }
+    ]
+  },
+  "sources": {
+    "ejemplo": {"tipo": "local", "archivo": "doble.md", "etiqueta": "El doble, ejemplo original"}
+  },
+  "enlaces": {"Número": "número"}
+}

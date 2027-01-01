@@ -61,7 +61,7 @@ servidor.py (127.0.0.1, Python stdlib + SQLite WAL)
 
 ## Testing & CI
 
-- `pruebas/servidor_temporal.py` starts the real server with an in-memory SQLite database (`:memory:`), leaving zero files on disk.
+- `pruebas/servidor_temporal.py` starts the real server with an in-memory SQLite database (`:memory:`). With [`--nota`](AUTHORING.md#vista-previa-de-una-nota), it compiles a single topic in a temporary directory, then serves it with a separate, empty book profile. Stopping the server discards the attempts.
 - `pruebas/test_servidor.py` & `pruebas/test_compilador.py` use stdlib `unittest`.
 - `pruebas/demo-e2e.spec.mjs` runs Playwright + `@axe-core/playwright` on desktop (`1440×900`) and mobile (`375×812`).
 - `.github/workflows/ci.yml` executes compiler drift checks, map compilation, unit tests, and E2E/accessibility checks on every push and pull request.

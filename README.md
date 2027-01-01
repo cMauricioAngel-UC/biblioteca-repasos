@@ -49,6 +49,19 @@ use `python3 servidor.py --open`. Course content stays in Spanish.
 
 ### For teachers
 
+**Try a note as a student.** From a current checkout of `main`, with Python
+3.11+ and Node.js 24 for the math check, run the following command.
+
+```bash
+python3 pruebas/servidor_temporal.py --nota pruebas/ejemplos/doble.md
+```
+
+In **El doble**, select **Ir a práctica**. Enter `6`, choose **Resuelto**,
+then **Registrar intento** and **Comparar con la solución**. Stop with
+Ctrl+C to discard the session. [Edit a copy of the note and its JSON file](docs/AUTHORING.md#vista-previa-de-una-nota)
+to try a different exercise. This preview runs from source only.
+
+**Exchange cards.**
 Try a local two-card round trip in a POSIX shell from this checkout.
 The converter writes a new tab-separated file, then reads it back for validation.
 

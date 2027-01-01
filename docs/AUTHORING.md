@@ -134,9 +134,39 @@ ayuda a detectar colisiones, pero no autentica al autor. No publiques el perfil.
 5. Antes de distribuir, una persona revisa exactitud, procedencia, licencia y
    privacidad. La edición manual sigue el mismo proceso sin servicios de IA.
 
+### Vista previa de una nota
+
+Prueba la [nota de ejemplo](../pruebas/ejemplos/doble.md) y su
+[ficha](../pruebas/ejemplos/doble.json) con Python 3.11+ y Node.js 24.
+Desde la raíz de `main`, ejecuta
+`python3 pruebas/servidor_temporal.py --nota pruebas/ejemplos/doble.md`.
+Se abre **El doble**. Si añades `--sin-abrir`, copia en el navegador la
+dirección local que aparece en la terminal.
+
+1. Pulsa **Ir a práctica**. Resuelve el problema y registra el intento.
+   Al comparar con la solución deben aparecer seis lápices. Cierra con Ctrl+C.
+2. Crea una carpeta nueva dentro de `data/`, que Git ignora, y copia allí
+   ambos archivos. En la copia de `doble.md` cambia «tres» por «cuatro»,
+   «seis» por «ocho» y `3+3=6` por `4+4=8`.
+3. Repite el comando con la ruta de la copia. Comprueba que la pregunta
+   cambió, que la solución da ocho y que la sesión empieza sin intentos.
+
+Para otra nota propia usa el mismo nombre base para el Markdown y el JSON.
+Actualiza el ID, el objetivo, la regla, la fuente y la cita. El ejemplo
+convierte el [enlace interno de Obsidian](https://obsidian.md/help/links)
+`[[Número|valor]]` en «valor» porque la ficha declara «Número» en `enlaces`.
+Revisa cualquier aviso sobre propiedades omitidas. Un enlace sin resolver,
+una incrustación o una consigna ausente impiden abrir la vista previa.
+
+El proceso compila un único tema en una carpeta temporal y mantiene los
+intentos en memoria. No instala paquetes ni modifica tus archivos. Usa
+material propio y revisado. El navegador puede recordar la dirección local
+con el ID del tema. Esta función pertenece al clon de `main`. La demo web
+y el paquete v0.5.0 permiten estudiar los ejemplos incluidos.
+
 ### Una nota de Obsidian
 
-Usa `python3 herramientas/obsidian.py nota.md ficha.json data/conversion` con
+Para conservar la conversión usa `python3 herramientas/obsidian.py nota.md ficha.json data/conversion` con
 una carpeta nueva. El primer título de nivel 1 da nombre al tema. Separa la
 teoría de la práctica con `## Consigna` y añade `## Solución` si la tienes.
 La ficha JSON aporta `meta` (ID, semana, unidad, puntos, objetivo, regla y
@@ -145,8 +175,8 @@ destinos conocidos a texto. Las referencias conocidas pasan a texto y se
 respeta el alias. Revisa propiedades omitidas, incrustaciones y enlaces
 pendientes. El conversor no lee otras notas. Copia las entradas revisadas de
 `fuentes.json` a `sources` y agrega `tema.md` a `weeks` en tu paquete.
-Un borrador incompleto no se instala. Hay un ejemplo íntegro en
-[la prueba de conversión](../pruebas/test_obsidian.py).
+Un borrador incompleto no se instala. La [prueba de conversión](../pruebas/test_obsidian.py)
+muestra cómo preparar y validar un paquete a partir de los archivos generados.
 
 ### Tarjetas de texto
 

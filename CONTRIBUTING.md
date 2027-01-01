@@ -33,6 +33,20 @@ npx playwright install chromium
    npm run check:privacy && npm run check:privacy -- --index
    ```
 
+## Trying the project with someone
+
+Ask first and let the participant stop at any time. Use the public examples.
+Give one task before offering help.
+
+- A student can [try the browser demo](https://cmauricioangel-uc.github.io/biblioteca-repasos/),
+  register an attempt, reload and find it again.
+- A teacher can [edit the two-box example](docs/AUTHORING.md#vista-previa-de-una-nota)
+  so each box has four pencils, then check the updated answer in practice.
+
+With permission, note the step they reached, whether they needed help and
+what they expected to happen. Keep names, answers and recordings out of
+reports. Reproduce a problem with the sample before filing a public issue.
+
 ## Issue & PR Guidelines
 
 English and Spanish reports are welcome. Include the release or short Git

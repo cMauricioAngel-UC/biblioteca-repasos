@@ -6,6 +6,49 @@ from herramientas import obsidian, paquetes
 
 
 class Notas(unittest.TestCase):
+    def test_previsualizar_copia_editada(self):
+        ejemplo = Path(__file__).parent / "ejemplos" / "doble.md"
+        with TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            nota, ficha = raiz / "Mi nota.md", raiz / "Mi nota.json"
+            original = ejemplo.read_text(encoding="utf-8")
+            nota.write_text("---\ntags: prueba\n---\n" + original.replace("tres", "cuatro")
+                            .replace("seis", "ocho").replace("3+3=6", "4+4=8"), encoding="utf-8")
+            datos = paquetes.leer(ejemplo.with_suffix(".json"))
+            datos["meta"].update(id="otra-nota", unit=2, week=5)
+            datos["sources"]["ejemplo"]["archivo"] = nota.name
+            ficha.write_text(json.dumps(datos), encoding="utf-8")
+            antes = {p.name:p.read_bytes() for p in raiz.iterdir()}
+            curso, avisos = obsidian.previsualizar(nota)
+            self.assertEqual(avisos, ["Propiedades omitidas"])
+            tema, = curso["topics"]
+            self.assertEqual((tema["id"], tema["unit"], tema["week"]), ("otra-nota", 2, 5))
+            self.assertIn("cuatro lápices", tema["prompt"][0])
+            self.assertIn("4+4=8", tema["solution"][0])
+            self.assertIn("un valor", tema["theory"]["steps"][0]["body"][0])
+            self.assertEqual(antes, {p.name:p.read_bytes() for p in raiz.iterdir()})
+
+    def test_previsualizar_requiere_nota_revisada(self):
+        ejemplo = Path(__file__).parent / "ejemplos" / "doble.md"
+        with TemporaryDirectory() as tmp:
+            nota = Path(tmp) / "ejemplo.md"
+            ficha = nota.with_suffix(".json")
+            nota.write_text("# Prueba", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Falta la ficha"):
+                obsidian.previsualizar(nota)
+            ficha.write_text('{"meta":{"sourceRef":"texto"}}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "lista de referencias"):
+                obsidian.previsualizar(nota)
+            ficha.write_bytes(ejemplo.with_suffix(".json").read_bytes())
+            with self.assertRaisesRegex(ValueError, "consigna"):
+                obsidian.previsualizar(nota)
+            for marca, error in (("[[Otra]]", "enlaces"), ("![[Otra]]", "incrustaciones"),
+                                 (r"$\comandodesconocido$", "KaTeX")):
+                with self.subTest(marca=marca), self.assertRaisesRegex(ValueError, error):
+                    nota.write_text(ejemplo.read_text(encoding="utf-8").replace("[[Número|valor]]", marca),
+                                    encoding="utf-8")
+                    obsidian.previsualizar(nota)
+
     def test_compilar_y_borrador(self):
         with TemporaryDirectory() as tmp:
             raiz = Path(tmp)
