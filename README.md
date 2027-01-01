@@ -16,7 +16,9 @@ Progress stays in this browser. Use **Clear demo** to remove it on a shared devi
 
 ## Local setup
 
-Requires only **Python 3.11+** (no `pip install` needed).
+Requires **Python 3.11+**. For a packaged copy, download the [v0.5.0 wheel and checksums](https://github.com/cMauricioAngel-UC/biblioteca-repasos/releases/tag/v0.5.0) and follow the verification and launch steps in the release notes.
+
+To edit courses or run from source, clone the repository. The server runs without `pip install`.
 
 ```bash
 git clone https://github.com/cMauricioAngel-UC/biblioteca-repasos.git

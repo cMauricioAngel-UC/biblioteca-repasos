@@ -17,4 +17,6 @@ for nombre in recursos:
 
 setup(packages=["biblioteca_repasos"], package_dir={"biblioteca_repasos": "."},
       package_data={"biblioteca_repasos": recursos}, include_package_data=False,
+      # Evitar incluir la cuenta de quien genera la distribución en el TAR.
+      options={"sdist": {"owner": "root", "group": "root"}},
       cmdclass={"build_py": Servidor})

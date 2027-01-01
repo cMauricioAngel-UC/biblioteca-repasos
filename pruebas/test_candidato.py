@@ -32,6 +32,17 @@ class Candidato(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         inspeccionar(miembros(comprimir(tipo,nombre,contenido)))
 
+    def test_rechaza_identidad_del_equipo_en_tar(self):
+        for campo, valor in (("uname", "persona"), ("gname", "grupo"), ("uid", 1001), ("gid", 1001)):
+            with self.subTest(campo=campo):
+                flujo = BytesIO()
+                with tarfile.open(mode="w:gz", fileobj=flujo) as tar:
+                    entrada = tarfile.TarInfo("datos")
+                    setattr(entrada, campo, valor)
+                    tar.addfile(entrada)
+                with self.assertRaisesRegex(ValueError, "propietario"):
+                    inspeccionar(miembros(flujo.getvalue()))
+
     def test_registro(self):
         self.assertEqual(filtrar(b"demo"), b"demo")
         with self.assertRaises(ValueError):

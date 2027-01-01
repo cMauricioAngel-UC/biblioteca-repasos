@@ -124,8 +124,18 @@ npm y sin dependencias Python adicionales.
 
 ### Ejecutar el wheel local
 
-Después de construir, elige un método. Sustituye la versión al cambiar de
-candidato. Si deseas abrir el navegador añade `--open`.
+Puedes construir el wheel o descargarlo junto con `SHA256SUMS` de la
+[versión 0.5.0](https://github.com/cMauricioAngel-UC/biblioteca-repasos/releases/tag/v0.5.0).
+En Linux, para comprobar solo el wheel descargado, abre la carpeta que contiene
+ambos archivos y ejecuta lo siguiente.
+
+```bash
+grep -F '  biblioteca_repasos-0.5.0-py3-none-any.whl' SHA256SUMS | sha256sum --check -
+```
+
+Comprueba que el resultado sea `OK` antes de ejecutarlo. Usa la ruta del wheel
+descargado o la de tu compilación local y elige uno de los dos métodos.
+Si deseas abrir el navegador añade `--open`.
 
 ```bash
 WHEEL="$PWD/dist/biblioteca_repasos-0.5.0-py3-none-any.whl"
@@ -194,7 +204,9 @@ git status --short
 Detenerse ante cambios inesperados o un error. `herramientas.candidato`
 contrasta nombre y versión de npm, lockfile, pyproject, CHANGELOG y metadatos
 Python. Examina el historial disponible, el TAR de HEAD, Pages, wheel y sdist,
-incluidos contenedores ZIP y TAR internos. Compara licencias y recursos con el
+incluidos contenedores ZIP y TAR internos. Rechaza nombres de usuario y grupo
+del equipo de compilación y exige identificadores numéricos neutros en TAR.
+Compara licencias y recursos con el
 clon y rechaza dependencias de ejecución. Se usa para artefactos producidos
 por este proyecto. En CI los comandos de pruebas pasan por
 `herramientas.registro_ci` antes de imprimir. Para revisar un registro guardado

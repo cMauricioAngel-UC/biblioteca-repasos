@@ -37,6 +37,8 @@ def miembros(datos):
     else:
         with tarfile.open(fileobj=flujo, mode="r:*") as tar:
             for item in tar:
+                exigir(item.uid == item.gid == 0 and item.uname in ("", "root")
+                       and item.gname in ("", "root"), "propietario no neutro en TAR")
                 meta = [item.uname, item.gname, item.pax_headers, tar.pax_headers]
                 exigir(not revisar("metadatos", json.dumps(meta, ensure_ascii=False).encode()), "metadatos privados")
                 if item.isdir():

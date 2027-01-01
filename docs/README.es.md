@@ -15,7 +15,9 @@ El progreso queda en este navegador. Si compartes el equipo, pulsa **Borrar demo
 
 ## Inicio local
 
-Solo necesitas **Python 3.11+** (no requiere `pip install`).
+Necesitas **Python 3.11+**. Para usar el paquete, descarga el [wheel y las sumas de la versión 0.5.0](https://github.com/cMauricioAngel-UC/biblioteca-repasos/releases/tag/v0.5.0) y sigue la [guía de verificación y arranque](ARCHITECTURE.md#ejecutar-el-wheel-local).
+
+Para editar cursos o ejecutar desde el código fuente, clona el repositorio. El servidor funciona sin `pip install`.
 
 ```bash
 git clone https://github.com/cMauricioAngel-UC/biblioteca-repasos.git
