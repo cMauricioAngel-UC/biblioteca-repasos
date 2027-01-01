@@ -118,6 +118,8 @@ Para cada nuevo despliegue, verificar la CI del commit, comprobar la URL devuelt
 
 - [x] **P2 · Llevar una consigna revisada a otra herramienta.** [Convertir la nota](AUTHORING.md#de-una-nota-a-una-tarjeta) en una tarjeta de texto. Rechazar soluciones ausentes o duplicadas, directivas no admitidas y preguntas de Anki repetidas. **Evidencia.** `test_tarjetas.py` comprueba ambos perfiles. `python -m pruebas.intercambio_anki` en el entorno de pruebas compara dos notas tras importarlas y exportarlas con el motor de Anki 26.11. Falta verificar las interfaces.
 
+- [x] **P3 · Documentar el origen y el mantenimiento comprobable.** Distinguir los recuerdos y los prototipos privados de la actividad pública en [la historia](STORY.md). Enlazar en [el registro](PROCESS.md#public-maintenance-record) un fallo de CI, su corrección, la ejecución posterior y los cambios tras la primera versión empaquetada. **Evidencia.** Se contrastaron los commits, la prueba fallida en Python 3.11, las ejecuciones posteriores y las dos etiquetas. El seguimiento continúa con cada incidencia real o versión. La duración del mantenimiento y el uso por terceros siguen abiertos.
+
 ## Decisiones de publicación y adopción
 
 Estas verificaciones requieren evidencia externa o revisión humana. Se registran aparte para que el ejecutor pueda distinguir una entrega local de una versión publicada.
