@@ -13,6 +13,8 @@ web/compartido/nombres.js
 web/compartido/pizarra.css
 web/compartido/pizarra.js
 web/compartido/rutas.js
+web/compartido/tarjetas.css
+web/compartido/tarjetas.js
 web/editor.js
 web/editorial/atlas.js
 web/editorial/banco-atlas.js

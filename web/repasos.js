@@ -245,7 +245,15 @@ function updateOverview(registered = false) {
     : started ? "Retomar bloque" : "Practicar este bloque";
   renderErrors(topics);
   renderHistory(topics);
-  if (document.body.dataset.vista === "progreso") void renderArchive();
+  if (document.body.dataset.vista === "progreso") {
+    void renderArchive();
+    void window.TarjetasContexto?.refrescarRepaso?.({
+      catalog,
+      collection,
+      allCourses: reportAll(),
+      focusCards: location.hash === "#tarjetas",
+    });
+  }
   updateComparison();
 }
 
@@ -705,6 +713,7 @@ function selectTopic(topic, navigate) {
     restoreAnswer(drafts.get(topic.id) ?? stateFor(topic.id).draft);
     if (byId("draft-mirror")) byId("draft-mirror").value = draftField.value;
     byId("review-solution").hidden = true;
+    if (byId("attempt-create-card")) byId("attempt-create-card").hidden = !stateFor(topic.id).attempts.length;
     assessment.value = "";
     clearErrorFields();
     updateErrorCauseControls();
@@ -1021,6 +1030,7 @@ async function registerAttempt(event) {
       updateErrorCauseControls();
       byId("attempt-message").classList.add("confirmed");
       byId("review-solution").hidden = !topic.solution?.length;
+      if (byId("attempt-create-card")) byId("attempt-create-card").hidden = false;
       if (finished) pendingSession = false;
     }
   } catch {
@@ -1256,7 +1266,32 @@ function renderErrors(topics) {
         byId("error-feedback").textContent = "No se guardó el cambio. Vuelve a intentarlo.";
       }
     });
-    row.append(text, toggle);
+    const actionsWrap = document.createElement("div");
+    actionsWrap.className = "error-row-actions";
+    if (window.TarjetasContexto) {
+      const cardBtn = makeButton("Crear tarjeta", "tool-link", () => {
+        const owner = ownerOf(topic);
+        TarjetasContexto.abrirCompositor({
+          courseId: owner.id,
+          courseLabel: owner.course || owner.title,
+          topicId: topic.id,
+          topicTitle: topic.title,
+          variantId: attempt.variantId || "",
+          variantLabel: attempt.variantLabel || "",
+          sourceKind: "error",
+          errorCause: detail.cause || "",
+          errorAttemptId: attempt.id,
+          createdWithHelp: true,
+          suggestedFront: detail.failedStep
+            ? `${detail.failedStep} (${topic.shortTitle || topic.title})`
+            : `¿Qué debes verificar en ${topic.shortTitle || topic.title}?`,
+          suggestedBack: detail.preventionRule || topic.keyFact || "",
+        });
+      });
+      actionsWrap.append(cardBtn);
+    }
+    actionsWrap.append(toggle);
+    row.append(text, actionsWrap);
     list.append(row);
   }
   if (!entries.length) {

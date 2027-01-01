@@ -295,7 +295,7 @@ function showRoute() {
     history.replaceState(null, "", "#" + target);
   }
   const library = ["herramientas", "bloques", "recursos-visuales"].includes(target) || target.startsWith("lamina/");
-  const nav = target === "progreso" ? "progreso" : target === "tanda" ? "tanda" : library ? "biblioteca" : "ejercicio";
+  const nav = (target === "progreso" || target === "tarjetas") ? "progreso" : target === "tanda" ? "tanda" : library ? "biblioteca" : "ejercicio";
   document.body.dataset.vista = nav === "ejercicio" ? "practica" : nav;
   for (const link of document.querySelectorAll("[data-nav]")) {
     if (link.dataset.nav === nav) link.setAttribute("aria-current", "page");
@@ -449,6 +449,9 @@ function setupPractice() {
       window.prompt("Copia el enlace del bloque", link);
     }
   };
+  byId("help-create-card")?.addEventListener("click", () => openCardFromPractice("practice"));
+  byId("attempt-create-card")?.addEventListener("click", () => openCardFromPractice("attempt"));
+  byId("options-create-card")?.addEventListener("click", () => openCardFromPractice("practice"));
   byId("backup").onclick = downloadBackup;
   byId("fresh-attempt").onclick = newAttempt;
   byId("retry-work").onclick = () => { const w = widgets.get(visibleTopic); if (w) void saveWidget(w).catch(() => {}); };
@@ -1018,6 +1021,60 @@ function openHistoryComparison(topic, attempt) {
 let activeVariant = null;
 let aidScope = "";
 
+function openCardFromPractice(triggerKind) {
+  if (!selected || !collection || !window.TarjetasContexto) return;
+  const state = stateFor(selected.id);
+  const lastAttempt = state.attempts.at(-1) || null;
+  const hasPendingHelp = Boolean(
+    sessionSolutions.has(selected.id) ||
+    byId("external-aid")?.checked ||
+    (Array.isArray(state.draftHelpEvents) && state.draftHelpEvents.length) ||
+    (Array.isArray(state.helps) && state.helps.length)
+  );
+  const isError = triggerKind === "attempt" && lastAttempt?.status === "reinforce";
+  const lastWasAssisted = triggerKind === "attempt" && lastAttempt &&
+    (lastAttempt.status === "reinforce" || lastAttempt.solutionSeen || lastAttempt.helpExternal ||
+      (Array.isArray(lastAttempt.helpEvents) && lastAttempt.helpEvents.some(e => e.phase === "before")));
+  const createdWithHelp = Boolean(hasPendingHelp || lastWasAssisted || (!lastAttempt && byId("hint-section")?.open) || (!lastAttempt && byId("guide-section")?.open) || (!lastAttempt && solutionSection?.open));
+
+  let front = "";
+  if (activeVariant && Array.isArray(activeVariant.parts) && activeVariant.parts.length) {
+    const part = activeVariant.parts.find(p => p.letter === activePartKey) || activeVariant.parts[0];
+    front = part?.prompt || "";
+  } else if (Array.isArray(selected.prompt) && selected.prompt.length) {
+    front = selected.prompt[0];
+  } else {
+    front = selected.goal || selected.title;
+  }
+  if (isError && lastAttempt?.errorDetail?.failedStep) {
+    front = `${lastAttempt.errorDetail.failedStep} — ${front}`;
+  }
+  let back = "";
+  if (isError && lastAttempt?.errorDetail?.preventionRule) {
+    back = lastAttempt.errorDetail.preventionRule;
+  } else if (activeVariant && Array.isArray(activeVariant.parts) && activeVariant.parts.length) {
+    const part = activeVariant.parts.find(p => p.letter === activePartKey) || activeVariant.parts[0];
+    back = [].concat(part?.aids?.solution || part?.aids?.hint || selected.keyFact || []).join(" ");
+  } else {
+    back = selected.keyFact || [].concat(selected.solution || []).join(" ") || selected.hint || "";
+  }
+  TarjetasContexto.abrirCompositor({
+    courseId: collection.id,
+    courseLabel: collection.course || collection.title,
+    topicId: selected.id,
+    topicTitle: selected.title,
+    variantId: activeVariant?.id || "",
+    variantLabel: activeVariant?.label || "",
+    partKey: activePartKey && activePartKey !== "all" ? activePartKey : "",
+    sourceKind: isError ? "error" : "practice",
+    errorCause: isError ? (lastAttempt?.errorCause || "") : "",
+    errorAttemptId: isError ? (lastAttempt?.id ?? null) : null,
+    createdWithHelp,
+    suggestedFront: front,
+    suggestedBack: back,
+  });
+}
+
 function clearErrorFields() {
   for (const id of ["error-cause", "failed-step", "prevention-rule"]) byId(id).value = "";
 }
@@ -1067,13 +1124,15 @@ function setupVariants(topic) {
     };
     tabs.append(button);
   });
+  const urlVariant = new URLSearchParams(location.search).get("variante");
+  const urlVariantId = urlVariant && variants.some(v => v.id === urlVariant) ? urlVariant : null;
   const pendingVariantId = pendingData?.data?.variantId && variants.some(v => v.id === pendingData.data.variantId)
     ? pendingData.data.variantId : null;
   const savedVariantId = saved?.variantId && variants.some(v => v.id === saved.variantId)
     ? saved.variantId : null;
-  const initialVariantId = pendingVariantId || savedVariantId || variants[0].id;
-  const initialPart = (!pendingVariantId || pendingVariantId === savedVariantId) ? (saved?.part ?? null) : null;
-  chooseVariant(initialVariantId, { remember: false, initialPart });
+  const initialVariantId = pendingVariantId || urlVariantId || savedVariantId || variants[0].id;
+  const initialPart = (!pendingVariantId || pendingVariantId === savedVariantId) && (!urlVariantId || urlVariantId === savedVariantId) ? (saved?.part ?? null) : null;
+  chooseVariant(initialVariantId, { remember: Boolean(urlVariantId), initialPart });
 }
 
 function chooseVariant(id, { remember = false, initialPart = null } = {}) {

@@ -47,6 +47,14 @@ Choose **Cálculo y Funciones (Demo)** → **Transformaciones en el plano**
 Closing the temporary server discards the session. For persistent study
 use `python3 servidor.py --open`. Course content stays in Spanish.
 
+**Review from context.** From any theory page (`Create card`), practice help panel,
+or logged error (`Create review card`), edit the question and answer with live KaTeX
+preview and save. Cards created with help remain marked and do **not** count as
+autonomous mastery. Open **Progress** (or `#tarjetas`) to reveal answers with the
+button or **Space/Enter**, rate recall (`1`–`4`), jump back to the explanation or
+another exercise variant, and export compatible **Anki**, **Quizlet**, **CSV**, or
+**TSV** text files.
+
 ### For teachers
 
 **Try a note as a student.** From a current checkout of `main`, with Python

@@ -1,0 +1,507 @@
+/* Tarjetas contextuales: mismo sistema editorial cálido y WCAG 2.2 AA. */
+.tarjeta-ctx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--filete, #DDD8CE);
+  background: var(--papel, #FAF9F6);
+  color: var(--enlace, #1E3A5F);
+  font: 500 0.875rem/1 "IBM Plex Sans", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta-ctx-btn:hover {
+    border-color: var(--enlace, #1E3A5F);
+    background: var(--papel-secundario, #F2F0E8);
+  }
+}
+
+.tarjeta-ctx-btn:focus-visible {
+  outline: 2px solid var(--enlace, #1E3A5F);
+  outline-offset: 2px;
+}
+
+.card-context-btn {
+  margin-top: 8px;
+}
+
+.help-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.help-head-row .rail-heading {
+  margin: 0;
+}
+
+.help-head-row .tool-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.error-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Diálogo compositor */
+dialog#card-dialog {
+  width: min(94vw, 680px);
+  max-height: 92vh;
+  padding: 20px;
+  border: 1px solid var(--filete, #DDD8CE);
+  background: var(--papel, #FAF9F6);
+  color: var(--tinta, #161614);
+  overflow: auto;
+}
+
+dialog#card-dialog::backdrop {
+  background: rgb(20 44 60 / 64%);
+}
+
+.card-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--filete, #DDD8CE);
+}
+
+.card-dialog-head h2 {
+  margin: 0;
+  font: 600 1.25rem/1.3 "Source Serif 4", serif;
+  color: var(--tinta, #161614);
+}
+
+.card-dialog-meta {
+  margin: 12px 0 8px;
+  font: 400 0.8125rem/1.45 "IBM Plex Mono", monospace;
+  color: var(--nota, #57534E);
+}
+
+.card-help-notice {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border-left: 3px solid #8F6412;
+  background: #F1E8CA;
+  color: var(--tinta, #161614);
+  font: 400 0.875rem/1.5 "IBM Plex Sans", sans-serif;
+}
+
+.card-dialog-form {
+  display: grid;
+  gap: 12px;
+}
+
+.card-dialog-form label {
+  display: grid;
+  gap: 4px;
+  font: 500 0.875rem/1.4 "IBM Plex Sans", sans-serif;
+  color: var(--tinta, #161614);
+}
+
+.card-dialog-form textarea {
+  width: 100%;
+  min-height: 82px;
+  padding: 10px 12px;
+  border: 1px solid var(--filete, #DDD8CE);
+  background: #FFFFFF;
+  color: var(--tinta, #161614);
+  font: 400 1rem/1.5 "Source Serif 4", serif;
+  resize: vertical;
+}
+
+.card-dialog-form textarea:focus-visible {
+  outline: 2px solid var(--enlace, #1E3A5F);
+  outline-offset: 1px;
+}
+
+.card-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--filete, #DDD8CE);
+  background: var(--papel-secundario, #F2F0E8);
+}
+
+.card-preview-box {
+  min-width: 0;
+}
+
+.card-preview-label {
+  display: block;
+  margin-bottom: 4px;
+  font: 500 0.75rem/1.2 "IBM Plex Mono", monospace;
+  color: var(--nota, #57534E);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.card-preview-body {
+  font: 400 0.95rem/1.55 "Source Serif 4", serif;
+  overflow-wrap: anywhere;
+  color: var(--tinta, #161614);
+}
+
+.card-dialog-warning {
+  margin: 0;
+  font: 500 0.85rem/1.45 "IBM Plex Sans", sans-serif;
+  color: #8F3409;
+}
+
+.card-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 8px;
+}
+
+dialog#card-dialog .primary,
+dialog#card-dialog .small-button,
+dialog#card-dialog a.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font: 500 0.875rem/1 "IBM Plex Sans", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+dialog#card-dialog .primary,
+dialog#card-dialog a.primary {
+  border: 1px solid var(--enlace, #1E3A5F);
+  background: var(--enlace, #1E3A5F);
+  color: #FAF9F6;
+}
+
+dialog#card-dialog .small-button {
+  border: 1px solid var(--filete, #DDD8CE);
+  background: var(--papel, #FAF9F6);
+  color: var(--tinta, #161614);
+}
+
+dialog#card-dialog .primary:focus-visible,
+dialog#card-dialog .small-button:focus-visible,
+dialog#card-dialog a.primary:focus-visible {
+  outline: 2px solid var(--enlace, #1E3A5F);
+  outline-offset: 2px;
+}
+
+.card-dialog-status {
+  margin: 0;
+  font: 500 0.875rem/1.45 "IBM Plex Sans", sans-serif;
+  color: var(--enlace, #1E3A5F);
+}
+
+.card-dialog-status[data-error="true"] {
+  color: #8F3409;
+}
+
+.card-dialog-done {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--filete, #DDD8CE);
+}
+
+/* Sección de repaso contextual dentro de #progreso */
+.contextual-cards {
+  padding: 24px 0;
+  border-top: 1px solid var(--filete, #DDD8CE);
+  color: var(--tinta, #161614);
+  scroll-margin-top: 72px;
+}
+
+#cards-title {
+  scroll-margin-top: 72px;
+}
+
+.cards-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.cards-head h2 {
+  margin: 0;
+  font: 600 1.35rem/1.25 "Source Serif 4", serif;
+  color: var(--tinta, #161614);
+}
+
+.cards-summary {
+  margin: 0;
+  font: 500 0.8125rem/1.4 "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--nota, #57534E);
+}
+
+.cards-scope-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.cards-scope-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 0.875rem/1.4 "IBM Plex Sans", sans-serif;
+  color: var(--nota, #57534E);
+}
+
+.card-review-stage {
+  padding: 20px;
+  border: 1px solid var(--filete, #DDD8CE);
+  background: #FFFFFF;
+  margin-bottom: 16px;
+}
+
+.card-review-stage:focus-visible {
+  outline: 2px solid var(--enlace, #1E3A5F);
+  outline-offset: 2px;
+}
+
+.card-stage-meta {
+  margin: 0 0 10px;
+  font: 400 0.8125rem/1.45 "IBM Plex Mono", monospace;
+  color: var(--nota, #57534E);
+}
+
+.card-stage-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 6px;
+  background: #F1E8CA;
+  color: var(--tinta, #161614);
+  font: 500 0.75rem/1.3 "IBM Plex Sans", sans-serif;
+}
+
+.card-stage-face {
+  padding: 12px 0;
+  font: 400 1.0625rem/1.65 "Source Serif 4", serif;
+  color: var(--tinta, #161614);
+  overflow-wrap: anywhere;
+}
+
+.card-stage-answer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--filete, #DDD8CE);
+}
+
+.card-stage-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.card-key-hint {
+  margin: 0;
+  font: 400 0.8125rem/1.4 "IBM Plex Sans", sans-serif;
+  color: var(--nota, #57534E);
+}
+
+.card-rating-panel {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.card-evidence-label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font: 500 0.875rem/1.4 "IBM Plex Sans", sans-serif;
+  color: var(--tinta, #161614);
+}
+
+.card-evidence-label select {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--filete, #DDD8CE);
+  background: var(--papel, #FAF9F6);
+  color: var(--tinta, #161614);
+  font: 400 1rem/1.2 "IBM Plex Sans", sans-serif;
+}
+
+.card-rating-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-rating-btn {
+  min-height: 44px;
+  min-width: 96px;
+  padding: 0 14px;
+  border: 1px solid var(--filete, #DDD8CE);
+  background: var(--papel, #FAF9F6);
+  color: var(--tinta, #161614);
+  font: 500 0.875rem/1 "IBM Plex Sans", sans-serif;
+  cursor: pointer;
+}
+
+.card-rating-btn[data-rating="again"] {
+  border-color: #A83B0B;
+  color: #8F3409;
+}
+
+.card-rating-btn[data-rating="good"],
+.card-rating-btn[data-rating="easy"] {
+  border-color: var(--enlace, #1E3A5F);
+  color: var(--enlace, #1E3A5F);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-rating-btn:hover {
+    background: var(--papel-secundario, #F2F0E8);
+  }
+}
+
+.card-rating-btn:focus-visible {
+  outline: 2px solid var(--enlace, #1E3A5F);
+  outline-offset: 2px;
+}
+
+.card-context-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--filete, #DDD8CE);
+}
+
+.card-context-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--enlace, #1E3A5F);
+  font: 500 0.875rem/1.2 "IBM Plex Sans", sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.card-export-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.card-export-controls select {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--filete, #DDD8CE);
+  background: var(--papel, #FAF9F6);
+  color: var(--tinta, #161614);
+  font: 400 1rem/1.2 "IBM Plex Sans", sans-serif;
+}
+
+.cards-status {
+  margin: 8px 0;
+  font: 500 0.875rem/1.45 "IBM Plex Sans", sans-serif;
+  color: var(--enlace, #1E3A5F);
+}
+
+.cards-status[data-error="true"] {
+  color: #8F3409;
+}
+
+.card-list-details {
+  margin-top: 12px;
+}
+
+.card-list-details > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font: 500 0.9375rem/1.4 "IBM Plex Sans", sans-serif;
+  color: var(--enlace, #1E3A5F);
+}
+
+.card-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--filete, #DDD8CE);
+}
+
+.card-list-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--filete, #DDD8CE);
+  display: grid;
+  gap: 6px;
+}
+
+.card-list-front {
+  margin: 0;
+  font: 500 0.975rem/1.45 "Source Serif 4", serif;
+  color: var(--tinta, #161614);
+  overflow-wrap: anywhere;
+}
+
+.card-list-meta {
+  margin: 0;
+  font: 400 0.8125rem/1.4 "IBM Plex Mono", monospace;
+  color: var(--nota, #57534E);
+}
+
+.card-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+}
+
+.card-list-actions a,
+.card-list-actions button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 760px) {
+  .card-preview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-dialog-form textarea {
+    font-size: 1rem;
+  }
+
+  .card-rating-btn {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 0;
+  }
+}

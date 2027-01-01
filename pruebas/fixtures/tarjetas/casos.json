@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "descripcion": "Fixtures sintéticas compartidas para verificar paridad entre herramientas/tarjetas.py, servidor.format_cards_export y el futuro validador/conversor Rust.",
+  "roundtrip": [
+    {
+      "id": "basico-unicode-matematicas",
+      "formatos": ["csv", "tsv", "anki", "quizlet"],
+      "pares": [
+        ["¿Cuál es la norma de $(4, 3)$ en $\\mathbb{R}^2$?", "Es $5$, porque $\\sqrt{4^2 + 3^2} = 5$."],
+        ["¿Qué valor toma $\\pi$ aproximado?", "Aproximadamente $3{,}1416$ (número irracional)."],
+        ["Árbol con tilde y ñ", "Conserva UTF-8: «áéíóúüñÑ¿¡»."]
+      ]
+    },
+    {
+      "id": "comillas-separadores-saltos",
+      "formatos": ["csv", "tsv", "anki"],
+      "pares": [
+        ["¿\"Comillas\", coma y punto y coma;?", "uno\tdos\ntres"],
+        ["Desigualdad con HTML literal", "a < b & \"c\" > d\n#no-es-directiva"]
+      ]
+    },
+    {
+      "id": "bom-y-crlf",
+      "formatos": ["csv", "tsv"],
+      "bom": true,
+      "pares": [
+        ["Pregunta con BOM", "Respuesta con fin CRLF"],
+        ["Segunda \"fila\"", "Valor, con separador"]
+      ]
+    }
+  ],
+  "anki_cabeceras_validas": [
+    { "id": "sin-directivas", "contenido": "a\tb\n" },
+    { "id": "bom-y-directivas-crlf", "contenido": "\ufeff#separator:tab\r\n#html:false\r\na\tb\r\n" }
+  ],
+  "anki_cabeceras_invalidas": [
+    { "id": "separador-coma", "contenido": "#separator:comma\na\tb\n" },
+    { "id": "html-true", "contenido": "#html:true\na\tb\n" },
+    { "id": "tags-column", "contenido": "#tags column:3\na\tb\n" },
+    { "id": "deck", "contenido": "#deck:Otras\na\tb\n" },
+    { "id": "directiva-duplicada", "contenido": "#html:false\n#html:false\na\tb\n" },
+    { "id": "directiva-desconocida", "contenido": "#desconocida\na\tb\n" }
+  ],
+  "errores_por_fila": [
+    { "id": "vacio", "formato": "csv", "contenido": "a,b\r\nc,\r\n", "fila_esperada": 2, "motivo": "vacío" },
+    { "id": "columna-extra", "formato": "csv", "contenido": "a,b\r\nc,d,e\r\n", "fila_esperada": 2, "motivo": "dos campos" },
+    { "id": "duplicada", "formato": "csv", "contenido": "a,b\r\na,b\r\n", "fila_esperada": 2, "motivo": "duplicada" },
+    { "id": "formula-igual", "formato": "csv", "contenido": "a,b\r\n =1+1,dos\r\n", "fila_esperada": 2, "motivo": "fórmula" },
+    { "id": "formula-mas", "formato": "csv", "contenido": "a,b\r\n+1+1,dos\r\n", "fila_esperada": 2, "motivo": "fórmula" },
+    { "id": "formula-menos", "formato": "csv", "contenido": "a,b\r\n-2,menos dos\r\n", "fila_esperada": 2, "motivo": "fórmula" },
+    { "id": "formula-arroba", "formato": "csv", "contenido": "a,b\r\n@SUM(A1),cero\r\n", "fila_esperada": 2, "motivo": "fórmula" },
+    { "id": "comillas-rotas", "formato": "csv", "contenido": "a,b\r\n\"sin cerrar,valor\r\n", "fila_esperada": 2, "motivo": "comillas" },
+    { "id": "quizlet-tres-columnas", "formato": "quizlet", "contenido": "a\tb\nc\td\thistorial\n", "fila_esperada": 2, "motivo": "dos campos" },
+    { "id": "anki-directiva-en-pregunta", "formato": "anki", "contenido": "a\tb\n#otra\td\n", "fila_esperada": 2, "motivo": "directiva" }
+  ],
+  "anki_preguntas_repetidas": [
+    { "id": "exacta", "pares": [["uno", "1"], ["uno", "2"]] },
+    { "id": "nfc-vs-nfd", "pares": [["niño", "1"], ["nin\u0303o", "2"]] },
+    { "id": "salto-colapsado", "pares": [["a\nb", "1"], ["a b", "2"]] }
+  ],
+  "quizlet_rechaza_multilinea_y_tab": [
+    { "id": "tab-en-pregunta", "pares": [["a\tb", "c"]] },
+    { "id": "salto-en-pregunta", "pares": [["a\nb", "c"]] },
+    { "id": "retorno-en-respuesta", "pares": [["a", "b\rc"]] }
+  ]
+}
