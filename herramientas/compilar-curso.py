@@ -618,6 +618,9 @@ def _parse_practice_section(
     direct: dict[str, Any] = {}
     for title, _attrs, s_lines in sub_sections:
         key = _slugify(title)
+        if ((key in ("enunciado", "prompt") and "prompt" in direct)
+                or (key in ("solucion", "solution") and "solution" in direct)):
+            raise CompileError(f"{context}: subsección repetida en # Práctica: '## {title}'.")
         if key in ("enunciado", "prompt"):
             direct["prompt"] = _collect_list_or_paragraphs(s_lines)
         elif key in ("pista", "hint"):

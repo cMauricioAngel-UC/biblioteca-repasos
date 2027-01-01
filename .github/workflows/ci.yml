@@ -46,6 +46,13 @@ jobs:
       - name: Run Python unit & API tests
         run: python -m herramientas.registro_ci npm run test:unit
 
+      - name: Round-trip two synthetic notes through Anki
+        if: matrix.python == '3.11'
+        run: |
+          python -m venv "$RUNNER_TEMP/anki"
+          "$RUNNER_TEMP/anki/bin/python" -m pip install --only-binary=:all: anki==26.11
+          python -m herramientas.registro_ci "$RUNNER_TEMP/anki/bin/python" -m pruebas.intercambio_anki
+
       - name: Run Playwright E2E & accessibility tests
         run: python -m herramientas.registro_ci npm run test:e2e
 

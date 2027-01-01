@@ -73,7 +73,8 @@ python3 herramientas/tarjetas.py "$ejemplo/pares.tsv" --origen quizlet --destino
 Ambos deben indicar `2 tarjetas válidas`. La prueba funciona sin cuenta
 y deja el catálogo intacto. La [guía de autoría](AUTHORING.md) explica
 cómo convertir una nota Markdown, validar paquetes e intercambiar texto
-con Anki y Quizlet. Consulta [cómo usar un wheel local](ARCHITECTURE.md)
+con Anki y Quizlet. Prueba también a [pasar la nota del doble a una tarjeta](AUTHORING.md#de-una-nota-a-una-tarjeta).
+Consulta [cómo usar un wheel local](ARCHITECTURE.md)
 o [cómo informar de un problema reproducible](../CONTRIBUTING.md).
 
 ## Cursos demo incluidos

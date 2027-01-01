@@ -74,6 +74,8 @@ python3 herramientas/tarjetas.py "$ejemplo/pares.tsv" --origen quizlet --destino
 ```
 
 Both commands should report `2 tarjetas válidas`. The example needs no account.
+You can also [export a reviewed note](docs/AUTHORING.md#de-una-nota-a-una-tarjeta)
+and run the [Anki round-trip test](pruebas/intercambio_anki.py) in a temporary collection.
 It leaves the course catalogue unchanged. See the [authoring guide](docs/AUTHORING.md)
 for Markdown notes, local packs, Anki and Quizlet text formats, and the
 [packaging instructions](docs/ARCHITECTURE.md) for a local wheel.

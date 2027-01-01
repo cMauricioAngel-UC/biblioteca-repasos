@@ -188,11 +188,61 @@ saltos internos. Las posibles fórmulas de hoja de cálculo se rechazan sin
 alterar el original. Escribe valores negativos como `$-2$` si usas matemáticas.
 El contenido se trata como texto. No se importan programaciones ni historiales.
 
-También puedes elegir `anki` o `quizlet` como origen o destino.
-En [Anki](https://docs.ankiweb.net/importing/text-files.html), selecciona
-tabulador, dos campos y HTML desactivado. No incluyas cabeceras de mazo.
-En [Quizlet](https://help.quizlet.com/hc/en-us/articles/360029977151-Creating-sets-by-importing-content),
-usa tabulador entre términos y salto de línea entre tarjetas. Si alguno
-aparece dentro de un campo el conversor indica la fila para revisión.
-Se probaron los formatos con ejemplos sintéticos. Queda pendiente probar
-cada producto con su interfaz real. Nada se envía a servicios externos.
+### De una nota a una tarjeta
+
+Desde el clon de `main`, con Node.js 24 y Python 3.11+, prueba el mismo
+ejercicio que acabas de revisar en la [vista previa](#vista-previa-de-una-nota).
+En una terminal POSIX, ejecuta
+
+```bash
+mkdir -p data
+ejemplo=$(mktemp -d ./data/nota.XXXXXX)
+python3 herramientas/tarjetas.py pruebas/ejemplos/doble.md --origen nota --destino anki --salida "$ejemplo/doble.txt"
+python3 herramientas/tarjetas.py "$ejemplo/doble.txt" --origen anki --destino quizlet --salida "$ejemplo/doble.tsv"
+python3 herramientas/tarjetas.py "$ejemplo/doble.tsv" --origen quizlet --destino csv
+```
+
+Cada paso debe indicar **1 tarjeta válida**. Abre el TSV. Debes ver la
+pregunta de las dos cajas y la respuesta de seis lápices en una sola línea.
+La fórmula viaja como texto. Cambia la nota en una copia y repite la prueba
+en una carpeta nueva para comprobar que se actualizan ambos campos.
+
+El origen `nota` requiere el Markdown y la ficha JSON del mismo nombre.
+Compila el tema antes de extraer la consigna y la solución. Solo acepta
+práctica directa, sin variantes ni bloques Parsons. La teoría, las pistas,
+las fuentes y el progreso quedan fuera. Conserva la nota original.
+
+### Qué se ha probado en cada herramienta
+
+- **[Anki](https://docs.ankiweb.net/manual/importing/text-files)**. El perfil
+  escribe `#separator:tab` y `#html:false` para que una desigualdad conserve
+  sus signos. Lee también el TSV antiguo sin cabeceras. Para volver, elige
+  [notas en texto plano](https://docs.ankiweb.net/manual/exporting), dos
+  campos, sin HTML, etiquetas, mazo, tipo ni identificadores. Otras directivas
+  se rechazan. Para conservar el texto al volver, usa una línea por campo.
+  Anki puede convertir saltos internos en espacios. Las preguntas repetidas
+  dentro del archivo se rechazan. Comprueba las coincidencias con las notas
+  existentes antes de importar, porque Anki puede actualizarlas.
+- **[Quizlet](https://help.quizlet.com/hc/en-us/articles/360029977151-Creating-sets-by-importing-content)**.
+  El perfil usa tabulador entre término y definición y salto de línea entre
+  tarjetas. Si aparecen dentro de un campo, la validación indica la fila.
+  La prueba local lee y escribe el texto. La importación web requiere cuenta.
+- **[Obsidian](https://obsidian.md/help/links)**. Se prueban archivos Markdown
+  con enlaces y alias, incluida la conversión de la nota anterior. No hace
+  falta abrir una bóveda ni instalar un complemento.
+
+La [prueba de integración](../pruebas/intercambio_anki.py) importa dos notas
+sintéticas en una colección temporal del [motor de Anki](https://pypi.org/project/anki/),
+las exporta y compara los campos. Para repetirla en Linux usa un entorno
+de pruebas independiente. El servidor y el conversor siguen funcionando
+sin instalar Anki.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install --only-binary=:all: anki==26.11
+.venv/bin/python -m pruebas.intercambio_anki
+```
+
+Falta comprobar las interfaces de usuario. Al hacerlo, registra versión,
+opciones, número de filas y diferencias con los ejemplos. Ningún comando
+de conversión sube las notas a una cuenta.

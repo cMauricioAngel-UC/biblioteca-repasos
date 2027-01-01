@@ -116,6 +116,8 @@ Para cada nuevo despliegue, verificar la CI del commit, comprobar la URL devuelt
 
 - [x] **P1 · Probar una nota antes de instalarla.** Desde el clon, ejecutar el [ejemplo editable](AUTHORING.md#vista-previa-de-una-nota). Verificar que una copia modificada cambia la solución y que la nota original se conserva. Rechazar borradores incompletos, enlaces pendientes y fórmulas inválidas. **Evidencia.** `test_obsidian.py` cubre edición y rechazos. `nota.spec.mjs` comprueba teoría, práctica, solución, recarga y aislamiento del perfil a 1440 y 375 px. Falta la prueba con personas ajenas al proyecto.
 
+- [x] **P2 · Llevar una consigna revisada a otra herramienta.** [Convertir la nota](AUTHORING.md#de-una-nota-a-una-tarjeta) en una tarjeta de texto. Rechazar soluciones ausentes o duplicadas, directivas no admitidas y preguntas de Anki repetidas. **Evidencia.** `test_tarjetas.py` comprueba ambos perfiles. `python -m pruebas.intercambio_anki` en el entorno de pruebas compara dos notas tras importarlas y exportarlas con el motor de Anki 26.11. Falta verificar las interfaces.
+
 ## Decisiones de publicación y adopción
 
 Estas verificaciones requieren evidencia externa o revisión humana. Se registran aparte para que el ejecutor pueda distinguir una entrega local de una versión publicada.

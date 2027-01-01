@@ -28,6 +28,51 @@ class Tarjetas(unittest.TestCase):
                 t.convertir(self.entrada, "csv", "tsv", self.salida)
             self.assertFalse(self.salida.exists())
 
+    def test_anki_texto_y_cabeceras(self):
+        pares = [('¿Más, texto?', 'a < b & "c" > d'), ("π", "uno\n#dos")]
+        t.escribir(self.entrada, pares, "anki")
+        texto = self.entrada.read_text(encoding="utf-8")
+        self.assertTrue(texto.startswith("#separator:tab\n#html:false\n"))
+        self.assertEqual(t.leer(self.entrada, "anki"), pares)
+        for cabecera in ("", "\ufeff#separator:tab\r\n#html:false\r\n"):
+            self.entrada.write_text(cabecera + 'a\tb\n', encoding="utf-8")
+            self.assertEqual(t.leer(self.entrada, "anki"), [("a", "b")])
+        for cabecera in ("#separator:comma", "#html:true", "#tags column:3", "#deck:Otras",
+                         "#html:false\n#html:false", "#desconocida"):
+            self.entrada.write_text(cabecera + "\na\tb\n", encoding="utf-8")
+            with self.subTest(cabecera=cabecera), self.assertRaisesRegex(ValueError, "Cabecera"):
+                t.convertir(self.entrada, "anki", "csv", self.salida)
+            self.assertFalse(self.salida.exists())
+
+    def test_anki_pregunta_repetida_no_sobrescribe(self):
+        for a, b in [("uno", "uno"), ("niño", "nin\u0303o"), ("a\nb", "a b")]:
+            self.entrada.unlink(missing_ok=True)
+            t.escribir(self.entrada, [(a, "1"), (b, "2")], "csv")
+            with self.subTest(a=a), self.assertRaisesRegex(ValueError, "Fila 2.*fila 1"):
+                t.convertir(self.entrada, "csv", "anki", self.salida)
+            self.assertFalse(self.salida.exists())
+
+    def test_nota_a_quizlet_y_anki(self):
+        ejemplo = Path(__file__).parent / "ejemplos" / "doble.md"
+        nota = self.entrada.with_suffix(".md")
+        ficha = nota.with_suffix(".json")
+        ficha.write_bytes(ejemplo.with_suffix(".json").read_bytes())
+        texto = ejemplo.read_text(encoding="utf-8").replace("Cada caja", "Cada [[Número|caja]]")
+        nota.write_text(texto, encoding="utf-8")
+        for formato in ("anki", "quizlet"):
+            self.assertEqual(t.convertir(nota, "nota", formato, self.salida), 1)
+            self.assertEqual(t.leer(self.salida, formato), [
+                ("Cada caja contiene tres lápices. ¿Cuántos hay en dos cajas iguales?",
+                 "Hay seis lápices porque $3+3=6$.")])
+            self.salida.unlink()
+        self.assertEqual(nota.read_text(encoding="utf-8"), texto)
+        for cambio in (texto.split("## Solución")[0], texto + "\n## Solución\nOtra",
+                       texto.replace("Número", "Pendiente"), texto.replace("Hay seis", "=1+1")):
+            nota.write_text(cambio, encoding="utf-8")
+            with self.assertRaises(ValueError):
+                t.convertir(nota, "nota", "quizlet", self.salida)
+            self.assertFalse(self.salida.exists())
+
     def test_perfiles(self):
         for fmt in ("anki", "quizlet"):
             pares = [("Área","base por altura"), ("¿Sí?",'"Sí"')]

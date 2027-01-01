@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 - Preview a Markdown note and its JSON metadata as a local exercise from the checkout with `pruebas/servidor_temporal.py --nota`.
+- Export the question and solution of a reviewed note with `--origen nota`. Reject repeated direct questions or solutions before compilation can discard one.
+- Write and read Anki plain-text headers and check duplicate questions. Test a two-note round trip through the Anki 26.11 backend in CI.
 
 ## [0.5.0] - 2027-01-01
 
