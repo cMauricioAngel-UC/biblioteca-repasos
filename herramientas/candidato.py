@@ -20,7 +20,10 @@ def exigir(condicion, razon):
 
 def miembros(datos):
     flujo = BytesIO(datos)
-    if zipfile.is_zipfile(flujo):
+    es_zip = zipfile.is_zipfile(flujo)
+    # En Python 3.11 la detección de ZIP puede dejar el cursor al final del TAR.
+    flujo.seek(0)
+    if es_zip:
         with zipfile.ZipFile(flujo) as z:
             exigir(not revisar("comentario", z.comment), "comentario privado")
             for item in z.infolist():

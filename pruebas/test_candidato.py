@@ -25,7 +25,8 @@ class Candidato(unittest.TestCase):
         privado = b"ejemplo@" + b"local"
         for tipo in ("git", "sdist", "wheel", "pages"):
             with self.subTest(tipo=tipo):
-                self.assertIn("datos", inspeccionar(miembros(comprimir(tipo, "datos", b"demo"))))
+                self.assertEqual(inspeccionar(miembros(comprimir(tipo, "datos", b"demo"))),
+                                 {"datos": b"demo"})
                 for nombre, contenido in [("datos", privado), ("../fuera", b"demo"),
                                           ("objeto", comprimir("wheel","datos",privado))]:
                     with self.assertRaises(ValueError):
