@@ -2,13 +2,19 @@
 
 [![CI](https://github.com/cMauricioAngel-UC/biblioteca-repasos/actions/workflows/ci.yml/badge.svg)](https://github.com/cMauricioAngel-UC/biblioteca-repasos/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1E3A5F.svg)](LICENSE)
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B%20stdlib-142C3C.svg)](#quick-start)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B%20stdlib-142C3C.svg)](#local-setup)
 
 **Local-first, offline editorial study & spaced-repetition workbench** with zero Python runtime dependencies, declarative interactive math graphics, a Markdown→catalog compiler, semantic Excalidraw concept maps, and printable A4 cheatsheets.
 
 [Leer en español](docs/README.es.md) · [Engineering Process](docs/PROCESS.md) · [Architecture](docs/ARCHITECTURE.md) · [Authoring Guide](docs/AUTHORING.md)
 
-## Quick Start
+## Try it in your browser
+
+[Open the demo](https://cmauricioangel-uc.github.io/biblioteca-repasos/) to explore five topics without installing anything or signing in. Select **EN** for English controls. Lessons are in Spanish.
+
+Progress stays in this browser. Use **Clear demo** to remove it on a shared device. For backups and editable maps, run the local edition.
+
+## Local setup
 
 Requires only **Python 3.11+** (no `pip install` needed).
 
@@ -30,7 +36,7 @@ The app opens at `http://127.0.0.1:8765` (or the printed random port in temporar
 
 ### For students
 
-From the repository root, run `python3 pruebas/servidor_temporal.py`.
+Open the [demo](https://cmauricioangel-uc.github.io/biblioteca-repasos/) or run `python3 pruebas/servidor_temporal.py` from the repository root.
 Select **EN** for English controls, then **Show list** if needed.
 Choose **Cálculo y Funciones (Demo)** → **Transformaciones en el plano**
 → **Open practice**. In the step ordering exercise, move a step, use

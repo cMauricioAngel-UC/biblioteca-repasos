@@ -7,7 +7,13 @@
 
 [English README](../README.md) · [Proceso y evolución](PROCESS.md) · [Arquitectura](ARCHITECTURE.md) · [Guía de autoría](AUTHORING.md) · [Sistema visual](DESIGN.md)
 
-## Inicio rápido
+## Probar en el navegador
+
+[Abre la demo](https://cmauricioangel-uc.github.io/biblioteca-repasos/) para explorar cinco temas sin instalar nada ni iniciar sesión.
+
+El progreso queda en este navegador. Si compartes el equipo, pulsa **Borrar demo** al terminar. Para crear respaldos y editar mapas, usa la edición local.
+
+## Inicio local
 
 Solo necesitas **Python 3.11+** (no requiere `pip install`).
 
@@ -25,7 +31,7 @@ python3 pruebas/servidor_temporal.py
 
 ### Para estudiantes
 
-Desde la raíz, ejecuta `python3 pruebas/servidor_temporal.py`.
+Abre la [demo](https://cmauricioangel-uc.github.io/biblioteca-repasos/) o ejecuta `python3 pruebas/servidor_temporal.py` desde la raíz del repositorio.
 Si aparece **Ver lista**, ábrela. Elige **Cálculo y Funciones (Demo)**
 → **Transformaciones en el plano** → **Abrir práctica**.
 En el ejercicio de ordenar pasos mueve uno, usa **Pista**, elige
