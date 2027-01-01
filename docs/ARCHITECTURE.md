@@ -44,7 +44,29 @@ servidor.py (127.0.0.1, Python stdlib + SQLite WAL)
 | `GET / POST /api/lectura/adjuntos` | Upload/fetch reader attachments (validated by magic bytes: PNG, JPEG, GIF, WebP, PDF) |
 | `GET /api/archivo` | Exportable archive of solved items, drafts, and boards |
 | `GET /api/revision` | Markdown study-review export (also available offline via `python3 servidor.py --review`) |
+| `GET /api/tarjetas` | List contextual review cards linked to theory, practice, or logged errors (`?curso=`, `?tema=`, `?incluir_archivadas=1`) |
+| `POST /api/tarjetas` | Create (`201`, idempotent by UUID), update, delete, or review contextual cards with explicit rating (`again`, `hard`, `good`, `easy`) and learning evidence (`autonomous`, `with_hint`, `theory_consulted`, `solution_revealed`, `conceptual_error`, `procedural_error`, `omitted`) |
+| `GET /api/tarjetas/exportar` | Export contextual cards as UTF-8 `anki`, `quizlet`, `csv`, or `tsv` with the same spreadsheet-formula and duplicate checks as `herramientas/tarjetas.py` (`422` on row-level format errors) |
 | `GET /api/respaldo` | Download consistent SQLite snapshot (via SQLite Backup API) |
+
+### Contextual Review Cards (H1)
+
+`servidor.py` adds two idempotent SQLite tables (`review_cards` and `card_reviews`, with foreign keys enabled) without modifying the existing `attempts` or `attempt_error` tables:
+
+- Cards store provenance (`course_id`, `topic_id`, optional `variant_id`, `part_key`, `source_kind`, `source_anchor`, `error_cause`, `error_attempt_id`) and never accept arbitrary filesystem paths.
+- A card created after asking for help (`created_with_help = 1`) does **not** record an attempt or count as autonomous mastery.
+- During review, only `autonomous` evidence rated `good` or `easy` increments `masteryReviews`. Hints, consulted theory, revealed solutions, errors, and skipped items keep `counts_as_mastery = 0` and reset the card streak.
+- Static GitHub Pages mode (`web/compartido/transporte.js`) implements `/api/tarjetas` and `/api/tarjetas/exportar` strictly inside the browser using `localStorage` under the existing `prefijoDemo` namespace (cleared by **Borrar demo**).
+
+### Optional Experimental FSRS Adapter (H5)
+
+`herramientas/fsrs_adaptador.py` isolates an optional, disabled-by-default adapter over `py-fsrs` (MIT):
+
+- Zero mandatory runtime dependencies: `pyproject.toml` keeps `dependencies = []`, and `py-fsrs` is imported dynamically only when present in a separate environment.
+- Verified against `py-fsrs==6.3.5` in an isolated temporary virtual environment (`pruebas/test_fsrs_adaptador.py`, 4/4 OK).
+- Refuses to infer `rating` or `cardId` from legacy `attempts` rows.
+- Non-autonomous evidence (`with_hint`, `theory_consulted`, `solution_revealed`, `conceptual_error`, `procedural_error`, `omitted`) is mapped defensively to effective `again` with `countsAsMastery = False`.
+- Voluntary, reversible per-card opt-in writes to a separate `card_fsrs_state` table; disabling restores `scheduler_mode = 'classic'` without deleting `review_cards` or `card_reviews`.
 
 ## Frontend (`web/`)
 

@@ -30,6 +30,24 @@
   margin-top: 8px;
 }
 
+.help-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.help-head-row .rail-heading {
+  margin: 0;
+}
+
+.help-head-row .tool-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
 .error-row-actions {
   display: flex;
   flex-wrap: wrap;

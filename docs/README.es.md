@@ -43,6 +43,14 @@ el servidor temporal se descarta la sesión. Para conservar el progreso
 ejecuta `python3 servidor.py --open`. El botón **EN** cambia los controles
 principales y conserva los textos del curso.
 
+**Repasar desde el contexto.** Desde cualquier explicación (**Crear tarjeta**),
+ayuda de práctica o error registrado (**Crear tarjeta de repaso**), edita la
+pregunta y respuesta con vista previa KaTeX y guárdala. Si se creó con ayuda,
+conserva el aviso y **no** suma dominio autónomo. Abre **Progreso** (o `#tarjetas`)
+para revelar la respuesta con el botón o **Espacio/Enter**, valorar el recuerdo
+(`1`–`4`), volver a la explicación u otra variante del ejercicio y exportar en
+texto compatible con **Anki**, **Quizlet**, **CSV** o **TSV**.
+
 ### Para docentes
 
 **Prueba una nota como estudiante.** Desde un clon actualizado de `main`,

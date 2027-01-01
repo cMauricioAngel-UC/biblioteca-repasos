@@ -188,6 +188,46 @@ saltos internos. Las posibles fórmulas de hoja de cálculo se rechazan sin
 alterar el original. Escribe valores negativos como `$-2$` si usas matemáticas.
 El contenido se trata como texto. No se importan programaciones ni historiales.
 
+Para inspeccionar un lote sin escribir ni abortar ante el primer duplicado,
+añade `--previsualizar`:
+
+```bash
+python3 herramientas/tarjetas.py pares.csv --origen csv --destino anki --previsualizar
+```
+
+El comando devuelve JSON con filas nuevas, duplicadas, incompatibilidades por
+fila, advertencias de saltos internos y `"incluye_historial": false`. Rechaza
+enlaces simbólicos y archivos mayores a 10 MiB.
+
+### Benchmark y contrato diferencial de tarjetas
+
+Las fixtures compartidas viven en `pruebas/fixtures/tarjetas/casos.json` y se
+verifican contra `herramientas/tarjetas.py` y `servidor.format_cards_export`
+mediante:
+
+```bash
+python3 -m unittest pruebas/test_tarjetas_contrato.py -v
+python3 herramientas/bench_tarjetas.py --tamanos 1000 10000
+```
+
+La prueba de contrato acepta también `--binario <ruta>` para validar futuras
+implementaciones externas (por ejemplo, Rust) con las mismas fixtures.
+
+### Notas de Obsidian: encabezados, bloques, frontmatter y vista previa
+
+`herramientas/obsidian.py` admite enlaces a encabezados (`[[Nota#Sección]]`),
+bloques (`[[Nota#^bloque]]`) y alias (`[[Nota#Sección|alias]]`) declarados en
+`ficha["enlaces"]`. El frontmatter YAML básico lee de forma segura `title`, `id`
+y `tags` sin `eval` ni dependencias externas. Si la ficha declara `recursos`,
+cada ruta relativa se valida contra traversal (`..`), enlaces simbólicos,
+tamaños mayores a 10 MiB y contenido activo (`<script`, `javascript:`, `on*=`).
+
+Usa `--previsualizar` para revisar el resultado en JSON sin crear archivos:
+
+```bash
+python3 herramientas/obsidian.py nota.md ficha.json --previsualizar
+```
+
 ### De una nota a una tarjeta
 
 Desde el clon de `main`, con Node.js 24 y Python 3.11+, prueba el mismo

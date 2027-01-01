@@ -39,13 +39,18 @@ Ask first and let the participant stop at any time. Use the public examples.
 Give one task before offering help.
 
 - A student can [try the browser demo](https://cmauricioangel-uc.github.io/biblioteca-repasos/),
-  register an attempt, reload and find it again.
+  register an attempt, create a contextual review card after asking for help,
+  reveal it with the keyboard (`Space`/`Enter`) under **Progress** (`#tarjetas`),
+  reload and find it again.
 - A teacher can [edit the two-box example](docs/AUTHORING.md#vista-previa-de-una-nota)
-  so each box has four pencils, then check the updated answer in practice.
+  so each box has four pencils, check the updated answer in practice, and preview
+  an import with `python3 herramientas/tarjetas.py --previsualizar` or
+  `python3 herramientas/obsidian.py --previsualizar`.
 
-With permission, note the step they reached, whether they needed help and
-what they expected to happen. Keep names, answers and recordings out of
-reports. Reproduce a problem with the sample before filing a public issue.
+With permission, note the step they reached, whether they needed help, what
+they expected to happen, and any confusing wording. Keep names, personal notes,
+answers, and recordings out of public reports — use synthetic examples only.
+Reproduce a problem with the sample before filing a public issue.
 
 ## Issue & PR Guidelines
 
